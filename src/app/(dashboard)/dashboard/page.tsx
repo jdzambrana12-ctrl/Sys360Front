@@ -52,17 +52,19 @@ const stats = [
 ];
 
 export default function DashboardPage() {
-  const [appUrl, setAppUrl] = useState("");
+  const [shareUrl, setShareUrl] = useState("");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    setAppUrl(window.location.origin);
+    const origin = window.location.origin;
+    const savedUrl = localStorage.getItem("sys360_custom_url");
+    setShareUrl(savedUrl || origin);
   }, []);
 
   if (!mounted) return null;
 
-  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(appUrl || 'https://sys360.com')}`;
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(shareUrl || 'https://sys360.com')}`;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -72,15 +74,15 @@ export default function DashboardPage() {
           <p className="text-muted-foreground">Resumen general de tu clínica hoy.</p>
         </div>
         <div className="flex items-center gap-4">
-          <Card className="flex items-center gap-3 px-4 py-2 bg-white rounded-xl shadow-sm border border-secondary/20">
-            <div className="bg-secondary/10 p-1.5 rounded-lg">
+          <Card className="flex items-center gap-3 px-4 py-2 bg-white rounded-xl shadow-sm border border-secondary/20 hover:border-secondary transition-colors cursor-pointer group" onClick={() => window.location.href = '/configuracion'}>
+            <div className="bg-secondary/10 p-1.5 rounded-lg group-hover:bg-secondary/20">
                <QrCode className="h-5 w-5 text-secondary" />
             </div>
             <div>
-              <p className="text-[10px] font-bold text-slate-500 uppercase leading-none mb-1">Acceso Móvil</p>
-              <Link href="/configuracion" className="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+              <p className="text-[10px] font-bold text-slate-500 uppercase leading-none mb-1">Acceso Compartido</p>
+              <span className="text-xs font-bold text-primary hover:underline flex items-center gap-1">
                 Ver QR <ExternalLink size={10} />
-              </Link>
+              </span>
             </div>
           </Card>
           <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border text-sm font-medium">
@@ -131,12 +133,12 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between pb-2 bg-slate-50 border-b">
             <div>
               <CardTitle className="text-lg">Acceso Rápido QR</CardTitle>
-              <CardDescription>Escanea con tu móvil</CardDescription>
+              <CardDescription>Escanea con otro móvil</CardDescription>
             </div>
             <QrCode size={20} className="text-secondary" />
           </CardHeader>
           <CardContent className="flex flex-col items-center justify-center pt-6 space-y-4">
-            <div className="p-3 bg-white rounded-xl shadow-inner border">
+            <div className="p-3 bg-white rounded-xl shadow-inner border hover:scale-105 transition-transform cursor-pointer" onClick={() => window.open(shareUrl, '_blank')}>
               <img 
                 src={qrImageUrl} 
                 alt="QR Access" 
@@ -145,11 +147,11 @@ export default function DashboardPage() {
                 className="rounded-sm"
               />
             </div>
-            <p className="text-[10px] text-center text-muted-foreground leading-tight px-4">
-              Abre la cámara de tu celular para acceder instantáneamente a la plataforma Sys360.
+            <p className="text-[10px] text-center text-muted-foreground leading-tight px-4 font-mono truncate w-full">
+              {shareUrl}
             </p>
             <Button asChild variant="outline" size="sm" className="w-full text-xs h-9">
-              <Link href="/configuracion">Gestionar Acceso</Link>
+              <Link href="/configuracion">Personalizar Acceso</Link>
             </Button>
           </CardContent>
         </Card>
