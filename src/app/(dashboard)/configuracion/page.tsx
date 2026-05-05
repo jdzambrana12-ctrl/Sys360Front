@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from "react";
@@ -19,7 +18,10 @@ import {
   Copy, 
   ExternalLink, 
   Globe,
-  RefreshCw
+  RefreshCw,
+  Zap,
+  Palette,
+  Layout
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -70,126 +72,117 @@ export default function ConfigurationPage() {
     <div className="space-y-8 animate-in fade-in slide-in-from-top-4 duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-4xl font-headline font-black text-white tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-400">
-            Configuración del Sistema
+          <h2 className="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 tracking-tight">
+            Gestión del Sistema
           </h2>
-          <p className="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em]">
-            Gestión Operativa Sys360 • Modo Alto Contraste
+          <p className="text-slate-400 font-bold uppercase text-[10px] tracking-[0.4em] flex items-center gap-2">
+            <Zap size={14} className="text-yellow-400" />
+            Configuración Operativa • Estilo Multicolor
           </p>
         </div>
       </div>
 
       <Tabs defaultValue="compartir" className="w-full">
-        <TabsList className="flex flex-wrap h-auto p-1.5 bg-slate-900/80 border border-purple-500/20 rounded-2xl backdrop-blur-xl mb-8">
+        <TabsList className="flex flex-wrap h-auto p-2 bg-slate-950/80 border border-white/5 rounded-[2rem] backdrop-blur-3xl mb-10 shadow-2xl">
           <TabsTrigger 
             value="compartir" 
-            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-purple-500/20"
+            className="gap-2 px-8 py-4 flex-1 rounded-2xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-yellow-500 data-[state=active]:text-black data-[state=active]:shadow-xl data-[state=active]:shadow-yellow-500/20"
           >
-            <QrCode size={16} /> Compartir
+            <QrCode size={18} /> Compartir
           </TabsTrigger>
           <TabsTrigger 
             value="clinica" 
-            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+            className="gap-2 px-8 py-4 flex-1 rounded-2xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-pink-600 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-pink-500/20"
           >
-            <Building2 size={16} /> Clínica
+            <Building2 size={18} /> Clínica
           </TabsTrigger>
           <TabsTrigger 
             value="perfil" 
-            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+            className="gap-2 px-8 py-4 flex-1 rounded-2xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-sky-500 data-[state=active]:text-black data-[state=active]:shadow-xl data-[state=active]:shadow-sky-500/20"
           >
-            <User size={16} /> Perfil
-          </TabsTrigger>
-          <TabsTrigger 
-            value="notificaciones" 
-            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
-          >
-            <Bell size={16} /> Alertas
+            <User size={18} /> Perfil
           </TabsTrigger>
           <TabsTrigger 
             value="seguridad" 
-            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+            className="gap-2 px-8 py-4 flex-1 rounded-2xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-purple-600 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-purple-500/20"
           >
-            <Shield size={16} /> Seguridad
+            <Shield size={18} /> Seguridad
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="compartir" className="mt-0 outline-none">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <Card className="lg:col-span-1 border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-purple-500/20">
+            <Card className="lg:col-span-1 border-yellow-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] border-t-4 border-t-yellow-500">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-white">
-                  <div className="p-2 bg-purple-500/20 rounded-lg">
-                    <Globe className="text-purple-400" size={20} />
+                <CardTitle className="flex items-center gap-3 text-white font-black">
+                  <div className="p-2 bg-yellow-500/20 rounded-xl">
+                    <Globe className="text-yellow-400" size={24} />
                   </div>
                   URL Pública
                 </CardTitle>
-                <CardDescription className="text-slate-400 font-medium">Define la dirección de entrada.</CardDescription>
+                <CardDescription className="text-slate-400 font-bold">Configura el punto de acceso.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-3">
-                  <Label htmlFor="customUrl" className="text-[10px] font-black uppercase text-purple-400 tracking-[0.2em]">Dirección de Compartición</Label>
+                  <Label htmlFor="customUrl" className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Enlace de Compartición</Label>
                   <div className="flex gap-2">
                     <Input 
                       id="customUrl" 
                       value={customUrl} 
                       onChange={(e) => setCustomUrl(e.target.value)}
-                      className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 transition-all rounded-xl"
-                      placeholder="https://tu-clinica.com"
+                      className="h-14 bg-black/60 border-yellow-500/20 text-white focus:border-yellow-500 transition-all rounded-2xl font-mono text-xs"
                     />
                     <Button 
                       variant="outline" 
                       size="icon" 
                       onClick={() => setCustomUrl(appUrl)}
-                      className="h-12 w-12 border-white/10 hover:bg-purple-500/20 text-purple-400 rounded-xl"
+                      className="h-14 w-14 border-yellow-500/20 hover:bg-yellow-500/20 text-yellow-400 rounded-2xl"
                     >
-                      <RefreshCw size={18} />
+                      <RefreshCw size={20} />
                     </Button>
                   </div>
                 </div>
                 <Button 
-                  className="w-full h-12 gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:scale-[1.02] active:scale-95 transition-all font-black uppercase text-xs tracking-widest rounded-xl shadow-xl shadow-purple-500/20" 
+                  className="w-full h-14 gap-2 bg-yellow-500 hover:bg-yellow-400 text-black font-black uppercase text-xs tracking-widest rounded-2xl shadow-2xl shadow-yellow-500/20 transition-all active:scale-95" 
                   onClick={handleSave} 
                   disabled={loading}
                 >
-                  <Save size={18} /> {loading ? "Guardando..." : "Establecer URL"}
+                  <Save size={20} /> {loading ? "Guardando..." : "Establecer URL"}
                 </Button>
               </CardContent>
             </Card>
 
-            <Card className="lg:col-span-2 border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-blue-500/20">
+            <Card className="lg:col-span-2 border-sky-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] border-t-4 border-t-sky-500 overflow-hidden">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-white">
-                  <div className="p-2 bg-blue-500/20 rounded-lg">
-                    <Share2 className="text-blue-400" size={20} />
+                <CardTitle className="flex items-center gap-3 text-white font-black">
+                  <div className="p-2 bg-sky-500/20 rounded-xl">
+                    <Share2 className="text-sky-400" size={24} />
                   </div>
-                  Código QR de Acceso Externo
+                  QR de Acceso Rápido
                 </CardTitle>
-                <CardDescription className="text-slate-400 font-medium">Escanea este código para abrir Sys360 en cualquier dispositivo.</CardDescription>
+                <CardDescription className="text-slate-400 font-bold">Escanea para abrir en dispositivos externos.</CardDescription>
               </CardHeader>
-              <CardContent className="flex flex-col items-center justify-center p-8 space-y-8">
-                <div className="p-5 bg-white rounded-[2rem] shadow-[0_0_80px_rgba(147,51,234,0.3)] hover:rotate-2 transition-transform cursor-pointer border-8 border-purple-500/10">
+              <CardContent className="flex flex-col items-center justify-center p-10 space-y-10">
+                <div className="p-6 bg-white rounded-[3rem] shadow-[0_0_80px_rgba(14,165,233,0.4)] hover:scale-105 transition-transform cursor-pointer border-8 border-sky-500/10">
                   <img 
                     src={qrImageUrl} 
                     alt="QR Code Access" 
-                    width={240} 
-                    height={240}
-                    className="rounded-xl"
+                    width={260} 
+                    height={260}
+                    className="rounded-2xl"
                   />
                 </div>
                 <div className="w-full max-w-md space-y-6 text-center">
-                  <div className="flex items-center gap-3 p-4 bg-black/40 rounded-2xl border border-purple-500/20">
-                    <span className="text-xs font-mono truncate flex-1 text-purple-300 font-bold">{finalUrl}</span>
-                    <Button variant="ghost" size="icon" onClick={copyUrl} className="hover:bg-purple-500/20 text-purple-400 h-10 w-10">
-                      <Copy size={18} />
-                    </Button>
+                  <div className="p-5 bg-black/60 rounded-[1.5rem] border border-sky-500/30">
+                    <span className="text-xs font-mono truncate block text-sky-400 font-black">{finalUrl}</span>
                   </div>
                   <div className="flex justify-center gap-4">
                     <Button 
                       variant="outline" 
-                      className="gap-2 h-12 px-8 border-white/10 text-white hover:bg-blue-600 hover:border-blue-500 rounded-xl transition-all" 
-                      onClick={() => window.open(finalUrl, '_blank')}
+                      className="gap-3 h-14 px-10 border-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-black rounded-2xl font-black uppercase text-xs" 
+                      onClick={copyUrl}
                     >
-                      <ExternalLink size={18} /> Probar Enlace
+                      <Copy size={20} /> Copiar Enlace
                     </Button>
                   </div>
                 </div>
@@ -199,124 +192,102 @@ export default function ConfigurationPage() {
         </TabsContent>
 
         <TabsContent value="clinica" className="mt-0">
-          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-purple-500/20">
-            <CardHeader className="bg-purple-500/5 p-8 border-b border-white/5">
-              <CardTitle className="text-white">Información de la Clínica</CardTitle>
-              <CardDescription className="text-slate-400">Estos datos aparecerán en tus facturas (C$) y comunicaciones.</CardDescription>
+          <Card className="border-pink-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] border-t-4 border-t-pink-600">
+            <CardHeader className="bg-pink-500/5 p-10 border-b border-white/5">
+              <CardTitle className="text-white font-black text-3xl">Detalles de la Clínica</CardTitle>
+              <CardDescription className="text-pink-300 font-black uppercase text-[10px] tracking-widest mt-2">Personaliza la identidad corporativa de Sys360</CardDescription>
             </CardHeader>
-            <CardContent className="p-8 space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">Nombre de la Clínica</Label>
-                  <Input defaultValue="Sys360 OdontoGestor" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
+            <CardContent className="p-10 space-y-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Nombre Comercial</Label>
+                  <Input defaultValue="Sys360 OdontoGestor Nicaragua" className="h-14 bg-black/60 border-pink-500/20 text-white focus:border-pink-500 rounded-2xl px-6 font-bold" />
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">RUC / ID Fiscal</Label>
-                  <Input defaultValue="J031000000XXX" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">RUC / Registro Fiscal</Label>
+                  <Input defaultValue="J031000000XXX" className="h-14 bg-black/60 border-pink-500/20 text-white focus:border-pink-500 rounded-2xl px-6 font-bold" />
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">Teléfono de Contacto</Label>
-                  <Input defaultValue="+505 78189040" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Teléfono Público</Label>
+                  <Input defaultValue="+505 78189040" className="h-14 bg-black/60 border-pink-500/20 text-white focus:border-pink-500 rounded-2xl px-6 font-bold" />
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">Correo Electrónico</Label>
-                  <Input defaultValue="contacto@sys360.com" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Correo Electrónico</Label>
+                  <Input defaultValue="soporte@sys360.com" className="h-14 bg-black/60 border-pink-500/20 text-white focus:border-pink-500 rounded-2xl px-6 font-bold" />
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="bg-black/20 p-6 flex justify-end">
-              <Button onClick={handleSave} disabled={loading} className="gap-2 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl px-8 h-12 font-black uppercase text-xs">
-                <Save size={18} /> Guardar Cambios
+            <CardFooter className="bg-black/40 p-10 flex justify-end">
+              <Button onClick={handleSave} disabled={loading} className="gap-3 bg-pink-600 hover:bg-pink-500 rounded-2xl px-12 h-14 font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-pink-600/30 transition-all">
+                <Save size={22} /> Guardar Clínica
               </Button>
             </CardFooter>
           </Card>
         </TabsContent>
 
-        {/* Otros TabsContent con estilos similares... */}
         <TabsContent value="perfil" className="mt-0">
-          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-blue-500/20">
-            <CardHeader className="bg-blue-500/5 p-8 border-b border-white/5">
-              <CardTitle className="text-white">Perfil del Profesional</CardTitle>
-              <CardDescription className="text-slate-400">Gestiona tu información personal.</CardDescription>
+          <Card className="border-sky-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] border-t-4 border-t-sky-500">
+            <CardHeader className="bg-sky-500/5 p-10 border-b border-white/5">
+              <CardTitle className="text-white font-black text-3xl">Perfil Profesional</CardTitle>
+              <CardDescription className="text-sky-300 font-black uppercase text-[10px] tracking-widest mt-2">Configuración del doctor principal</CardDescription>
             </CardHeader>
-            <CardContent className="p-8 space-y-8">
-              <div className="flex items-center gap-8">
-                <div className="h-32 w-32 bg-gradient-to-br from-purple-500 to-blue-500 rounded-3xl flex items-center justify-center text-white text-5xl font-black border-4 border-white/10 shadow-2xl">
+            <CardContent className="p-10 space-y-10">
+              <div className="flex items-center gap-10">
+                <div className="h-40 w-40 bg-gradient-to-br from-sky-400 to-sky-700 rounded-[2.5rem] flex items-center justify-center text-white text-6xl font-black border-4 border-white/20 shadow-2xl relative group overflow-hidden">
                   DR
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Palette size={32} />
+                  </div>
                 </div>
-                <div className="space-y-3">
-                  <Button variant="outline" className="h-10 border-white/10 text-white hover:bg-blue-500 rounded-xl">Cambiar Foto</Button>
-                  <p className="text-[10px] text-slate-500 uppercase font-black tracking-widest">Máximo 2MB (JPG, PNG)</p>
+                <div className="space-y-4">
+                  <Button variant="outline" className="h-12 border-sky-500/30 text-sky-400 hover:bg-sky-500 hover:text-black rounded-xl font-black uppercase text-[10px] tracking-widest">Cambiar Foto</Button>
+                  <p className="text-[9px] text-slate-500 font-black uppercase tracking-[0.2em]">Formatos: JPG, PNG • Max: 5MB</p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-blue-400 tracking-widest">Nombre Completo</Label>
-                  <Input defaultValue="Dr. Sys360 Admin" className="h-12 bg-black/40 border-white/10 text-white focus:border-blue-500 rounded-xl" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-sky-400 tracking-widest ml-1">Nombre Completo</Label>
+                  <Input defaultValue="Dr. Sys360 Administrador" className="h-14 bg-black/60 border-sky-500/20 text-white focus:border-sky-500 rounded-2xl px-6 font-bold" />
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-blue-400 tracking-widest">Especialidad</Label>
-                  <Input defaultValue="Odontología General / Ortodoncia" className="h-12 bg-black/40 border-white/10 text-white focus:border-blue-500 rounded-xl" />
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-sky-400 tracking-widest ml-1">Especialidad</Label>
+                  <Input defaultValue="Especialista en Ortodoncia Digital" className="h-14 bg-black/60 border-sky-500/20 text-white focus:border-sky-500 rounded-2xl px-6 font-bold" />
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="bg-black/20 p-6 flex justify-end">
-              <Button onClick={handleSave} disabled={loading} className="gap-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl px-8 h-12 font-black uppercase text-xs">
-                <Save size={18} /> Guardar Perfil
+            <CardFooter className="bg-black/40 p-10 flex justify-end">
+              <Button onClick={handleSave} disabled={loading} className="gap-3 bg-sky-600 hover:bg-sky-500 text-white rounded-2xl px-12 h-14 font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-sky-600/30 transition-all">
+                <Save size={22} /> Actualizar Perfil
               </Button>
             </CardFooter>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="notificaciones" className="mt-0">
-          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-purple-500/20">
-            <CardHeader>
-              <CardTitle className="text-white">Preferencias de Alertas</CardTitle>
-              <CardDescription className="text-slate-400">Configura las notificaciones automáticas.</CardDescription>
-            </CardHeader>
-            <CardContent className="p-8 space-y-6">
-              {[
-                { title: "Aviso de Citas", desc: "15 minutos antes de cada cita." },
-                { title: "Bajo Stock", desc: "Notificar cuando un insumo se agote." },
-                { title: "Reportes", desc: "Enviar resumen semanal al correo." }
-              ].map((item, i) => (
-                <div key={i} className="flex items-center justify-between p-6 bg-black/40 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all">
-                  <div className="space-y-1">
-                    <Label className="text-sm font-black text-white uppercase tracking-wider">{item.title}</Label>
-                    <p className="text-xs text-slate-500">{item.desc}</p>
-                  </div>
-                  <Switch className="data-[state=checked]:bg-purple-600" defaultChecked={i < 2} />
-                </div>
-              ))}
-            </CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="seguridad" className="mt-0">
-          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-red-500/20">
-            <CardHeader className="bg-red-500/5 p-8 border-b border-white/5">
-              <CardTitle className="text-white">Seguridad de la Cuenta</CardTitle>
-              <CardDescription className="text-slate-400">Administra tu acceso seguro.</CardDescription>
+          <Card className="border-purple-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] border-t-4 border-t-purple-600">
+            <CardHeader className="bg-purple-500/5 p-10 border-b border-white/5">
+              <CardTitle className="text-white font-black text-3xl">Seguridad de Cuenta</CardTitle>
+              <CardDescription className="text-purple-300 font-black uppercase text-[10px] tracking-widest mt-2">Protección de acceso al sistema clínico</CardDescription>
             </CardHeader>
-            <CardContent className="p-8 space-y-8">
-              <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase text-red-400 tracking-widest">Contraseña Actual</Label>
-                <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 text-white focus:border-red-500 rounded-xl" />
+            <CardContent className="p-10 space-y-10">
+              <div className="space-y-4">
+                <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest ml-1">Contraseña Maestra Actual</Label>
+                <Input type="password" placeholder="••••••••" className="h-14 bg-black/60 border-purple-500/20 text-white focus:border-purple-500 rounded-2xl px-6 font-bold" />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-red-400 tracking-widest">Nueva Contraseña</Label>
-                  <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 text-white focus:border-red-500 rounded-xl" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest ml-1">Nueva Clave de Acceso</Label>
+                  <Input type="password" placeholder="••••••••" className="h-14 bg-black/60 border-purple-500/20 text-white focus:border-purple-500 rounded-2xl px-6 font-bold" />
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-red-400 tracking-widest">Confirmar Contraseña</Label>
-                  <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 text-white focus:border-red-500 rounded-xl" />
+                <div className="space-y-4">
+                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest ml-1">Confirmar Nueva Clave</Label>
+                  <Input type="password" placeholder="••••••••" className="h-14 bg-black/60 border-purple-500/20 text-white focus:border-purple-500 rounded-2xl px-6 font-bold" />
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="bg-black/20 p-6 flex justify-end">
-              <Button variant="destructive" className="rounded-xl px-8 h-12 font-black uppercase text-xs tracking-widest shadow-xl shadow-red-500/20">
-                Actualizar Seguridad
+            <CardFooter className="bg-black/40 p-10 flex justify-end">
+              <Button variant="destructive" className="bg-purple-600 hover:bg-purple-500 rounded-2xl px-12 h-14 font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-purple-600/30 transition-all">
+                Guardar Nueva Seguridad
               </Button>
             </CardFooter>
           </Card>
