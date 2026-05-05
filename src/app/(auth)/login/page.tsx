@@ -71,7 +71,7 @@ export default function LoginPage() {
           <div className="inline-flex items-center justify-center p-8 bg-primary/5 rounded-full text-primary shadow-[0_0_60px_rgba(38,198,218,0.2)] mb-2 border border-primary/20 transition-transform group-hover:scale-110 duration-500 overflow-hidden">
             <ToothIcon size={120} />
           </div>
-          <h1 className="text-6xl font-headline font-black text-white tracking-tighter italic drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">Sys360</h1>
+          <h1 className="text-6xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 via-pink-500 to-purple-600 tracking-tighter italic drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">Sys360</h1>
           <p className="text-primary font-bold tracking-[0.4em] uppercase text-[10px] opacity-80">CLÍNICA ODONTOLÓGICA</p>
         </div>
 

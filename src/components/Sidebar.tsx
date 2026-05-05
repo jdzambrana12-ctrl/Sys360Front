@@ -57,7 +57,7 @@ export function Sidebar() {
           <ToothIcon className="text-secondary" size={48} />
         </div>
         <div className="text-center">
-          <h1 className="font-headline font-black text-3xl tracking-tighter text-white">Sys360</h1>
+          <h1 className="font-headline font-black text-3xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 via-pink-500 to-purple-600">Sys360</h1>
           <p className="text-[9px] text-secondary font-black uppercase tracking-[0.3em]">CLÍNICA ODONTOLÓGICA</p>
         </div>
       </div>
