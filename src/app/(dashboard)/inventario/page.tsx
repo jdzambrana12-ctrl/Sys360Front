@@ -34,14 +34,14 @@ export default function InventoryPage() {
     e.preventDefault();
     toast({
       title: "Registro exitoso",
-      description: "Se ha actualizado el stock del producto.",
+      description: "Se ha actualizado el stock del producto en el sistema Sys360.",
     });
     setIsDialogOpen(false);
   };
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold text-primary">Control de Inventario</h2>
           <p className="text-muted-foreground">Gestión de insumos dentales y alertas de reabastecimiento.</p>
@@ -58,28 +58,28 @@ export default function InventoryPage() {
                 Registrar Entrada
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
                 <DialogTitle>Nueva Entrada de Inventario</DialogTitle>
               </DialogHeader>
               <form onSubmit={handleAddStock} className="space-y-4 pt-4">
                 <div className="space-y-2">
-                  <Label>Producto</Label>
-                  <Input placeholder="Ej. Resina A3" required />
+                  <Label htmlFor="prod">Producto</Label>
+                  <Input id="prod" placeholder="Ej. Resina A3" required />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Cantidad</Label>
-                    <Input type="number" placeholder="0" required />
+                    <Label htmlFor="qty">Cantidad</Label>
+                    <Input id="qty" type="number" placeholder="0" required />
                   </div>
                   <div className="space-y-2">
-                    <Label>Costo Unitario</Label>
-                    <Input type="number" placeholder="0.00" />
+                    <Label htmlFor="cost">Costo Unitario (C$)</Label>
+                    <Input id="cost" type="number" placeholder="0" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Proveedor</Label>
-                  <Input placeholder="Distribuidora Dental S.A." />
+                  <Label htmlFor="prov">Proveedor</Label>
+                  <Input id="prov" placeholder="Distribuidora Dental S.A." />
                 </div>
                 <DialogFooter>
                   <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
@@ -96,30 +96,33 @@ export default function InventoryPage() {
           <CardHeader>
             <div className="flex items-center gap-2 text-amber-600">
               <AlertTriangle size={20} />
-              <CardTitle className="text-lg">Alertas Críticas</CardTitle>
+              <CardTitle className="text-lg">Stock Crítico</CardTitle>
             </div>
-            <CardDescription>Productos por debajo del stock mínimo.</CardDescription>
+            <CardDescription>Insumos por debajo del mínimo.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {inventory.filter(item => item.stock < item.minStock).map((item) => (
-              <div key={item.id} className="p-3 bg-white rounded-lg border border-amber-200 shadow-sm">
+              <div key={item.id} className="p-3 bg-white rounded-xl border border-amber-200 shadow-sm transition-all hover:shadow-md">
                 <p className="text-sm font-bold text-slate-800">{item.name}</p>
-                <div className="flex justify-between items-center mt-1">
-                  <span className="text-xs text-red-500 font-bold">{item.stock} {item.unit} restantes</span>
-                  <span className="text-[10px] text-muted-foreground">Mín: {item.minStock}</span>
+                <div className="flex justify-between items-center mt-2">
+                  <span className="text-xs text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded-full">{item.stock} {item.unit}</span>
+                  <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">Min: {item.minStock}</span>
                 </div>
               </div>
             ))}
+            {inventory.filter(item => item.stock < item.minStock).length === 0 && (
+              <p className="text-sm text-center py-4 text-muted-foreground">Todo el stock está en niveles óptimos.</p>
+            )}
           </CardContent>
         </Card>
 
         <Card className="lg:col-span-3 border-none shadow-md overflow-hidden bg-white">
-          <CardHeader className="flex flex-row items-center justify-between border-b pb-4">
-             <CardTitle className="text-lg">Stock de Materiales</CardTitle>
-             <div className="relative w-64">
+          <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-4 gap-4">
+             <CardTitle className="text-lg">Inventario General</CardTitle>
+             <div className="relative w-full sm:w-64">
                 <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input 
-                  placeholder="Buscar producto..." 
+                  placeholder="Buscar insumo..." 
                   className="pl-9 h-9" 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -142,25 +145,25 @@ export default function InventoryPage() {
                   const percentage = Math.min((item.stock / (item.minStock * 2)) * 100, 100);
                   const isLow = item.stock < item.minStock;
                   return (
-                    <TableRow key={item.id}>
+                    <TableRow key={item.id} className="hover:bg-accent/5 transition-colors">
                       <TableCell className="font-semibold">{item.name}</TableCell>
                       <TableCell>
-                        <span className="text-xs bg-accent px-2 py-0.5 rounded text-primary font-medium">
+                        <span className="text-[10px] bg-primary/5 px-2 py-1 rounded-full text-primary font-bold uppercase tracking-wider">
                           {item.category}
                         </span>
                       </TableCell>
-                      <TableCell className="w-[200px]">
+                      <TableCell className="w-[180px]">
                         <div className="space-y-1">
-                          <Progress value={percentage} className={`h-2 ${isLow ? 'bg-red-500' : 'bg-primary'}`} />
+                          <Progress value={percentage} className={`h-1.5 ${isLow ? 'bg-red-500' : 'bg-primary'}`} />
                         </div>
                       </TableCell>
                       <TableCell>
-                        <span className={`font-bold ${isLow ? 'text-red-500' : 'text-primary'}`}>
+                        <span className={`font-bold ${isLow ? 'text-red-600' : 'text-primary'}`}>
                           {item.stock} {item.unit}
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button variant="ghost" size="sm">Detalles</Button>
+                        <Button variant="ghost" size="sm" className="h-8">Detalles</Button>
                       </TableCell>
                     </TableRow>
                   );

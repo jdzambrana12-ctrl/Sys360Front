@@ -1,6 +1,7 @@
 
 "use client"
 
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { 
   BarChart, 
@@ -38,9 +39,17 @@ const treatmentData = [
 const COLORS = ['#1F5CAD', '#26C6DA', '#FFBB28', '#FF8042', '#8884d8'];
 
 export default function ReportsPage() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold text-primary">Reportes Estadísticos</h2>
           <p className="text-muted-foreground">Análisis detallado del rendimiento de la clínica en Córdobas (C$).</p>
@@ -59,7 +68,7 @@ export default function ReportsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">C$ 298,000.00</div>
-            <p className="text-xs text-muted-foreground">+12.5% desde el último semestre</p>
+            <p className="text-xs text-muted-foreground">+12.5% vs periodo anterior</p>
           </CardContent>
         </Card>
         <Card className="border-none shadow-md bg-white">
@@ -95,19 +104,19 @@ export default function ReportsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card className="border-none shadow-md">
+        <Card className="border-none shadow-md bg-white">
           <CardHeader>
-            <CardTitle>Crecimiento de Ingresos Mensuales (C$)</CardTitle>
-            <CardDescription>Visualización de ingresos brutos por mes.</CardDescription>
+            <CardTitle>Ingresos Mensuales por Mes (C$)</CardTitle>
+            <CardDescription>Visualización de ingresos brutos acumulados.</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={incomeData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                 <XAxis dataKey="month" axisLine={false} tickLine={false} />
                 <YAxis axisLine={false} tickLine={false} />
                 <Tooltip 
-                  contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}}
+                  contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}}
                 />
                 <Bar dataKey="total" fill="#1F5CAD" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -115,10 +124,10 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-md">
+        <Card className="border-none shadow-md bg-white">
           <CardHeader>
             <CardTitle>Distribución por Tratamiento</CardTitle>
-            <CardDescription>Tipos de servicios más solicitados.</CardDescription>
+            <CardDescription>Servicios más solicitados en la clínica.</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px] flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">

@@ -10,14 +10,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Building2, User, Bell, Shield, Save, QrCode, Share2, Copy } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import Image from "next/image";
 
 export default function ConfigurationPage() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [appUrl, setAppUrl] = useState("");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setAppUrl(window.location.origin);
   }, []);
 
@@ -27,12 +28,13 @@ export default function ConfigurationPage() {
       setLoading(false);
       toast({
         title: "Configuración Guardada",
-        description: "Los cambios han sido aplicados correctamente.",
+        description: "Los cambios han sido aplicados correctamente en Sys360.",
       });
     }, 1000);
   };
 
   const copyUrl = () => {
+    if (!appUrl) return;
     navigator.clipboard.writeText(appUrl);
     toast({
       title: "URL Copiada",
@@ -40,32 +42,36 @@ export default function ConfigurationPage() {
     });
   };
 
-  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(appUrl)}`;
+  if (!mounted) return null;
+
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(appUrl || 'https://sys360.com')}`;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div>
-        <h2 className="text-3xl font-headline font-bold text-primary">Configuración del Sistema</h2>
-        <p className="text-muted-foreground">Administra la información de la clínica y tus preferencias personales.</p>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-headline font-bold text-primary">Configuración del Sistema</h2>
+          <p className="text-muted-foreground">Administra la información de la clínica y tus preferencias personales.</p>
+        </div>
       </div>
 
       <Tabs defaultValue="clinica" className="w-full">
-        <TabsList className="grid w-full grid-cols-5 max-w-3xl bg-white border">
-          <TabsTrigger value="clinica" className="gap-2"><Building2 size={16} /> Clínica</TabsTrigger>
-          <TabsTrigger value="perfil" className="gap-2"><User size={16} /> Perfil</TabsTrigger>
-          <TabsTrigger value="compartir" className="gap-2 text-secondary"><QrCode size={16} /> Compartir</TabsTrigger>
-          <TabsTrigger value="notificaciones" className="gap-2"><Bell size={16} /> Alertas</TabsTrigger>
-          <TabsTrigger value="seguridad" className="gap-2"><Shield size={16} /> Seguridad</TabsTrigger>
+        <TabsList className="flex flex-wrap h-auto p-1 bg-white border max-w-4xl">
+          <TabsTrigger value="clinica" className="gap-2 px-4 py-2 flex-1"><Building2 size={16} /> Clínica</TabsTrigger>
+          <TabsTrigger value="perfil" className="gap-2 px-4 py-2 flex-1"><User size={16} /> Perfil</TabsTrigger>
+          <TabsTrigger value="compartir" className="gap-2 px-4 py-2 flex-1 text-secondary font-bold"><QrCode size={16} /> Compartir</TabsTrigger>
+          <TabsTrigger value="notificaciones" className="gap-2 px-4 py-2 flex-1"><Bell size={16} /> Alertas</TabsTrigger>
+          <TabsTrigger value="seguridad" className="gap-2 px-4 py-2 flex-1"><Shield size={16} /> Seguridad</TabsTrigger>
         </TabsList>
 
         <TabsContent value="clinica" className="mt-6">
-          <Card className="border-none shadow-md">
+          <Card className="border-none shadow-md bg-white">
             <CardHeader>
               <CardTitle>Información de la Clínica</CardTitle>
-              <CardDescription>Estos datos aparecerán en tus facturas y comunicaciones.</CardDescription>
+              <CardDescription>Estos datos aparecerán en tus facturas (C$) y comunicaciones.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="clinicName">Nombre de la Clínica</Label>
                   <Input id="clinicName" defaultValue="Sys360 OdontoGestor" />
@@ -88,8 +94,8 @@ export default function ConfigurationPage() {
                 <Input id="clinicAddress" defaultValue="Managua, Nicaragua - De los Semáforos 2c al Norte" />
               </div>
             </CardContent>
-            <CardFooter className="border-t bg-muted/30 pt-4">
-              <Button onClick={handleSave} disabled={loading} className="gap-2 ml-auto">
+            <CardFooter className="border-t bg-muted/20 pt-4 flex justify-end">
+              <Button onClick={handleSave} disabled={loading} className="gap-2">
                 <Save size={16} /> {loading ? "Guardando..." : "Guardar Cambios"}
               </Button>
             </CardFooter>
@@ -97,35 +103,33 @@ export default function ConfigurationPage() {
         </TabsContent>
 
         <TabsContent value="compartir" className="mt-6">
-          <Card className="border-none shadow-md">
+          <Card className="border-none shadow-md bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Share2 className="text-secondary" />
                 Acceso Rápido QR
               </CardTitle>
-              <CardDescription>Escanea este código para que otras personas puedan ver el proyecto desde sus dispositivos.</CardDescription>
+              <CardDescription>Cualquier persona con este código podrá ver el ecosistema digital Sys360.</CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center p-8 space-y-6">
-              <div className="p-4 bg-white rounded-3xl shadow-xl border-4 border-primary/10">
-                {appUrl && (
-                  <img 
-                    src={qrImageUrl} 
-                    alt="QR Code Access" 
-                    width={200} 
-                    height={200}
-                    className="rounded-lg"
-                  />
-                )}
+            <CardContent className="flex flex-col items-center justify-center p-12 space-y-8">
+              <div className="p-6 bg-white rounded-3xl shadow-2xl border-4 border-primary/5">
+                <img 
+                  src={qrImageUrl} 
+                  alt="QR Code Access" 
+                  width={220} 
+                  height={220}
+                  className="rounded-lg"
+                />
               </div>
               <div className="w-full max-w-md space-y-4">
-                <div className="flex items-center gap-2 p-3 bg-accent/30 rounded-xl border border-primary/10">
+                <div className="flex items-center gap-2 p-4 bg-accent/30 rounded-2xl border border-primary/10">
                   <span className="text-xs font-mono truncate flex-1 text-slate-600">{appUrl}</span>
-                  <Button variant="ghost" size="icon" onClick={copyUrl}>
+                  <Button variant="ghost" size="icon" onClick={copyUrl} className="hover:bg-primary/10">
                     <Copy size={16} className="text-primary" />
                   </Button>
                 </div>
-                <p className="text-center text-sm text-muted-foreground">
-                  Cualquier persona con este código o enlace podrá acceder a la plataforma demostrativa de Sys360.
+                <p className="text-center text-sm text-muted-foreground px-6 italic">
+                  Escanea el código con la cámara de tu celular para abrir este proyecto en tu dispositivo móvil instantáneamente.
                 </p>
               </div>
             </CardContent>
@@ -133,22 +137,22 @@ export default function ConfigurationPage() {
         </TabsContent>
 
         <TabsContent value="perfil" className="mt-6">
-          <Card className="border-none shadow-md">
+          <Card className="border-none shadow-md bg-white">
             <CardHeader>
               <CardTitle>Perfil del Profesional</CardTitle>
-              <CardDescription>Gestiona tu información personal y profesional.</CardDescription>
+              <CardDescription>Gestiona tu información personal y especialidad clínica.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center gap-6 mb-6">
-                <div className="h-24 w-24 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl font-bold border-2 border-primary/20">
+            <CardContent className="space-y-6">
+              <div className="flex items-center gap-8 mb-4">
+                <div className="h-28 w-28 bg-primary/10 rounded-full flex items-center justify-center text-primary text-4xl font-bold border-4 border-white shadow-xl">
                   DR
                 </div>
-                <div>
-                  <Button variant="outline" size="sm">Cambiar Foto</Button>
-                  <p className="text-xs text-muted-foreground mt-2">JPG, PNG o GIF. Máx 2MB.</p>
+                <div className="space-y-2">
+                  <Button variant="outline" size="sm" className="h-9">Cambiar Foto</Button>
+                  <p className="text-[10px] text-muted-foreground uppercase font-bold">Máximo 2MB (JPG, PNG)</p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="userName">Nombre Completo</Label>
                   <Input id="userName" defaultValue="Dr. Sys360 Admin" />
@@ -159,8 +163,8 @@ export default function ConfigurationPage() {
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="border-t bg-muted/30 pt-4">
-              <Button onClick={handleSave} disabled={loading} className="gap-2 ml-auto">
+            <CardFooter className="border-t bg-muted/20 pt-4 flex justify-end">
+              <Button onClick={handleSave} disabled={loading} className="gap-2">
                 <Save size={16} /> Guardar Perfil
               </Button>
             </CardFooter>
@@ -168,50 +172,61 @@ export default function ConfigurationPage() {
         </TabsContent>
 
         <TabsContent value="notificaciones" className="mt-6">
-          <Card className="border-none shadow-md">
+          <Card className="border-none shadow-md bg-white">
             <CardHeader>
-              <CardTitle>Preferencias de Notificación</CardTitle>
-              <CardDescription>Configura cómo quieres recibir alertas del sistema.</CardDescription>
+              <CardTitle>Preferencias de Alertas</CardTitle>
+              <CardDescription>Configura las notificaciones automáticas del sistema.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label className="text-base">Aviso de Próximas Citas</Label>
-                  <p className="text-sm text-muted-foreground">Recibe un aviso 15 minutos antes de cada cita.</p>
+            <CardContent className="space-y-8 py-6">
+              <div className="flex items-center justify-between p-4 bg-muted/10 rounded-xl">
+                <div className="space-y-1">
+                  <Label className="text-base font-bold">Aviso de Próximas Citas</Label>
+                  <p className="text-xs text-muted-foreground">Recibe un aviso 15 minutos antes de cada cita agendada.</p>
                 </div>
                 <Switch defaultChecked />
               </div>
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label className="text-base">Alertas de Bajo Inventario</Label>
-                  <p className="text-sm text-muted-foreground">Notificar cuando un insumo esté por agotarse.</p>
+              <div className="flex items-center justify-between p-4 bg-muted/10 rounded-xl">
+                <div className="space-y-1">
+                  <Label className="text-base font-bold">Alertas de Bajo Stock</Label>
+                  <p className="text-xs text-muted-foreground">Notificar cuando un insumo dental esté por agotarse.</p>
                 </div>
                 <Switch defaultChecked />
+              </div>
+              <div className="flex items-center justify-between p-4 bg-muted/10 rounded-xl">
+                <div className="space-y-1">
+                  <Label className="text-base font-bold">Reportes Semanales</Label>
+                  <p className="text-xs text-muted-foreground">Enviar resumen de ingresos en C$ al correo los lunes.</p>
+                </div>
+                <Switch />
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="seguridad" className="mt-6">
-          <Card className="border-none shadow-md">
+          <Card className="border-none shadow-md bg-white">
             <CardHeader>
               <CardTitle>Seguridad de la Cuenta</CardTitle>
-              <CardDescription>Actualiza tu contraseña y configura la seguridad.</CardDescription>
+              <CardDescription>Administra el acceso seguro a tu panel Sys360.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="currPass">Contraseña Actual</Label>
                 <Input id="currPass" type="password" />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="newPass">Nueva Contraseña</Label>
                   <Input id="newPass" type="password" />
                 </div>
+                <div className="space-y-2">
+                  <Label htmlFor="confPass">Confirmar Contraseña</Label>
+                  <Input id="confPass" type="password" />
+                </div>
               </div>
             </CardContent>
-            <CardFooter className="border-t bg-muted/30 pt-4">
-              <Button onClick={handleSave} variant="destructive" className="gap-2 ml-auto">
+            <CardFooter className="border-t bg-muted/20 pt-4 flex justify-end">
+              <Button onClick={handleSave} variant="destructive" className="gap-2">
                 Actualizar Seguridad
               </Button>
             </CardFooter>

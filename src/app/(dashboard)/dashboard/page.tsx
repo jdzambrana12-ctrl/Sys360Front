@@ -10,7 +10,6 @@ import {
   AlertCircle,
   Clock,
   CheckCircle2,
-  MoreHorizontal,
   QrCode,
   ExternalLink
 } from "lucide-react";
@@ -52,24 +51,22 @@ const stats = [
   { title: "Bajo Stock", value: "5", icon: AlertCircle, color: "text-red-500", trend: "Requiere atención" },
 ];
 
-const recentAppointments = [
-  { patient: "Ana García", treatment: "Limpieza Dental", time: "09:00 AM", status: "Completado" },
-  { patient: "Carlos Ruiz", treatment: "Extracción", time: "10:30 AM", status: "En Proceso" },
-  { patient: "Elena Torres", treatment: "Ortodoncia", time: "12:00 PM", status: "Pendiente" },
-];
-
 export default function DashboardPage() {
   const [appUrl, setAppUrl] = useState("");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setAppUrl(window.location.origin);
   }, []);
 
-  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(appUrl)}`;
+  if (!mounted) return null;
+
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(appUrl || 'https://sys360.com')}`;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold text-primary">Bienvenido, Dr. Sys360</h2>
           <p className="text-muted-foreground">Resumen general de tu clínica hoy.</p>
@@ -109,7 +106,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-md">
+        <Card className="lg:col-span-2 border-none shadow-md bg-white">
           <CardHeader>
             <CardTitle>Citas Semanales</CardTitle>
             <CardDescription>Flujo de pacientes durante los últimos 6 días laborales.</CardDescription>
@@ -130,30 +127,28 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-md overflow-hidden">
+        <Card className="border-none shadow-md overflow-hidden bg-white">
           <CardHeader className="flex flex-row items-center justify-between pb-2 bg-slate-50 border-b">
             <div>
               <CardTitle className="text-lg">Acceso Rápido QR</CardTitle>
-              <CardDescription>Comparte el acceso al sistema</CardDescription>
+              <CardDescription>Escanea con tu móvil</CardDescription>
             </div>
             <QrCode size={20} className="text-secondary" />
           </CardHeader>
           <CardContent className="flex flex-col items-center justify-center pt-6 space-y-4">
-            <div className="p-2 bg-white rounded-xl shadow-inner border">
-              {appUrl && (
-                <img 
-                  src={qrImageUrl} 
-                  alt="QR Access" 
-                  width={120} 
-                  height={120}
-                  className="rounded-sm"
-                />
-              )}
+            <div className="p-3 bg-white rounded-xl shadow-inner border">
+              <img 
+                src={qrImageUrl} 
+                alt="QR Access" 
+                width={140} 
+                height={140}
+                className="rounded-sm"
+              />
             </div>
-            <p className="text-[10px] text-center text-muted-foreground leading-tight">
-              Escanea con la cámara de tu celular para abrir este proyecto instantáneamente.
+            <p className="text-[10px] text-center text-muted-foreground leading-tight px-4">
+              Abre la cámara de tu celular para acceder instantáneamente a la plataforma Sys360.
             </p>
-            <Button asChild variant="outline" size="sm" className="w-full text-xs h-8">
+            <Button asChild variant="outline" size="sm" className="w-full text-xs h-9">
               <Link href="/configuracion">Gestionar Acceso</Link>
             </Button>
           </CardContent>
@@ -161,10 +156,10 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card className="border-none shadow-md">
+        <Card className="border-none shadow-md bg-white">
           <CardHeader>
-            <CardTitle>Rendimiento Financiero (Córdobas)</CardTitle>
-            <CardDescription>Ingresos facturados los últimos 5 meses.</CardDescription>
+            <CardTitle>Ingresos Mensuales (C$)</CardTitle>
+            <CardDescription>Rendimiento facturado últimos 5 meses.</CardDescription>
           </CardHeader>
           <CardContent className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -181,23 +176,23 @@ export default function DashboardPage() {
 
         <Card className="border-none shadow-md bg-primary text-white">
           <CardHeader>
-            <CardTitle className="text-white">Recordatorios del Sistema</CardTitle>
-            <CardDescription className="text-white/70">Tareas pendientes de gestión clínica.</CardDescription>
+            <CardTitle className="text-white">Recordatorios Sys360</CardTitle>
+            <CardDescription className="text-white/70">Gestión clínica pendiente.</CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-4">
-              <li className="flex gap-3 items-start">
+              <li className="flex gap-3 items-start bg-white/5 p-3 rounded-xl border border-white/10">
                 <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
                 <div>
-                  <p className="font-medium text-sm">Actualizar inventario de resinas</p>
-                  <p className="text-xs text-white/60 italic">Stock actual: 2 unidades</p>
+                  <p className="font-semibold text-sm">Actualizar inventario de resinas</p>
+                  <p className="text-xs text-white/60">Quedan solo 2 unidades de Resina A2.</p>
                 </div>
               </li>
-              <li className="flex gap-3 items-start">
+              <li className="flex gap-3 items-start bg-white/5 p-3 rounded-xl border border-white/10">
                 <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
                 <div>
-                  <p className="font-medium text-sm">Confirmar citas para mañana Lunes</p>
-                  <p className="text-xs text-white/60 italic">12 pacientes por contactar</p>
+                  <p className="font-semibold text-sm">Confirmar citas del lunes</p>
+                  <p className="text-xs text-white/60">12 pacientes esperan confirmación.</p>
                 </div>
               </li>
             </ul>
