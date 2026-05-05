@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react";
@@ -5,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Package, Plus, AlertTriangle, RefreshCw, Search, ArrowRight } from "lucide-react";
+import { Package, Plus, AlertTriangle, RefreshCw, Search, ArrowRight, Boxes } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
@@ -49,48 +50,53 @@ export default function InventoryPage() {
     <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-4xl font-headline font-bold text-white tracking-tight">Control de Inventario</h2>
-          <p className="text-secondary font-medium tracking-wide">Gestión estratégica de insumos clínicos</p>
+          <h2 className="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-pink-500 to-sky-400 tracking-tight">
+            Control de Inventario
+          </h2>
+          <p className="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] flex items-center gap-2">
+            <Boxes size={14} className="text-pink-500" />
+            Stock Crítico Sys360 • Rojo, Rosado y Celeste
+          </p>
         </div>
-        <div className="flex gap-3">
-          <Button variant="outline" className="gap-2 border-white/10 text-white hover:bg-white/5 h-12">
-            <RefreshCw size={18} />
+        <div className="flex gap-4">
+          <Button variant="outline" className="movable-button gap-2 border-sky-500/20 text-sky-400 hover:bg-sky-500/10 h-14 px-8 rounded-2xl font-black uppercase text-xs">
+            <RefreshCw size={20} />
             Sincronizar
           </Button>
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-primary hover:bg-primary/90 text-black font-bold h-12 gap-2 shadow-lg shadow-primary/20 transition-all hover:scale-105">
-                <Plus size={20} />
+              <Button className="movable-button bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white font-black h-14 px-8 gap-3 shadow-2xl shadow-pink-600/20 rounded-2xl transition-all">
+                <Plus size={24} />
                 Registrar Insumo
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-slate-900 border-white/10 text-white sm:max-w-[450px]">
+            <DialogContent className="bg-slate-950 border-pink-500/20 text-white sm:max-w-[500px] rounded-[2.5rem] shadow-3xl">
               <DialogHeader>
-                <DialogTitle className="text-2xl font-bold">Nueva Entrada</DialogTitle>
-                <CardDescription className="text-slate-400">Añade stock al inventario general.</CardDescription>
+                <DialogTitle className="text-3xl font-black text-red-500 uppercase tracking-tighter">Nueva Entrada</DialogTitle>
+                <CardDescription className="text-slate-400 font-bold italic">Actualización estratégica de existencia clínica.</CardDescription>
               </DialogHeader>
               <form onSubmit={handleAddStock} className="space-y-6 pt-6">
-                <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Nombre del Producto</Label>
-                  <Input placeholder="Ej. Resina A3 Universal" className="bg-white/5 border-white/10 text-white" required />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Producto / Insumo</Label>
+                  <Input placeholder="Ej. Resina A3 Universal" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" required />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Cantidad</Label>
-                    <Input type="number" placeholder="0" className="bg-white/5 border-white/10 text-white" required />
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Cantidad Nueva</Label>
+                    <Input type="number" placeholder="0" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" required />
                   </div>
-                  <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Costo Unit. (C$)</Label>
-                    <Input type="number" placeholder="0.00" className="bg-white/5 border-white/10 text-white" />
+                  <div className="space-y-3">
+                    <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Costo Unitario (C$)</Label>
+                    <Input type="number" placeholder="0.00" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Categoría</Label>
-                  <Input placeholder="Materiales / Fármacos" className="bg-white/5 border-white/10 text-white" />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Categoría Operativa</Label>
+                  <Input placeholder="Materiales / Fármacos" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" />
                 </div>
-                <DialogFooter className="pt-4">
-                  <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-slate-400 hover:text-white">Cancelar</Button>
-                  <Button type="submit" className="bg-primary text-black font-bold flex-1">Guardar Registro</Button>
+                <DialogFooter className="pt-6">
+                  <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-slate-500 font-bold">Cerrar</Button>
+                  <Button type="submit" className="bg-pink-600 hover:bg-pink-500 text-white font-black flex-1 h-14 rounded-2xl uppercase text-xs tracking-widest shadow-xl shadow-pink-600/20">Guardar Registro</Button>
                 </DialogFooter>
               </form>
             </DialogContent>
@@ -99,49 +105,50 @@ export default function InventoryPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <Card className="lg:col-span-1 border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl rounded-3xl h-fit">
-          <CardHeader className="bg-amber-500/10 border-b border-amber-500/20 rounded-t-3xl">
-            <div className="flex items-center gap-2 text-amber-400">
-              <AlertTriangle size={20} />
-              <CardTitle className="text-lg">Alertas de Stock</CardTitle>
+        <Card className="lg:col-span-1 border-red-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] h-fit border-t-4 border-t-red-600">
+          <CardHeader className="bg-red-600/5 border-b border-red-500/10 p-8">
+            <div className="flex items-center gap-3 text-red-500">
+              <AlertTriangle size={24} />
+              <CardTitle className="text-xl font-black uppercase tracking-tight">Alertas Críticas</CardTitle>
             </div>
-            <CardDescription className="text-amber-400/60 font-medium">Insumos en nivel crítico</CardDescription>
+            <CardDescription className="text-red-400/60 font-black uppercase text-[9px] tracking-widest mt-2">Bajo nivel de existencia</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-6">
+          <CardContent className="space-y-4 p-8">
             {inventory.filter(item => item.stock < item.minStock).map((item) => (
-              <div key={item.id} className="p-4 bg-white/5 rounded-2xl border border-white/5 hover:border-amber-500/30 transition-all group">
-                <p className="text-sm font-bold text-white group-hover:text-amber-400">{item.name}</p>
-                <div className="flex justify-between items-center mt-3">
-                  <span className="text-xs font-black text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full uppercase tracking-tighter">{item.stock} {item.unit}</span>
-                  <ArrowRight size={14} className="text-slate-600 group-hover:translate-x-1 transition-transform" />
+              <div key={item.id} className="p-5 bg-black/40 rounded-2xl border border-red-500/10 hover:border-red-500/30 transition-all group relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-1 h-full bg-red-600" />
+                <p className="text-sm font-black text-white group-hover:text-red-500 transition-colors uppercase tracking-tight">{item.name}</p>
+                <div className="flex justify-between items-center mt-4">
+                  <span className="text-[10px] font-black text-red-400 bg-red-400/10 px-3 py-1.5 rounded-xl uppercase tracking-widest border border-red-500/20">{item.stock} {item.unit}</span>
+                  <ArrowRight size={16} className="text-slate-700 group-hover:text-red-500 group-hover:translate-x-1 transition-all" />
                 </div>
               </div>
             ))}
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3 border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden">
-          <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between bg-white/5 p-8 border-b border-white/5 gap-4">
-             <CardTitle className="text-xl text-white">Inventario General de Clínica</CardTitle>
-             <div className="relative w-full sm:w-80">
-                <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+        <Card className="lg:col-span-3 border-sky-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-4 border-t-sky-500">
+          <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between bg-sky-500/5 p-10 border-b border-sky-500/10 gap-8">
+             <CardTitle className="text-2xl text-white font-black uppercase tracking-tighter">Inventario General de Clínica</CardTitle>
+             <div className="relative w-full lg:w-96">
+                <Search className="absolute left-4 top-4 h-5 w-5 text-sky-500" />
                 <Input 
-                  placeholder="Filtrar por nombre..." 
-                  className="pl-10 h-11 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-primary" 
+                  placeholder="Filtrar por nombre de insumo..." 
+                  className="pl-12 h-14 bg-black/60 border-sky-500/20 text-white font-bold rounded-2xl focus:border-sky-400" 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
              </div>
           </CardHeader>
-          <CardContent className="p-0">
+          <CardContent className="p-0 overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-white/5 border-white/10 hover:bg-white/5">
-                  <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest pl-8">Insumo</TableHead>
-                  <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Categoría</TableHead>
-                  <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Nivel de Stock</TableHead>
-                  <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Existencia</TableHead>
-                  <TableHead className="text-right text-[10px] font-black uppercase text-slate-500 tracking-widest pr-8">Acción</TableHead>
+                <TableRow className="bg-black/40 border-sky-500/10 hover:bg-black/40">
+                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest pl-10 py-8">Insumo / Material</TableHead>
+                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest">Categoría</TableHead>
+                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest">Nivel de Stock</TableHead>
+                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest">Existencia</TableHead>
+                  <TableHead className="text-right text-sky-500 font-black uppercase text-[10px] tracking-widest pr-10">Acción</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -149,25 +156,29 @@ export default function InventoryPage() {
                   const percentage = Math.min((item.stock / (item.minStock * 2)) * 100, 100);
                   const isLow = item.stock < item.minStock;
                   return (
-                    <TableRow key={item.id} className="border-white/5 hover:bg-white/5 transition-colors group">
-                      <TableCell className="font-bold text-white pl-8">{item.name}</TableCell>
+                    <TableRow key={item.id} className="border-sky-500/5 hover:bg-sky-500/5 transition-all group h-24">
+                      <TableCell className="font-black text-white text-base tracking-tight pl-10">{item.name}</TableCell>
                       <TableCell>
-                        <span className="text-[10px] bg-primary/10 px-3 py-1 rounded-full text-primary font-black uppercase tracking-widest border border-primary/20">
+                        <span className="text-[10px] bg-pink-500/10 px-4 py-1.5 rounded-xl text-pink-400 font-black uppercase tracking-widest border border-pink-500/20">
                           {item.category}
                         </span>
                       </TableCell>
-                      <TableCell className="w-[180px]">
-                        <div className="space-y-2">
-                          <Progress value={percentage} className={`h-1.5 ${isLow ? 'bg-amber-500/20' : 'bg-primary/20'}`} />
+                      <TableCell className="w-[200px]">
+                        <div className="space-y-3">
+                          <div className="flex justify-between text-[9px] font-black uppercase tracking-tighter text-slate-500">
+                            <span>0%</span>
+                            <span>{percentage.toFixed(0)}%</span>
+                          </div>
+                          <Progress value={percentage} className={`h-2.5 ${isLow ? 'bg-red-900/40' : 'bg-sky-900/40'}`} />
                         </div>
                       </TableCell>
                       <TableCell>
-                        <span className={`font-black text-sm ${isLow ? 'text-amber-400' : 'text-white'}`}>
+                        <span className={`font-black text-lg tracking-tighter ${isLow ? 'text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.4)]' : 'text-sky-400'}`}>
                           {item.stock} {item.unit}
                         </span>
                       </TableCell>
-                      <TableCell className="text-right pr-8">
-                        <Button variant="ghost" size="sm" className="h-8 text-slate-400 hover:text-white hover:bg-white/5">Editar</Button>
+                      <TableCell className="text-right pr-10">
+                        <Button variant="ghost" size="sm" className="h-10 px-6 text-slate-500 hover:text-white hover:bg-white/5 rounded-xl font-black uppercase text-[10px] tracking-widest">Editar</Button>
                       </TableCell>
                     </TableRow>
                   );
