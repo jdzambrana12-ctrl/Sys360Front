@@ -12,7 +12,8 @@ import {
   BarChart3, 
   MessageSquareQuote, 
   Settings,
-  LogOut
+  LogOut,
+  MessageCircle
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ToothIcon } from "@/components/ToothIcon";
@@ -43,6 +44,11 @@ export function Sidebar() {
     setTimeout(() => {
       router.push("/login");
     }, 800);
+  };
+
+  const openWhatsApp = (number: string) => {
+    const cleanNumber = number.replace(/\s+/g, '').replace('+', '');
+    window.open(`https://wa.me/${cleanNumber}`, '_blank');
   };
 
   return (
@@ -96,9 +102,33 @@ export function Sidebar() {
           <LogOut className="h-5 w-5" />
           <span>Cerrar Sesión</span>
         </button>
-        <div className="pt-4 pb-2 px-4 border-t border-white/5 text-center">
-          <p className="text-[10px] text-slate-500">Soporte Técnico</p>
-          <p className="text-xs font-medium text-secondary">+505 78189040</p>
+        
+        {/* MULTIPLE WHATSAPP CONTACTS IN SIDEBAR */}
+        <div className="pt-4 pb-2 px-2 border-t border-white/5">
+          <p className="text-[9px] text-slate-500 uppercase font-bold mb-2 px-2">Soporte WhatsApp</p>
+          <div className="space-y-1">
+            <button 
+              onClick={() => openWhatsApp("+505 81422197")}
+              className="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-[10px] text-slate-400 hover:bg-white/5 hover:text-secondary transition-colors"
+            >
+              <span className="truncate">Soporte 1</span>
+              <MessageCircle size={12} className="shrink-0" />
+            </button>
+            <button 
+              onClick={() => openWhatsApp("+505 85418905")}
+              className="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-[10px] text-slate-400 hover:bg-white/5 hover:text-secondary transition-colors"
+            >
+              <span className="truncate">Soporte 2</span>
+              <MessageCircle size={12} className="shrink-0" />
+            </button>
+            <button 
+              onClick={() => openWhatsApp("+505 78189040")}
+              className="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-[10px] text-slate-400 hover:bg-white/5 hover:text-secondary transition-colors"
+            >
+              <span className="truncate">Atención</span>
+              <MessageCircle size={12} className="shrink-0" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
