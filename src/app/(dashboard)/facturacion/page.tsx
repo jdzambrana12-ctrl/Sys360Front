@@ -1,0 +1,113 @@
+
+"use client"
+
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Download, FilePlus, Search, DollarSign, Wallet, CreditCard } from "lucide-react";
+
+const invoices = [
+  { id: "INV-2024-001", patient: "Ana García", amount: 150.00, status: "Pagado", date: "10/06/2024" },
+  { id: "INV-2024-002", patient: "Carlos Ruiz", amount: 850.00, status: "Pendiente", date: "11/06/2024" },
+  { id: "INV-2024-003", patient: "Elena Torres", amount: 200.00, status: "Vencido", date: "05/06/2024" },
+  { id: "INV-2024-004", patient: "Juan Pérez", amount: 1200.00, status: "Parcial", date: "08/06/2024" },
+];
+
+export default function BillingPage() {
+  return (
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-3xl font-headline font-bold text-primary">Módulo de Facturación</h2>
+          <p className="text-muted-foreground">Gestiona cobros, facturas y reportes financieros de la clínica.</p>
+        </div>
+        <Button className="bg-primary hover:bg-primary/90 text-white font-semibold gap-2">
+          <FilePlus size={18} />
+          Nueva Factura
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="bg-white border-none shadow-sm">
+          <CardHeader className="pb-2">
+            <CardDescription className="text-xs uppercase font-bold tracking-wider">Total Facturado Mes</CardDescription>
+            <CardTitle className="text-2xl text-primary flex items-center justify-between">
+              $12,450.00
+              <DollarSign className="text-green-500" />
+            </CardTitle>
+          </CardHeader>
+        </Card>
+        <Card className="bg-white border-none shadow-sm">
+          <CardHeader className="pb-2">
+            <CardDescription className="text-xs uppercase font-bold tracking-wider">Cuentas por Cobrar</CardDescription>
+            <CardTitle className="text-2xl text-primary flex items-center justify-between">
+              $3,200.00
+              <Wallet className="text-amber-500" />
+            </CardTitle>
+          </CardHeader>
+        </Card>
+        <Card className="bg-white border-none shadow-sm">
+          <CardHeader className="pb-2">
+            <CardDescription className="text-xs uppercase font-bold tracking-wider">Pagos de Hoy</CardDescription>
+            <CardTitle className="text-2xl text-primary flex items-center justify-between">
+              $850.00
+              <CreditCard className="text-secondary" />
+            </CardTitle>
+          </CardHeader>
+        </Card>
+      </div>
+
+      <Card className="border-none shadow-md overflow-hidden bg-white">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle className="text-lg">Facturas Recientes</CardTitle>
+          <div className="flex items-center gap-2">
+             <div className="relative">
+               <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+               <input placeholder="Buscar factura..." className="pl-9 h-9 w-64 rounded-md border text-sm" />
+             </div>
+             <Button variant="outline" size="sm">Filtros</Button>
+          </div>
+        </CardHeader>
+        <CardContent className="p-0">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted/30">
+                <TableHead>No. Factura</TableHead>
+                <TableHead>Paciente</TableHead>
+                <TableHead>Fecha</TableHead>
+                <TableHead>Monto</TableHead>
+                <TableHead>Estado</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {invoices.map((inv) => (
+                <TableRow key={inv.id}>
+                  <TableCell className="font-mono text-xs font-bold">{inv.id}</TableCell>
+                  <TableCell className="font-medium">{inv.patient}</TableCell>
+                  <TableCell>{inv.date}</TableCell>
+                  <TableCell className="font-bold text-primary">${inv.amount.toFixed(2)}</TableCell>
+                  <TableCell>
+                    <Badge variant={
+                      inv.status === 'Pagado' ? 'default' : 
+                      inv.status === 'Vencido' ? 'destructive' : 
+                      'secondary'
+                    } className={inv.status === 'Pagado' ? 'bg-green-100 text-green-700 hover:bg-green-200' : ''}>
+                      {inv.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button variant="ghost" size="icon" title="Descargar PDF">
+                      <Download size={16} />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
