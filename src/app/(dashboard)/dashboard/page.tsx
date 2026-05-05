@@ -9,14 +9,13 @@ import {
   TrendingUp, 
   Clock,
   QrCode,
-  ExternalLink,
   CheckCircle2,
   PlayCircle,
   HelpCircle,
   XCircle,
   UserCheck,
   MessageCircle,
-  Phone
+  ArrowUpRight
 } from "lucide-react";
 import {
   BarChart,
@@ -61,143 +60,140 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in zoom-in duration-500 pb-10">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-headline font-bold text-primary">Panel de Control</h2>
-          <p className="text-muted-foreground">Estatus operativo de Sys360 - {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}</p>
+          <h2 className="text-4xl font-headline font-bold text-white tracking-tight">Panel de Control</h2>
+          <p className="text-secondary font-medium tracking-wide">Estatus operativo Sys360 - {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}</p>
         </div>
+        <Button className="movable-button bg-secondary hover:bg-secondary/90 text-background font-bold gap-2">
+          <Calendar size={18} />
+          Agendar Nueva Cita
+        </Button>
       </div>
 
       {/* Main Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         {/* 1. Citas de Hoy */}
-        <Card className="border-none shadow-md bg-white overflow-hidden">
+        <Card className="interactive-card border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-xl">
           <CardHeader className="pb-2">
             <div className="flex justify-between items-center">
-              <CardTitle className="text-sm font-bold text-slate-500 uppercase tracking-wider">Citas de Hoy</CardTitle>
-              <Calendar className="h-5 w-5 text-primary" />
+              <CardTitle className="text-xs font-bold text-slate-400 uppercase tracking-widest">Citas de Hoy</CardTitle>
+              <Calendar className="h-5 w-5 text-secondary" />
             </div>
             <div className="mt-2">
-              <span className="text-4xl font-bold text-slate-900">18</span>
-              <span className="ml-2 text-xs font-medium text-muted-foreground">Total agendadas</span>
+              <span className="text-5xl font-bold text-white">18</span>
+              <span className="ml-2 text-xs font-semibold text-slate-500 uppercase">Pacientes</span>
             </div>
           </CardHeader>
-          <CardContent className="grid grid-cols-2 gap-4 pt-4 border-t mt-2">
-            <div className="flex items-center gap-2 p-2 bg-green-50 rounded-lg">
-              <CheckCircle2 size={16} className="text-green-600" />
-              <div className="text-xs">
-                <p className="font-bold text-green-700">10</p>
-                <p className="text-[10px] text-green-600/70 font-medium">Realizadas</p>
+          <CardContent className="grid grid-cols-2 gap-3 pt-4 border-t border-white/5 mt-2">
+            <div className="flex items-center gap-2 p-3 bg-green-500/10 rounded-xl border border-green-500/20">
+              <CheckCircle2 size={16} className="text-green-400" />
+              <div>
+                <p className="font-bold text-white text-sm">10</p>
+                <p className="text-[10px] text-green-400/80 font-bold uppercase">Realizadas</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 p-2 bg-blue-50 rounded-lg">
-              <PlayCircle size={16} className="text-blue-600" />
-              <div className="text-xs">
-                <p className="font-bold text-blue-700">2</p>
-                <p className="text-[10px] text-blue-600/70 font-medium">En progreso</p>
+            <div className="flex items-center gap-2 p-3 bg-blue-500/10 rounded-xl border border-blue-500/20">
+              <PlayCircle size={16} className="text-blue-400" />
+              <div>
+                <p className="font-bold text-white text-sm">2</p>
+                <p className="text-[10px] text-blue-400/80 font-bold uppercase">En curso</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 p-2 bg-amber-50 rounded-lg">
-              <HelpCircle size={16} className="text-amber-600" />
-              <div className="text-xs">
-                <p className="font-bold text-amber-700">4</p>
-                <p className="text-[10px] text-amber-600/70 font-medium">Pendientes</p>
+            <div className="flex items-center gap-2 p-3 bg-amber-500/10 rounded-xl border border-amber-500/20">
+              <HelpCircle size={16} className="text-amber-400" />
+              <div>
+                <p className="font-bold text-white text-sm">4</p>
+                <p className="text-[10px] text-amber-400/80 font-bold uppercase">Pendientes</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 p-2 bg-red-50 rounded-lg">
-              <XCircle size={16} className="text-red-600" />
-              <div className="text-xs">
-                <p className="font-bold text-red-700">2</p>
-                <p className="text-[10px] text-red-600/70 font-medium">Canceladas</p>
+            <div className="flex items-center gap-2 p-3 bg-red-500/10 rounded-xl border border-red-500/20">
+              <XCircle size={16} className="text-red-400" />
+              <div>
+                <p className="font-bold text-white text-sm">2</p>
+                <p className="text-[10px] text-red-400/80 font-bold uppercase">Canceladas</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
         {/* 2. Ingresos del Día */}
-        <Card className="border-none shadow-md bg-white overflow-hidden">
+        <Card className="interactive-card border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-xl">
           <CardHeader className="pb-2">
             <div className="flex justify-between items-center">
-              <CardTitle className="text-sm font-bold text-slate-500 uppercase tracking-wider">Ingresos del Día</CardTitle>
+              <CardTitle className="text-xs font-bold text-slate-400 uppercase tracking-widest">Ingresos del Día</CardTitle>
               <TrendingUp className="h-5 w-5 text-secondary" />
             </div>
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold text-slate-900">C$ 8,500.00</span>
-                <span className="text-sm font-bold text-secondary bg-secondary/10 px-2 py-1 rounded-md">Córdobas</span>
+                <span className="text-4xl font-bold text-white">C$ 8,500.00</span>
+                <span className="text-[10px] font-black text-secondary bg-secondary/10 px-2 py-1 rounded-md border border-secondary/20">CÓRDOBAS</span>
               </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-2xl font-semibold text-slate-500">$ 232.88</span>
-                <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-md uppercase">Dólares</span>
-              </div>
-              <div className="pt-2 border-t">
-                <p className="text-xs font-medium text-green-600 flex items-center gap-1">
-                  <TrendingUp size={14} /> +15% <span className="text-muted-foreground">Vs ingresos del día anterior</span>
+              <div className="pt-4 border-t border-white/5">
+                <p className="text-sm font-bold text-green-400 flex items-center gap-2">
+                  <ArrowUpRight size={18} /> +15.2% <span className="text-slate-500 font-medium">vs ayer</span>
                 </p>
               </div>
             </div>
           </CardHeader>
-          <CardContent className="pt-4 bg-slate-50/50 mt-2">
+          <CardContent className="pt-4 bg-white/5 mt-2 rounded-b-2xl">
              <div className="flex justify-between items-center">
-               <p className="text-[10px] font-bold text-muted-foreground uppercase">Tasa de cambio aplicada</p>
-               <span className="text-xs font-bold text-primary">1 USD = 36.50 C$</span>
+               <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Flujo de Caja Real</p>
+               <span className="text-xs font-bold text-secondary">Corte: 05:30 PM</span>
              </div>
           </CardContent>
         </Card>
 
         {/* 3. Usuarios Activos */}
-        <Card className="border-none shadow-md bg-white overflow-hidden">
+        <Card className="interactive-card border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-xl">
           <CardHeader className="pb-2">
             <div className="flex justify-between items-center">
-              <CardTitle className="text-sm font-bold text-slate-500 uppercase tracking-wider">Usuarios Activos</CardTitle>
-              <UserCheck className="h-5 w-5 text-green-500" />
+              <CardTitle className="text-xs font-bold text-slate-400 uppercase tracking-widest">Equipo Sys360</CardTitle>
+              <UserCheck className="h-5 w-5 text-secondary" />
             </div>
             <div className="mt-2">
-              <span className="text-4xl font-bold text-slate-900">4</span>
-              <span className="ml-2 text-xs font-medium text-muted-foreground">Integrantes en línea</span>
+              <span className="text-5xl font-bold text-white">4</span>
+              <span className="ml-2 text-xs font-semibold text-slate-500 uppercase tracking-widest">En Línea</span>
             </div>
           </CardHeader>
-          <CardContent className="pt-4 border-t mt-4">
-            <div className="flex -space-x-3 overflow-hidden mb-4">
+          <CardContent className="pt-4 border-t border-white/5 mt-4">
+            <div className="flex -space-x-4 overflow-hidden mb-6">
               {[1,2,3,4].map((i) => (
-                <div key={i} className="inline-block h-10 w-10 rounded-full ring-2 ring-white bg-slate-200 flex items-center justify-center shadow-sm">
-                  <Users size={18} className="text-slate-500" />
+                <div key={i} className="inline-block h-12 w-12 rounded-full ring-4 ring-slate-900 bg-secondary/20 flex items-center justify-center shadow-2xl transition-transform hover:scale-110 cursor-pointer">
+                  <Users size={20} className="text-secondary" />
                 </div>
               ))}
             </div>
-            <div className="space-y-1">
-              <p className="text-xs font-bold text-slate-700">En sesión:</p>
-              <p className="text-[10px] text-muted-foreground font-medium leading-relaxed">
-                Dr. Castillo, Dra. Méndez, Asistente Ana y Recepcionista Juan están gestionando el sistema.
-              </p>
-            </div>
+            <p className="text-xs text-slate-400 font-medium leading-relaxed bg-white/5 p-3 rounded-xl border border-white/5 italic">
+              "Dr. Castillo, Dra. Méndez y el equipo de soporte están gestionando el sistema activamente."
+            </p>
           </CardContent>
         </Card>
       </div>
 
       {/* 4. Gráfico y QR */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-md bg-white">
+        <Card className="lg:col-span-2 interactive-card border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl">
           <CardHeader>
-            <CardTitle className="text-lg">Citas de la semana correspondientes</CardTitle>
-            <CardDescription>Gráfico de comparación de la cantidad de citas que hubo en la semana.</CardDescription>
+            <CardTitle className="text-xl text-white">Citas de la Semana</CardTitle>
+            <CardDescription className="text-slate-400 font-medium">Análisis comparativo de flujo de pacientes.</CardDescription>
           </CardHeader>
-          <CardContent className="h-[300px]">
+          <CardContent className="h-[320px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={appointmentWeeklyData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
-                <YAxis axisLine={false} tickLine={false} tick={{fill: '#64748b', fontSize: 12}} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12, fontWeight: 700}} />
+                <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
                 <Tooltip 
-                  cursor={{fill: '#f8fafc'}}
-                  contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'}}
+                  cursor={{fill: 'rgba(255,255,255,0.05)'}}
+                  contentStyle={{backgroundColor: '#0f172a', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)'}}
                 />
-                <Bar dataKey="citas" radius={[6, 6, 0, 0]} barSize={45}>
+                <Bar dataKey="citas" radius={[8, 8, 0, 0]} barSize={50}>
                   {appointmentWeeklyData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={index === 4 ? '#26C6DA' : '#1F5CAD'} />
+                    <Cell key={`cell-${index}`} fill={index === 4 ? '#26C6DA' : '#3b82f6'} />
                   ))}
                 </Bar>
               </BarChart>
@@ -206,93 +202,76 @@ export default function DashboardPage() {
         </Card>
 
         {/* Acceso Rápido QR */}
-        <Card className="border-none shadow-md overflow-hidden bg-white">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 bg-slate-50 border-b">
+        <Card className="interactive-card border-white/5 bg-slate-900/50 backdrop-blur-xl overflow-hidden shadow-2xl border-2 border-secondary/10">
+          <CardHeader className="flex flex-row items-center justify-between pb-4 bg-white/5 border-b border-white/5">
             <div>
-              <CardTitle className="text-lg">Acceso Rápido</CardTitle>
-              <CardDescription>Escanea para compartir</CardDescription>
+              <CardTitle className="text-xl text-white">Acceso Móvil</CardTitle>
+              <CardDescription className="text-secondary font-bold uppercase text-[10px] tracking-[0.2em]">Escanea y Entra</CardDescription>
             </div>
-            <QrCode size={20} className="text-secondary" />
+            <QrCode size={24} className="text-secondary" />
           </CardHeader>
-          <CardContent className="flex flex-col items-center justify-center pt-6 space-y-4">
-            <div className="p-3 bg-white rounded-xl shadow-inner border hover:scale-105 transition-transform cursor-pointer" onClick={() => window.open(shareUrl, '_blank')}>
+          <CardContent className="flex flex-col items-center justify-center pt-8 space-y-6 p-8">
+            <div className="p-4 bg-white rounded-3xl shadow-[0_0_50px_rgba(38,198,218,0.3)] hover:rotate-3 transition-transform cursor-pointer" onClick={() => window.open(shareUrl, '_blank')}>
               <img 
                 src={qrImageUrl} 
                 alt="QR Access" 
-                width={140} 
-                height={140}
-                className="rounded-sm"
+                width={160} 
+                height={160}
+                className="rounded-xl"
               />
             </div>
-            <p className="text-[10px] text-center text-muted-foreground leading-tight px-4 font-mono truncate w-full">
-              {shareUrl}
-            </p>
-            <Button asChild variant="outline" size="sm" className="w-full text-xs h-9">
-              <Link href="/configuracion">Personalizar Acceso</Link>
-            </Button>
+            <div className="w-full text-center space-y-4">
+               <p className="text-[10px] text-slate-500 font-mono truncate px-4 bg-black/40 py-2 rounded-lg border border-white/5">
+                {shareUrl}
+              </p>
+              <Button asChild className="movable-button w-full bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-bold py-5">
+                <Link href="/configuracion">Personalizar Enlace</Link>
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Area de Contactos */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8">
-        <Card className="border-none shadow-md bg-slate-900 text-white">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
+      <Card className="interactive-card border-white/10 bg-gradient-to-br from-primary/20 to-slate-900 backdrop-blur-2xl shadow-2xl overflow-hidden">
+        <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+          <MessageCircle size={150} />
+        </div>
+        <CardHeader>
+          <CardTitle className="text-2xl text-white flex items-center gap-3">
+            <div className="p-2 bg-secondary/20 rounded-lg">
               <MessageCircle className="text-secondary" />
-              Área de Contactos y Soporte
-            </CardTitle>
-            <CardDescription className="text-white/70">Asistencia directa vía WhatsApp.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { label: "Soporte Técnico 1", number: "+505 81422197" },
-                { label: "Soporte Técnico 2", number: "+505 85418905" },
-                { label: "Atención al Cliente", number: "+505 78189040" }
-              ].map((contact, idx) => (
-                <Button 
-                  key={idx}
-                  variant="outline" 
-                  className="bg-white/5 border-white/10 hover:bg-secondary/20 hover:text-white justify-between h-auto py-3 px-4 group transition-all"
-                  onClick={() => openWhatsApp(contact.number)}
-                >
-                  <div className="text-left">
-                    <p className="text-[10px] uppercase font-bold text-secondary/70">{contact.label}</p>
-                    <p className="text-sm font-semibold">{contact.number}</p>
-                  </div>
-                  <MessageCircle className="h-5 w-5 text-secondary group-hover:scale-110 transition-transform" />
-                </Button>
-              ))}
             </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-none shadow-md bg-primary text-white">
-          <CardHeader>
-            <CardTitle className="text-white">Recordatorios Pendientes</CardTitle>
-            <CardDescription className="text-white/70">Tareas críticas del día.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-4">
-              <li className="flex gap-3 items-start bg-white/10 p-3 rounded-xl border border-white/20">
-                <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
-                <div>
-                  <p className="font-semibold text-sm text-white">Confirmar citas del lunes</p>
-                  <p className="text-xs text-white/60">12 pacientes esperan confirmación vía WhatsApp.</p>
+            Soporte Técnico Especializado
+          </CardTitle>
+          <CardDescription className="text-slate-400 font-medium">Asistencia inmediata para tu clínica vía WhatsApp.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { label: "Ingeniería Sys360", number: "+505 81422197", color: "text-blue-400" },
+              { label: "Soporte Operativo", number: "+505 85418905", color: "text-secondary" },
+              { label: "Atención General", number: "+505 78189040", color: "text-green-400" }
+            ].map((contact, idx) => (
+              <Button 
+                key={idx}
+                variant="outline" 
+                className="movable-button bg-white/5 border-white/10 hover:bg-white/10 hover:border-secondary/50 justify-between h-auto py-5 px-6 group transition-all"
+                onClick={() => openWhatsApp(contact.number)}
+              >
+                <div className="text-left space-y-1">
+                  <p className="text-[10px] uppercase font-black text-slate-500 group-hover:text-secondary tracking-widest transition-colors">{contact.label}</p>
+                  <p className="text-lg font-bold text-white">{contact.number}</p>
                 </div>
-              </li>
-              <li className="flex gap-3 items-start bg-white/10 p-3 rounded-xl border border-white/20">
-                <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
-                <div>
-                  <p className="font-semibold text-sm text-white">Revisar stock de resinas</p>
-                  <p className="text-xs text-white/60">Quedan menos de 5 jeringas de Resina A2.</p>
+                <div className="p-2 bg-secondary/10 rounded-full group-hover:bg-secondary/20 transition-colors">
+                  <MessageCircle className="h-6 w-6 text-secondary" />
                 </div>
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
-      </div>
+              </Button>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
+
