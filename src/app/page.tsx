@@ -2,6 +2,6 @@
 import { redirect } from "next/navigation";
 
 export default function Home() {
-  // Simple check for simulation. Real apps would use actual auth state.
-  redirect("/login");
+  // Redirección directa al dashboard para proporcionar acceso inmediato como se solicitó
+  redirect("/dashboard");
 }
