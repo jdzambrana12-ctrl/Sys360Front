@@ -42,14 +42,14 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#050505] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Pink and Blue Glow Effect */}
-      <div className="absolute inset-0 opacity-30 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-pink-600 rounded-full blur-[150px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[150px] animate-pulse delay-700" />
+      {/* Background Red and Pink Glow Effect */}
+      <div className="absolute inset-0 opacity-40 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-red-600 rounded-full blur-[180px] animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-pink-600 rounded-full blur-[180px] animate-pulse delay-700" />
       </div>
 
       <div className="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center overflow-hidden">
-        <Globe size={800} className="text-pink-500 animate-[spin_120s_linear_infinite]" />
+        <Globe size={800} className="text-red-500 animate-[spin_120s_linear_infinite]" />
       </div>
 
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -64,7 +64,7 @@ export default function LoginPage() {
               transform: `rotate(${Math.random() * 360}deg) scale(${0.4 + Math.random() * 0.8})`
             }}
           >
-            <ToothIcon size={70} className="text-sky-400" animate={false} />
+            <ToothIcon size={70} className="text-pink-400" animate={false} />
           </div>
         ))}
       </div>
@@ -151,14 +151,14 @@ export default function LoginPage() {
         </Card>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
-          <button className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-green-400 transition-all group">
-            <div className="p-2 rounded-full bg-white/5 group-hover:bg-green-500/10">
+          <button className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-red-400 transition-all group">
+            <div className="p-2 rounded-full bg-white/5 group-hover:bg-red-500/10">
               <HelpCircle size={14} />
             </div>
             <span>Olvidé mi clave</span>
           </button>
-          <Link href="/register" className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-sky-400 transition-all group">
-            <div className="p-2 rounded-full bg-white/5 group-hover:bg-sky-500/10">
+          <Link href="/register" className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-pink-400 transition-all group">
+            <div className="p-2 rounded-full bg-white/5 group-hover:bg-pink-500/10">
               <UserPlus size={14} />
             </div>
             <span>Crear cuenta</span>
