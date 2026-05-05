@@ -24,42 +24,42 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center p-3 bg-primary rounded-2xl text-white shadow-lg mb-4">
-            <ToothIcon size={48} />
+          <div className="inline-flex items-center justify-center p-6 bg-primary/10 rounded-full text-secondary shadow-[0_0_30px_rgba(38,198,218,0.3)] mb-4 border border-secondary/20">
+            <ToothIcon size={80} />
           </div>
-          <h1 className="text-3xl font-headline font-bold text-primary">Sys360</h1>
-          <p className="text-muted-foreground font-medium">OdontoGestor Professional</p>
+          <h1 className="text-4xl font-headline font-bold text-white tracking-tight">Sys360</h1>
+          <p className="text-secondary font-medium tracking-widest uppercase text-xs">CLÍNICA ODONTOLÓGICA</p>
         </div>
 
-        <Card className="border-none shadow-2xl bg-white/80 backdrop-blur-sm">
+        <Card className="border border-white/10 shadow-2xl bg-slate-900/50 backdrop-blur-xl">
           <CardHeader>
-            <CardTitle className="text-xl">Iniciar Sesión</CardTitle>
-            <CardDescription>
-              Ingresa tus credenciales para acceder al sistema dental.
+            <CardTitle className="text-xl text-white">Iniciar Sesión</CardTitle>
+            <CardDescription className="text-slate-400">
+              Ingresa al ecosistema digital de gestión dental.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleLogin}>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Usuario o Email</Label>
+                <Label htmlFor="email" className="text-slate-300">Usuario o Email</Label>
                 <div className="relative">
-                  <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <Input id="email" type="text" placeholder="admin@sys360.com" className="pl-10" required />
+                  <User className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                  <Input id="email" type="text" placeholder="admin@sys360.com" className="pl-10 bg-slate-800/50 border-white/10 text-white placeholder:text-slate-600" required />
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="password">Contraseña</Label>
+                  <Label htmlFor="password" className="text-slate-300">Contraseña</Label>
                   <button type="button" className="text-xs text-secondary font-semibold hover:underline">
                     ¿Olvidaste tu contraseña?
                   </button>
                 </div>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <Input id="password" type="password" className="pl-10" required />
+                  <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+                  <Input id="password" type="password" className="pl-10 bg-slate-800/50 border-white/10 text-white" required />
                 </div>
               </div>
             </CardContent>
@@ -67,16 +67,16 @@ export default function LoginPage() {
               <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white font-semibold h-11" disabled={loading}>
                 {loading ? "Autenticando..." : "Ingresar al Panel"}
               </Button>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs text-slate-500">
                 <ShieldCheck size={14} className="text-secondary" />
-                <span>Acceso seguro encriptado</span>
+                <span>Acceso seguro encriptado Sys360</span>
               </div>
             </CardFooter>
           </form>
         </Card>
         
-        <p className="text-center text-sm text-muted-foreground">
-          Contacto: <span className="font-semibold text-primary">+505 78189040</span>
+        <p className="text-center text-sm text-slate-500">
+          Contacto Soporte: <span className="font-semibold text-secondary">+505 78189040</span>
         </p>
       </div>
     </div>

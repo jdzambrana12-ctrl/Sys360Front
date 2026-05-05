@@ -31,18 +31,18 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col h-screen w-64 bg-primary text-white shadow-xl fixed left-0 top-0 z-20">
-      <div className="p-6 flex items-center gap-3">
-        <div className="bg-white p-1 rounded-lg">
-          <ToothIcon className="text-primary h-8 w-8" />
+    <div className="flex flex-col h-screen w-64 bg-slate-900 text-white shadow-xl fixed left-0 top-0 z-20 border-r border-white/5">
+      <div className="p-6 flex flex-col items-center gap-3 border-b border-white/5">
+        <div className="bg-primary/10 p-2 rounded-2xl border border-secondary/20 shadow-[0_0_15px_rgba(38,198,218,0.2)]">
+          <ToothIcon className="text-secondary h-12 w-12" />
         </div>
-        <div>
-          <h1 className="font-headline font-bold text-xl tracking-tight">Sys360</h1>
-          <p className="text-[10px] text-white/70 uppercase tracking-widest">OdontoGestor</p>
+        <div className="text-center">
+          <h1 className="font-headline font-bold text-2xl tracking-tight text-white">Sys360</h1>
+          <p className="text-[9px] text-secondary font-bold uppercase tracking-[0.2em]">Clínica Odontológica</p>
         </div>
       </div>
 
-      <nav className="flex-1 mt-4 px-4 space-y-1">
+      <nav className="flex-1 mt-4 px-4 space-y-1 overflow-y-auto">
         {menuItems.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -52,11 +52,11 @@ export function Sidebar() {
               className={cn(
                 "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
                 isActive 
-                  ? "bg-secondary text-primary font-semibold shadow-md" 
-                  : "hover:bg-white/10 text-white/80"
+                  ? "bg-primary text-white font-semibold shadow-lg shadow-primary/20" 
+                  : "hover:bg-white/5 text-slate-400 hover:text-white"
               )}
             >
-              <item.icon className={cn("h-5 w-5", isActive ? "text-primary" : "text-white/60 group-hover:text-white")} />
+              <item.icon className={cn("h-5 w-5", isActive ? "text-white" : "text-slate-500 group-hover:text-secondary")} />
               <span>{item.label}</span>
             </Link>
           );
@@ -67,19 +67,19 @@ export function Sidebar() {
         <Link
           href="/configuracion"
           className={cn(
-            "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-white/80 hover:bg-white/10",
-            pathname === "/configuracion" && "bg-white/20 text-white"
+            "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:bg-white/5 hover:text-white",
+            pathname === "/configuracion" && "bg-white/10 text-white"
           )}
         >
           <Settings className="h-5 w-5" />
           <span>Configuración</span>
         </Link>
-        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-white/80 hover:bg-destructive hover:text-white">
+        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:bg-destructive hover:text-white">
           <LogOut className="h-5 w-5" />
           <span>Cerrar Sesión</span>
         </button>
-        <div className="pt-4 pb-2 px-4 border-t border-white/10 text-center">
-          <p className="text-[10px] text-white/50">Contacto Soporte</p>
+        <div className="pt-4 pb-2 px-4 border-t border-white/5 text-center">
+          <p className="text-[10px] text-slate-500">Soporte Técnico</p>
           <p className="text-xs font-medium text-secondary">+505 78189040</p>
         </div>
       </div>
