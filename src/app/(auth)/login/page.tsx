@@ -49,7 +49,7 @@ export default function LoginPage() {
       </div>
 
       <div className="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center overflow-hidden">
-        <Globe size={800} className="text-red-500 animate-[spin_120s_linear_infinite]" />
+        <Globe size={800} className="text-pink-500 animate-[spin_120s_linear_infinite]" />
       </div>
 
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -64,14 +64,14 @@ export default function LoginPage() {
               transform: `rotate(${Math.random() * 360}deg) scale(${0.4 + Math.random() * 0.8})`
             }}
           >
-            <ToothIcon size={70} className="text-pink-400" animate={false} />
+            <ToothIcon size={70} animate={false} />
           </div>
         ))}
       </div>
 
       <div className="w-full max-w-md space-y-6 relative z-10">
         <div className="text-center space-y-2 group">
-          <div className="inline-flex items-center justify-center p-8 bg-green-500/5 rounded-full text-green-500 shadow-[0_0_60px_rgba(34,197,94,0.2)] mb-2 border border-green-500/20 transition-transform group-hover:scale-110 duration-500 overflow-hidden">
+          <div className="inline-flex items-center justify-center p-8 bg-white/5 rounded-full shadow-[0_0_60px_rgba(236,72,153,0.2)] mb-2 border border-white/10 transition-transform group-hover:scale-110 duration-500 overflow-hidden">
             <ToothIcon size={120} />
           </div>
           <h1 className="text-6xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 via-pink-500 to-purple-600 tracking-tighter italic drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">Sys360</h1>
