@@ -61,18 +61,18 @@ export default function LoginPage() {
               transform: `rotate(${Math.random() * 360}deg) scale(${0.4 + Math.random() * 0.8})`
             }}
           >
-            <ToothIcon size={70} className="text-secondary" />
+            <ToothIcon size={70} className="text-secondary" animate={false} />
           </div>
         ))}
       </div>
 
       <div className="w-full max-w-md space-y-6 relative z-10">
         <div className="text-center space-y-2 group">
-          <div className="inline-flex items-center justify-center p-6 bg-primary/5 rounded-full text-primary shadow-[0_0_60px_rgba(38,198,218,0.2)] mb-2 border border-primary/20 transition-transform group-hover:scale-110 duration-500">
-            <ToothIcon size={90} />
+          <div className="inline-flex items-center justify-center p-8 bg-primary/5 rounded-full text-primary shadow-[0_0_60px_rgba(38,198,218,0.2)] mb-2 border border-primary/20 transition-transform group-hover:scale-110 duration-500 overflow-hidden">
+            <ToothIcon size={120} />
           </div>
           <h1 className="text-6xl font-headline font-black text-white tracking-tighter italic drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">Sys360</h1>
-          <p className="text-primary font-bold tracking-[0.4em] uppercase text-[10px] opacity-80">Ecosistema Dental Inteligente</p>
+          <p className="text-primary font-bold tracking-[0.4em] uppercase text-[10px] opacity-80">CLÍNICA ODONTOLÓGICA</p>
         </div>
 
         {error && (
@@ -89,7 +89,7 @@ export default function LoginPage() {
           <CardHeader className="pb-4">
             <CardTitle className="text-2xl text-white font-bold">Autenticación</CardTitle>
             <CardDescription className="text-slate-400">
-              Ingresa al panel de gestión operativa.
+              Ingresa al panel de gestión operativa de Sys360.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleLogin}>
@@ -98,11 +98,11 @@ export default function LoginPage() {
                 <Label htmlFor="email" className="text-slate-300 font-semibold text-xs uppercase tracking-widest">Usuario</Label>
                 <div className="relative group">
                   <User className="absolute left-3 top-3 h-4 w-4 text-slate-500 group-focus-within:text-primary transition-colors" />
-                  <Input 
+                  <input 
                     id="email" 
                     type="text" 
                     placeholder="admin@sys360.com" 
-                    className="pl-10 h-12 bg-black/40 border-white/5 text-white placeholder:text-slate-700 focus:border-primary/50 transition-all rounded-xl"
+                    className="flex h-12 w-full pl-10 rounded-xl border border-white/5 bg-black/40 px-3 py-2 text-white placeholder:text-slate-700 focus:border-primary/50 transition-all focus-visible:outline-none"
                     value={credentials.email}
                     onChange={(e) => setCredentials({...credentials, email: e.target.value})}
                     required 
@@ -115,11 +115,11 @@ export default function LoginPage() {
                 </div>
                 <div className="relative group">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-500 group-focus-within:text-primary transition-colors" />
-                  <Input 
+                  <input 
                     id="password" 
                     type={showPassword ? "text" : "password"} 
                     placeholder="••••••"
-                    className="pl-10 pr-10 h-12 bg-black/40 border-white/5 text-white focus:border-primary/50 transition-all rounded-xl"
+                    className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/5 bg-black/40 px-3 py-2 text-white placeholder:text-slate-700 focus:border-primary/50 transition-all focus-visible:outline-none"
                     value={credentials.password}
                     onChange={(e) => setCredentials({...credentials, password: e.target.value})}
                     required 

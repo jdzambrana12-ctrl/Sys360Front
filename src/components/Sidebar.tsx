@@ -53,12 +53,12 @@ export function Sidebar() {
   return (
     <div className="flex flex-col h-screen w-64 bg-slate-950 text-white shadow-[10px_0_30px_rgba(0,0,0,0.5)] fixed left-0 top-0 z-20 border-r border-white/5">
       <div className="p-8 flex flex-col items-center gap-4 border-b border-white/5 bg-white/5">
-        <div className="bg-secondary/10 p-3 rounded-2xl border border-secondary/30 shadow-[0_0_25px_rgba(38,198,218,0.3)] hover:scale-110 transition-transform cursor-pointer">
-          <ToothIcon className="text-secondary h-12 w-12" />
+        <div className="bg-secondary/10 p-3 rounded-2xl border border-secondary/30 shadow-[0_0_25px_rgba(38,198,218,0.3)] hover:scale-110 transition-transform cursor-pointer overflow-hidden">
+          <ToothIcon className="text-secondary" size={48} />
         </div>
         <div className="text-center">
           <h1 className="font-headline font-black text-3xl tracking-tighter text-white">Sys360</h1>
-          <p className="text-[9px] text-secondary font-black uppercase tracking-[0.3em]">ODONTOGESTOR</p>
+          <p className="text-[9px] text-secondary font-black uppercase tracking-[0.3em]">CLÍNICA ODONTOLÓGICA</p>
         </div>
       </div>
 
@@ -123,4 +123,3 @@ export function Sidebar() {
     </div>
   );
 }
-
