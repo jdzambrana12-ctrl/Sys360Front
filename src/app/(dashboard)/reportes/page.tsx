@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from "react";
@@ -16,7 +15,7 @@ import {
   Cell,
   Legend
 } from "recharts";
-import { TrendingUp, Users, Coins, Activity, Download } from "lucide-react";
+import { TrendingUp, Users, Coins, Activity, Download, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const incomeData = [
@@ -36,7 +35,7 @@ const treatmentData = [
   { name: 'Otros', value: 120 },
 ];
 
-const COLORS = ['#1F5CAD', '#26C6DA', '#FFBB28', '#FF8042', '#8884d8'];
+const COLORS = ['#26C6DA', '#1F5CAD', '#FFBB28', '#FF8042', '#8884d8'];
 
 export default function ReportsPage() {
   const [mounted, setMounted] = useState(false);
@@ -48,88 +47,72 @@ export default function ReportsPage() {
   if (!mounted) return null;
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-headline font-bold text-primary">Reportes Estadísticos</h2>
-          <p className="text-muted-foreground">Análisis detallado del rendimiento de la clínica en Córdobas (C$).</p>
+          <h2 className="text-4xl font-headline font-bold text-white tracking-tight">Reportes Estadísticos</h2>
+          <p className="text-secondary font-medium uppercase text-xs tracking-widest">Análisis de rendimiento integral - C$</p>
         </div>
-        <Button variant="outline" className="gap-2">
-          <Download size={18} />
-          Exportar Informe PDF
-        </Button>
+        <div className="flex gap-3">
+          <Button variant="outline" className="gap-2 border-white/10 text-white hover:bg-white/5">
+            <Calendar size={18} />
+            Enero - Junio 2024
+          </Button>
+          <Button className="bg-primary hover:bg-primary/90 text-black font-bold gap-2">
+            <Download size={18} />
+            Exportar Informe PDF
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="border-none shadow-md bg-white">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Ingresos Semestrales</CardTitle>
-            <Coins className="h-4 w-4 text-green-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">C$ 298,000.00</div>
-            <p className="text-xs text-muted-foreground">+12.5% vs periodo anterior</p>
-          </CardContent>
-        </Card>
-        <Card className="border-none shadow-md bg-white">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Pacientes Nuevos</CardTitle>
-            <Users className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">142</div>
-            <p className="text-xs text-muted-foreground">+8 este mes</p>
-          </CardContent>
-        </Card>
-        <Card className="border-none shadow-md bg-white">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Tratamientos Totales</CardTitle>
-            <Activity className="h-4 w-4 text-secondary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">856</div>
-            <p className="text-xs text-muted-foreground">Eficiencia del 94%</p>
-          </CardContent>
-        </Card>
-        <Card className="border-none shadow-md bg-white">
-          <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-sm font-medium">Tasa de Retorno</CardTitle>
-            <TrendingUp className="h-4 w-4 text-amber-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">78%</div>
-            <p className="text-xs text-muted-foreground">Pacientes recurrentes</p>
-          </CardContent>
-        </Card>
+        {[
+          { title: "Ingresos Semestrales", val: "C$ 298,000", sub: "+12.5% vs anterior", icon: Coins, color: "text-green-400" },
+          { title: "Pacientes Nuevos", val: "142", sub: "+8 este mes", icon: Users, color: "text-primary" },
+          { title: "Tratamientos Totales", val: "856", sub: "94% eficiencia", icon: Activity, color: "text-secondary" },
+          { title: "Tasa de Retorno", val: "78%", sub: "Pacientes recurrentes", icon: TrendingUp, color: "text-amber-400" }
+        ].map((stat, i) => (
+          <Card key={i} className="bg-slate-900/40 border-white/5 backdrop-blur-xl shadow-xl hover:-translate-y-1 transition-transform">
+            <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-[10px] font-black uppercase tracking-widest text-slate-500">{stat.title}</CardTitle>
+              <stat.icon className={`h-5 w-5 ${stat.color}`} />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-white">{stat.val}</div>
+              <p className="text-[10px] text-slate-400 font-medium uppercase mt-1">{stat.sub}</p>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card className="border-none shadow-md bg-white">
-          <CardHeader>
-            <CardTitle>Ingresos Mensuales por Mes (C$)</CardTitle>
-            <CardDescription>Visualización de ingresos brutos acumulados.</CardDescription>
+        <Card className="bg-slate-900/40 border-white/5 backdrop-blur-xl shadow-2xl overflow-hidden rounded-3xl">
+          <CardHeader className="bg-white/5 border-b border-white/5">
+            <CardTitle className="text-xl text-white">Ingresos Mensuales Acumulados</CardTitle>
+            <CardDescription className="text-slate-400">Valores representados en Córdobas (C$).</CardDescription>
           </CardHeader>
-          <CardContent className="h-[350px]">
+          <CardContent className="h-[350px] p-6">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={incomeData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="month" axisLine={false} tickLine={false} />
-                <YAxis axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
+                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12, fontWeight: 700}} />
+                <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
                 <Tooltip 
-                  contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}}
+                  cursor={{fill: 'rgba(255,255,255,0.05)'}}
+                  contentStyle={{backgroundColor: '#0f172a', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)'}}
                 />
-                <Bar dataKey="total" fill="#1F5CAD" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="total" fill="#26C6DA" radius={[8, 8, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-md bg-white">
-          <CardHeader>
-            <CardTitle>Distribución por Tratamiento</CardTitle>
-            <CardDescription>Servicios más solicitados en la clínica.</CardDescription>
+        <Card className="bg-slate-900/40 border-white/5 backdrop-blur-xl shadow-2xl overflow-hidden rounded-3xl">
+          <CardHeader className="bg-white/5 border-b border-white/5">
+            <CardTitle className="text-xl text-white">Especialidades más Solicitadas</CardTitle>
+            <CardDescription className="text-slate-400">Distribución porcentual por tipo de tratamiento.</CardDescription>
           </CardHeader>
-          <CardContent className="h-[350px] flex items-center justify-center">
+          <CardContent className="h-[350px] flex items-center justify-center p-6">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -146,8 +129,8 @@ export default function ReportsPage() {
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip />
-                <Legend verticalAlign="bottom" height={36}/>
+                <Tooltip contentStyle={{backgroundColor: '#0f172a', borderRadius: '12px', border: 'none', color: 'white'}} />
+                <Legend verticalAlign="bottom" height={36} wrapperStyle={{paddingTop: '20px', color: '#94a3b8'}} />
               </PieChart>
             </ResponsiveContainer>
           </CardContent>

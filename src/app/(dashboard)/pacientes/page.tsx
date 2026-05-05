@@ -1,7 +1,6 @@
-
 "use client"
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +12,7 @@ import {
   TableHeader, 
   TableRow 
 } from "@/components/ui/table";
-import { Plus, Search, Filter, MoreHorizontal, User } from "lucide-react";
+import { Plus, Search, Filter, MoreHorizontal, User, History } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
@@ -29,124 +28,135 @@ export default function PatientsPage() {
   const { toast } = useToast();
   const [patients, setPatients] = useState(initialPatients);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleCreatePatient = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
-      title: "Paciente Registrado",
-      description: "El expediente odontológico ha sido creado con éxito.",
+      title: "Expediente Creado",
+      description: "El nuevo paciente ha sido registrado en el sistema Sys360.",
     });
     setIsDialogOpen(false);
   };
 
+  if (!mounted) return null;
+
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8 animate-in fade-in duration-700 pb-10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-headline font-bold text-primary">Expedientes de Pacientes</h2>
-          <p className="text-muted-foreground">Administra la base de datos de tus pacientes y su historial odontológico.</p>
+          <h2 className="text-4xl font-headline font-bold text-white tracking-tight">Expedientes Odontológicos</h2>
+          <p className="text-secondary font-medium tracking-wide">Base de datos centralizada de pacientes</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-primary hover:bg-primary/90 text-white font-semibold gap-2">
-              <Plus size={18} />
-              Nuevo Paciente
+            <Button className="bg-primary hover:bg-primary/90 text-black font-bold h-12 gap-2 shadow-lg shadow-primary/20 transition-all hover:scale-105">
+              <Plus size={20} />
+              Registrar Paciente
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]">
+          <DialogContent className="bg-slate-900 border-white/10 text-white sm:max-w-[550px]">
             <DialogHeader>
-              <DialogTitle>Registrar Nuevo Paciente</DialogTitle>
+              <DialogTitle className="text-2xl font-bold">Nuevo Expediente</DialogTitle>
+              <CardDescription className="text-slate-400">Completa los datos del paciente para su registro clínico.</CardDescription>
             </DialogHeader>
-            <form onSubmit={handleCreatePatient} className="space-y-4 pt-4">
+            <form onSubmit={handleCreatePatient} className="space-y-6 pt-6">
               <div className="space-y-2">
-                <Label>Nombre Completo</Label>
-                <Input placeholder="Ej. Juan Manuel Pérez" required />
+                <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Nombre Completo</Label>
+                <Input placeholder="Ej. Juan Pérez Estrada" className="bg-white/5 border-white/10 text-white" required />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Edad</Label>
-                  <Input type="number" placeholder="25" required />
+                  <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Edad</Label>
+                  <Input type="number" placeholder="0" className="bg-white/5 border-white/10 text-white" required />
                 </div>
                 <div className="space-y-2">
-                  <Label>Teléfono</Label>
-                  <Input placeholder="8888-8888" required />
+                  <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Teléfono Movil</Label>
+                  <Input placeholder="+505 0000-0000" className="bg-white/5 border-white/10 text-white" required />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Correo Electrónico</Label>
-                <Input type="email" placeholder="paciente@ejemplo.com" />
+                <Label className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Alergias o Antecedentes</Label>
+                <Input placeholder="Ej. Sensibilidad dental, alérgico a la penicilina..." className="bg-white/5 border-white/10 text-white" />
               </div>
-              <div className="space-y-2">
-                <Label>Antecedentes Odontológicos / Médicos</Label>
-                <Input placeholder="Alergias, sensibilidad, ortodoncia previa..." />
-              </div>
-              <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
-                <Button type="submit">Crear Expediente</Button>
+              <DialogFooter className="pt-4">
+                <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-slate-400 hover:text-white">Cancelar</Button>
+                <Button type="submit" className="bg-primary text-black font-bold flex-1">Abrir Expediente</Button>
               </DialogFooter>
             </form>
           </DialogContent>
         </Dialog>
       </div>
 
-      <Card className="border-none shadow-md overflow-hidden bg-white">
-        <CardHeader className="border-b bg-white">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Buscar por nombre o ID..." className="pl-10" />
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" className="gap-2">
-                <Filter size={16} />
-                Filtros
-              </Button>
-              <Button variant="outline" className="gap-2">
-                Exportar
-              </Button>
-            </div>
+      <Card className="border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden">
+        <CardHeader className="bg-white/5 border-b border-white/5 p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="relative flex-1 max-w-sm">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+            <Input 
+              placeholder="Buscar por nombre o ID..." 
+              className="pl-10 h-11 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-primary" 
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" className="gap-2 border-white/10 text-white hover:bg-white/5 h-11">
+              <Filter size={16} />
+              Filtros Avanzados
+            </Button>
+            <Button variant="outline" className="border-white/10 text-white hover:bg-white/5 h-11">
+              Exportar Lista
+            </Button>
           </div>
         </CardHeader>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
-              <TableRow className="bg-muted/30">
-                <TableHead className="w-[80px]">ID</TableHead>
-                <TableHead>Paciente</TableHead>
-                <TableHead>Edad</TableHead>
-                <TableHead>Última Visita</TableHead>
-                <TableHead>Teléfono</TableHead>
-                <TableHead>Estado</TableHead>
-                <TableHead className="text-right">Acciones</TableHead>
+              <TableRow className="bg-white/5 border-white/10 hover:bg-white/5">
+                <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest pl-8">Ref ID</TableHead>
+                <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Paciente</TableHead>
+                <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Edad</TableHead>
+                <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Última Atención</TableHead>
+                <TableHead className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Estado Clínico</TableHead>
+                <TableHead className="text-right text-[10px] font-black uppercase text-slate-500 tracking-widest pr-8">Operaciones</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {patients.map((patient) => (
-                <TableRow key={patient.id} className="hover:bg-accent/20 cursor-pointer">
-                  <TableCell className="font-mono text-xs font-bold text-primary">{patient.id}</TableCell>
+                <TableRow key={patient.id} className="border-white/5 hover:bg-white/5 transition-colors group cursor-pointer">
+                  <TableCell className="font-mono text-xs font-bold text-primary pl-8">{patient.id}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 bg-secondary/20 rounded-full flex items-center justify-center text-primary">
-                        <User size={16} />
+                      <div className="h-9 w-9 bg-primary/10 rounded-full flex items-center justify-center text-primary group-hover:scale-110 transition-transform border border-primary/20">
+                        <User size={18} />
                       </div>
-                      <span className="font-semibold">{patient.name}</span>
+                      <span className="font-bold text-white text-sm">{patient.name}</span>
                     </div>
                   </TableCell>
-                  <TableCell>{patient.age} años</TableCell>
-                  <TableCell>{patient.lastVisit}</TableCell>
-                  <TableCell>{patient.phone}</TableCell>
+                  <TableCell className="text-slate-300">{patient.age} años</TableCell>
+                  <TableCell className="text-slate-400 text-xs">
+                    <div className="flex items-center gap-2">
+                      <History size={12} className="text-slate-500" />
+                      {patient.lastVisit}
+                    </div>
+                  </TableCell>
                   <TableCell>
-                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${
-                      patient.status === 'Activo' ? 'bg-green-100 text-green-700' :
-                      patient.status === 'En Tratamiento' ? 'bg-blue-100 text-blue-700' :
-                      'bg-slate-100 text-slate-600'
+                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
+                      patient.status === 'Activo' ? 'bg-green-500/20 text-green-400 border border-green-500/30' :
+                      patient.status === 'En Tratamiento' ? 'bg-primary/20 text-primary border border-primary/30' :
+                      'bg-slate-700/50 text-slate-400 border border-slate-600/30'
                     }`}>
                       {patient.status}
                     </span>
                   </TableCell>
-                  <TableCell className="text-right">
-                    <Button variant="ghost" size="icon">
-                      <MoreHorizontal size={18} />
+                  <TableCell className="text-right pr-8">
+                    <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-500 hover:text-white hover:bg-white/5">
+                      <MoreHorizontal size={20} />
                     </Button>
                   </TableCell>
                 </TableRow>
