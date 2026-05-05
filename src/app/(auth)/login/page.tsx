@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/Card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, HelpCircle, UserPlus, AlertCircle } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
@@ -42,10 +42,11 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#050505] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Red and Pink Glow Effect */}
+      {/* Dynamic Background Gradient Logic */}
       <div className="absolute inset-0 opacity-40 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-red-600 rounded-full blur-[180px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-pink-600 rounded-full blur-[180px] animate-pulse delay-700" />
+        <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] bg-blue-600 rounded-full blur-[200px] animate-color-cycle" />
+        <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] bg-purple-600 rounded-full blur-[200px] animate-color-cycle-reverse" />
+        <div className="absolute top-[20%] right-[10%] w-[50%] h-[50%] bg-orange-600 rounded-full blur-[180px] animate-pulse opacity-30" />
       </div>
 
       <div className="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center overflow-hidden">
@@ -182,6 +183,28 @@ export default function LoginPage() {
         }
         .animate-float {
           animation: float 14s ease-in-out infinite;
+        }
+
+        @keyframes colorCycle {
+          0%, 100% { background-color: #2563eb; } /* Azul */
+          25% { background-color: #9333ea; }    /* Morado */
+          50% { background-color: #ea580c; }    /* Naranja */
+          75% { background-color: #dc2626; }    /* Rojo */
+        }
+        
+        @keyframes colorCycleReverse {
+          0%, 100% { background-color: #9333ea; } /* Morado */
+          25% { background-color: #2563eb; }    /* Azul */
+          50% { background-color: #dc2626; }    /* Rojo */
+          75% { background-color: #ea580c; }    /* Naranja */
+        }
+
+        .animate-color-cycle {
+          animation: colorCycle 20s ease-in-out infinite;
+        }
+
+        .animate-color-cycle-reverse {
+          animation: colorCycleReverse 20s ease-in-out infinite;
         }
       `}</style>
     </div>
