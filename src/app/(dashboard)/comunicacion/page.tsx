@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, Send, Copy, RefreshCw, MessageCircle } from "lucide-react";
+import { Sparkles, Send, Copy, RefreshCw, MessageCircle, MessageSquare } from "lucide-react";
 import { automatedPatientCommunicationAssistant } from "@/ai/flows/automated-patient-communication-assistant";
 import { useToast } from "@/hooks/use-toast";
 
@@ -54,6 +54,11 @@ export default function AICommunicationPage() {
     });
   };
 
+  const shareToWhatsApp = () => {
+    const encodedMessage = encodeURIComponent(result);
+    window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+  };
+
   return (
     <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center justify-between">
@@ -76,8 +81,9 @@ export default function AICommunicationPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Nombre del Paciente</Label>
-                <Input 
+                <input 
                   id="name" 
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="Ej. Juan Pérez" 
                   value={formData.patientName}
                   onChange={(e) => setFormData({...formData, patientName: e.target.value})}
@@ -104,7 +110,8 @@ export default function AICommunicationPage() {
                 </div>
                 <div className="space-y-2">
                   <Label>Próxima Cita (Opcional)</Label>
-                  <Input 
+                  <input 
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Ej. 15 de Octubre, 10:00 AM" 
                     value={formData.appointmentDetails}
                     onChange={(e) => setFormData({...formData, appointmentDetails: e.target.value})}
@@ -113,7 +120,7 @@ export default function AICommunicationPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Historial Médico Relevante</Label>
+                <Label>Historial Odontológico Relevante</Label>
                 <Textarea 
                   placeholder="Ej. Paciente con sensibilidad dental, tratamiento de ortodoncia previo..."
                   className="min-h-[80px]"
@@ -158,7 +165,7 @@ export default function AICommunicationPage() {
                   <Button variant="outline" size="icon" onClick={copyToClipboard} title="Copiar">
                     <Copy className="h-4 w-4 text-primary" />
                   </Button>
-                  <Button variant="outline" size="icon" title="Enviar vía WhatsApp">
+                  <Button variant="outline" size="icon" onClick={shareToWhatsApp} title="Enviar vía WhatsApp">
                     <MessageCircle className="h-4 w-4 text-green-500" />
                   </Button>
                 </div>
@@ -175,7 +182,7 @@ export default function AICommunicationPage() {
               ) : (
                 <div className="text-center space-y-4 opacity-50">
                   <div className="mx-auto w-16 h-16 bg-muted rounded-full flex items-center justify-center">
-                    <MessageSquareQuote size={32} />
+                    <MessageSquare size={32} />
                   </div>
                   <p className="text-sm font-medium">Completa el formulario de la izquierda para generar una comunicación personalizada.</p>
                 </div>
@@ -184,8 +191,8 @@ export default function AICommunicationPage() {
             {result && (
               <CardFooter className="bg-muted/50 p-4 border-t flex items-center justify-between">
                 <span className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">Powered by Sys360 AI Engine</span>
-                <Button variant="ghost" className="text-xs h-8 text-primary font-bold hover:bg-primary/5">
-                  Refinar Mensaje
+                <Button variant="ghost" className="text-xs h-8 text-primary font-bold hover:bg-primary/5" onClick={() => setResult("")}>
+                  Limpiar
                 </Button>
               </CardFooter>
             )}

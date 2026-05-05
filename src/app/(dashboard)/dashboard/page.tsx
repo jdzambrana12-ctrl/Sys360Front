@@ -33,17 +33,17 @@ const data = [
 ];
 
 const revenueData = [
-  { name: 'Ene', income: 4500 },
-  { name: 'Feb', income: 5200 },
-  { name: 'Mar', income: 4800 },
-  { name: 'Abr', income: 6100 },
-  { name: 'May', income: 5900 },
+  { name: 'Ene', income: 45000 },
+  { name: 'Feb', income: 52000 },
+  { name: 'Mar', income: 48000 },
+  { name: 'Abr', income: 61000 },
+  { name: 'May', income: 59000 },
 ];
 
 const stats = [
   { title: "Pacientes Totales", value: "1,284", icon: Users, color: "text-blue-600", trend: "+5% este mes" },
   { title: "Citas Hoy", value: "18", icon: Calendar, color: "text-secondary", trend: "3 pendientes" },
-  { title: "Ingresos Mensuales", value: "$4,820", icon: TrendingUp, color: "text-green-600", trend: "+12% vs mes anterior" },
+  { title: "Ingresos Mensuales", value: "C$ 48,200", icon: TrendingUp, color: "text-green-600", trend: "+12% vs mes anterior" },
   { title: "Bajo Stock", value: "5", icon: AlertCircle, color: "text-red-500", trend: "Requiere atención" },
 ];
 
@@ -143,7 +143,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="border-none shadow-md">
           <CardHeader>
-            <CardTitle>Rendimiento Financiero</CardTitle>
+            <CardTitle>Rendimiento Financiero (Córdobas)</CardTitle>
             <CardDescription>Ingresos facturados los últimos 5 meses.</CardDescription>
           </CardHeader>
           <CardContent className="h-[250px]">
@@ -177,7 +177,7 @@ export default function DashboardPage() {
                 <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
                 <div>
                   <p className="font-medium text-sm">Revisar facturas pendientes de Mayo</p>
-                  <p className="text-xs text-white/60 italic">Total pendiente: $1,200.00</p>
+                  <p className="text-xs text-white/60 italic">Total pendiente: C$ 1,200.00</p>
                 </div>
               </li>
               <li className="flex gap-3 items-start">

@@ -10,23 +10,21 @@ import {
   CartesianGrid, 
   Tooltip, 
   ResponsiveContainer, 
-  LineChart, 
-  Line,
   PieChart,
   Pie,
   Cell,
   Legend
 } from "recharts";
-import { TrendingUp, Users, DollarSign, Activity, Download } from "lucide-react";
+import { TrendingUp, Users, Coins, Activity, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const incomeData = [
-  { month: 'Ene', total: 4200 },
-  { month: 'Feb', total: 3800 },
-  { month: 'Mar', total: 5100 },
-  { month: 'Abr', total: 4600 },
-  { month: 'May', total: 5900 },
-  { month: 'Jun', total: 6200 },
+  { month: 'Ene', total: 42000 },
+  { month: 'Feb', total: 38000 },
+  { month: 'Mar', total: 51000 },
+  { month: 'Abr', total: 46000 },
+  { month: 'May', total: 59000 },
+  { month: 'Jun', total: 62000 },
 ];
 
 const treatmentData = [
@@ -45,7 +43,7 @@ export default function ReportsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-headline font-bold text-primary">Reportes Estadísticos</h2>
-          <p className="text-muted-foreground">Análisis detallado del rendimiento de la clínica.</p>
+          <p className="text-muted-foreground">Análisis detallado del rendimiento de la clínica en Córdobas (C$).</p>
         </div>
         <Button variant="outline" className="gap-2">
           <Download size={18} />
@@ -57,10 +55,10 @@ export default function ReportsPage() {
         <Card className="border-none shadow-md bg-white">
           <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
             <CardTitle className="text-sm font-medium">Ingresos Semestrales</CardTitle>
-            <DollarSign className="h-4 w-4 text-green-500" />
+            <Coins className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$29,800.00</div>
+            <div className="text-2xl font-bold">C$ 298,000.00</div>
             <p className="text-xs text-muted-foreground">+12.5% desde el último semestre</p>
           </CardContent>
         </Card>
@@ -99,7 +97,7 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="border-none shadow-md">
           <CardHeader>
-            <CardTitle>Crecimiento de Ingresos Mensuales</CardTitle>
+            <CardTitle>Crecimiento de Ingresos Mensuales (C$)</CardTitle>
             <CardDescription>Visualización de ingresos brutos por mes.</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px]">

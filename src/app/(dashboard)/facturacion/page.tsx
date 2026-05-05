@@ -6,17 +6,17 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Download, FilePlus, Search, DollarSign, Wallet, CreditCard } from "lucide-react";
+import { Download, FilePlus, Search, Wallet, CreditCard, Coins } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 
 const initialInvoices = [
-  { id: "INV-2024-001", patient: "Ana García", amount: 150.00, status: "Pagado", date: "10/06/2024" },
-  { id: "INV-2024-002", patient: "Carlos Ruiz", amount: 850.00, status: "Pendiente", date: "11/06/2024" },
-  { id: "INV-2024-003", patient: "Elena Torres", amount: 200.00, status: "Vencido", date: "05/06/2024" },
-  { id: "INV-2024-004", patient: "Juan Pérez", amount: 1200.00, status: "Parcial", date: "08/06/2024" },
+  { id: "INV-2024-001", patient: "Ana García", amount: 1500.00, status: "Pagado", date: "10/06/2024" },
+  { id: "INV-2024-002", patient: "Carlos Ruiz", amount: 8500.00, status: "Pendiente", date: "11/06/2024" },
+  { id: "INV-2024-003", patient: "Elena Torres", amount: 2000.00, status: "Vencido", date: "05/06/2024" },
+  { id: "INV-2024-004", patient: "Juan Pérez", amount: 12000.00, status: "Parcial", date: "08/06/2024" },
 ];
 
 export default function BillingPage() {
@@ -38,7 +38,7 @@ export default function BillingPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-headline font-bold text-primary">Módulo de Facturación</h2>
-          <p className="text-muted-foreground">Gestiona cobros, facturas y reportes financieros de la clínica.</p>
+          <p className="text-muted-foreground">Gestiona cobros, facturas y reportes financieros en Córdobas (C$).</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -62,12 +62,12 @@ export default function BillingPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Monto Total ($)</Label>
-                  <Input type="number" step="0.01" placeholder="0.00" required />
+                  <Label>Monto Total (C$)</Label>
+                  <Input type="number" step="1" placeholder="0" required />
                 </div>
                 <div className="space-y-2">
                   <Label>Método de Pago</Label>
-                  <Input placeholder="Efectivo / Tarjeta" />
+                  <Input placeholder="Efectivo / Transferencia" />
                 </div>
               </div>
               <DialogFooter>
@@ -84,8 +84,8 @@ export default function BillingPage() {
           <CardHeader className="pb-2">
             <CardDescription className="text-xs uppercase font-bold tracking-wider">Total Facturado Mes</CardDescription>
             <CardTitle className="text-2xl text-primary flex items-center justify-between">
-              $12,450.00
-              <DollarSign className="text-green-500" />
+              C$ 124,500.00
+              <Coins className="text-green-500" />
             </CardTitle>
           </CardHeader>
         </Card>
@@ -93,7 +93,7 @@ export default function BillingPage() {
           <CardHeader className="pb-2">
             <CardDescription className="text-xs uppercase font-bold tracking-wider">Cuentas por Cobrar</CardDescription>
             <CardTitle className="text-2xl text-primary flex items-center justify-between">
-              $3,200.00
+              C$ 32,000.00
               <Wallet className="text-amber-500" />
             </CardTitle>
           </CardHeader>
@@ -102,7 +102,7 @@ export default function BillingPage() {
           <CardHeader className="pb-2">
             <CardDescription className="text-xs uppercase font-bold tracking-wider">Pagos de Hoy</CardDescription>
             <CardTitle className="text-2xl text-primary flex items-center justify-between">
-              $850.00
+              C$ 8,500.00
               <CreditCard className="text-secondary" />
             </CardTitle>
           </CardHeader>
@@ -138,7 +138,7 @@ export default function BillingPage() {
                   <TableCell className="font-mono text-xs font-bold">{inv.id}</TableCell>
                   <TableCell className="font-medium">{inv.patient}</TableCell>
                   <TableCell>{inv.date}</TableCell>
-                  <TableCell className="font-bold text-primary">${inv.amount.toFixed(2)}</TableCell>
+                  <TableCell className="font-bold text-primary">C$ {inv.amount.toLocaleString()}</TableCell>
                   <TableCell>
                     <Badge variant={
                       inv.status === 'Pagado' ? 'default' : 
