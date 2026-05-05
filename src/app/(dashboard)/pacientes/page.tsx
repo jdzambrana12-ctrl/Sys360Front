@@ -1,6 +1,7 @@
 
 "use client"
 
+import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,8 +14,11 @@ import {
   TableRow 
 } from "@/components/ui/table";
 import { Plus, Search, Filter, MoreHorizontal, User } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
-const patients = [
+const initialPatients = [
   { id: "001", name: "Ana María García", age: 34, lastVisit: "12/05/2024", phone: "8888-1234", status: "Activo" },
   { id: "002", name: "Carlos Roberto Ruiz", age: 45, lastVisit: "03/06/2024", phone: "7777-4321", status: "Inactivo" },
   { id: "003", name: "Elena Victoria Torres", age: 29, lastVisit: "28/05/2024", phone: "5555-9876", status: "Activo" },
@@ -22,6 +26,19 @@ const patients = [
 ];
 
 export default function PatientsPage() {
+  const { toast } = useToast();
+  const [patients, setPatients] = useState(initialPatients);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleCreatePatient = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Paciente Registrado",
+      description: "El expediente ha sido creado con éxito.",
+    });
+    setIsDialogOpen(false);
+  };
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
@@ -29,10 +46,47 @@ export default function PatientsPage() {
           <h2 className="text-3xl font-headline font-bold text-primary">Expedientes de Pacientes</h2>
           <p className="text-muted-foreground">Administra la base de datos de tus pacientes y su historial médico.</p>
         </div>
-        <Button className="bg-primary hover:bg-primary/90 text-white font-semibold gap-2">
-          <Plus size={18} />
-          Nuevo Paciente
-        </Button>
+        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <DialogTrigger asChild>
+            <Button className="bg-primary hover:bg-primary/90 text-white font-semibold gap-2">
+              <Plus size={18} />
+              Nuevo Paciente
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[500px]">
+            <DialogHeader>
+              <DialogTitle>Registrar Nuevo Paciente</DialogTitle>
+            </DialogHeader>
+            <form onSubmit={handleCreatePatient} className="space-y-4 pt-4">
+              <div className="space-y-2">
+                <Label>Nombre Completo</Label>
+                <Input placeholder="Ej. Juan Manuel Pérez" required />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Edad</Label>
+                  <Input type="number" placeholder="25" required />
+                </div>
+                <div className="space-y-2">
+                  <Label>Teléfono</Label>
+                  <Input placeholder="8888-8888" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Correo Electrónico</Label>
+                <Input type="email" placeholder="paciente@ejemplo.com" />
+              </div>
+              <div className="space-y-2">
+                <Label>Antecedentes Médicos (Opcional)</Label>
+                <Input placeholder="Alergias, condiciones especiales..." />
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
+                <Button type="submit">Crear Expediente</Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
       </div>
 
       <Card className="border-none shadow-md overflow-hidden bg-white">

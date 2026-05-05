@@ -1,21 +1,44 @@
 
 "use client"
 
+import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Package, Plus, AlertTriangle, RefreshCw } from "lucide-react";
+import { Package, Plus, AlertTriangle, RefreshCw, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
-const inventory = [
-  { name: "Resina A2 3M", category: "Materiales", stock: 15, minStock: 20, unit: "Jeringas" },
-  { name: "Guantes Nitrilo (M)", category: "Consumibles", stock: 120, minStock: 50, unit: "Cajas" },
-  { name: "Anestesia Lidocaína", category: "Fármacos", stock: 8, minStock: 10, unit: "Cajas" },
-  { name: "Eyectores de Saliva", category: "Consumibles", stock: 300, minStock: 100, unit: "Unidades" },
-  { name: "Agujas Cortas 27G", category: "Consumibles", stock: 45, minStock: 60, unit: "Unidades" },
+const initialInventory = [
+  { id: 1, name: "Resina A2 3M", category: "Materiales", stock: 15, minStock: 20, unit: "Jeringas" },
+  { id: 2, name: "Guantes Nitrilo (M)", category: "Consumibles", stock: 120, minStock: 50, unit: "Cajas" },
+  { id: 3, name: "Anestesia Lidocaína", category: "Fármacos", stock: 8, minStock: 10, unit: "Cajas" },
+  { id: 4, name: "Eyectores de Saliva", category: "Consumibles", stock: 300, minStock: 100, unit: "Unidades" },
+  { id: 5, name: "Agujas Cortas 27G", category: "Consumibles", stock: 45, minStock: 60, unit: "Unidades" },
 ];
 
 export default function InventoryPage() {
+  const { toast } = useToast();
+  const [inventory, setInventory] = useState(initialInventory);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const filteredInventory = inventory.filter(item => 
+    item.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handleAddStock = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Registro exitoso",
+      description: "Se ha actualizado el stock del producto.",
+    });
+    setIsDialogOpen(false);
+  };
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
@@ -28,10 +51,43 @@ export default function InventoryPage() {
             <RefreshCw size={18} />
             Sincronizar
           </Button>
-          <Button className="bg-primary hover:bg-primary/90 text-white font-semibold gap-2">
-            <Plus size={18} />
-            Registrar Entrada
-          </Button>
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-primary hover:bg-primary/90 text-white font-semibold gap-2">
+                <Plus size={18} />
+                Registrar Entrada
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Nueva Entrada de Inventario</DialogTitle>
+              </DialogHeader>
+              <form onSubmit={handleAddStock} className="space-y-4 pt-4">
+                <div className="space-y-2">
+                  <Label>Producto</Label>
+                  <Input placeholder="Ej. Resina A3" required />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Cantidad</Label>
+                    <Input type="number" placeholder="0" required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Costo Unitario</Label>
+                    <Input type="number" placeholder="0.00" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>Proveedor</Label>
+                  <Input placeholder="Distribuidora Dental S.A." />
+                </div>
+                <DialogFooter>
+                  <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>
+                  <Button type="submit">Guardar Registro</Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
 
@@ -45,8 +101,8 @@ export default function InventoryPage() {
             <CardDescription>Productos por debajo del stock mínimo.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {inventory.filter(item => item.stock < item.minStock).map((item, i) => (
-              <div key={i} className="p-3 bg-white rounded-lg border border-amber-200 shadow-sm">
+            {inventory.filter(item => item.stock < item.minStock).map((item) => (
+              <div key={item.id} className="p-3 bg-white rounded-lg border border-amber-200 shadow-sm">
                 <p className="text-sm font-bold text-slate-800">{item.name}</p>
                 <div className="flex justify-between items-center mt-1">
                   <span className="text-xs text-red-500 font-bold">{item.stock} {item.unit} restantes</span>
@@ -58,8 +114,17 @@ export default function InventoryPage() {
         </Card>
 
         <Card className="lg:col-span-3 border-none shadow-md overflow-hidden bg-white">
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between border-b pb-4">
              <CardTitle className="text-lg">Stock de Materiales</CardTitle>
+             <div className="relative w-64">
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input 
+                  placeholder="Buscar producto..." 
+                  className="pl-9 h-9" 
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+             </div>
           </CardHeader>
           <CardContent className="p-0">
             <Table>
@@ -73,11 +138,11 @@ export default function InventoryPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {inventory.map((item) => {
+                {filteredInventory.map((item) => {
                   const percentage = Math.min((item.stock / (item.minStock * 2)) * 100, 100);
                   const isLow = item.stock < item.minStock;
                   return (
-                    <TableRow key={item.name}>
+                    <TableRow key={item.id}>
                       <TableCell className="font-semibold">{item.name}</TableCell>
                       <TableCell>
                         <span className="text-xs bg-accent px-2 py-0.5 rounded text-primary font-medium">
@@ -86,7 +151,7 @@ export default function InventoryPage() {
                       </TableCell>
                       <TableCell className="w-[200px]">
                         <div className="space-y-1">
-                          <Progress value={percentage} className={`h-2 ${isLow ? 'bg-red-100' : 'bg-blue-100'}`} />
+                          <Progress value={percentage} className={`h-2 ${isLow ? 'bg-red-500' : 'bg-primary'}`} />
                         </div>
                       </TableCell>
                       <TableCell>
