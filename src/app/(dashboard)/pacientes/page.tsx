@@ -34,7 +34,7 @@ export default function PatientsPage() {
     e.preventDefault();
     toast({
       title: "Paciente Registrado",
-      description: "El expediente ha sido creado con éxito.",
+      description: "El expediente odontológico ha sido creado con éxito.",
     });
     setIsDialogOpen(false);
   };
@@ -44,7 +44,7 @@ export default function PatientsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-3xl font-headline font-bold text-primary">Expedientes de Pacientes</h2>
-          <p className="text-muted-foreground">Administra la base de datos de tus pacientes y su historial médico.</p>
+          <p className="text-muted-foreground">Administra la base de datos de tus pacientes y su historial odontológico.</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
@@ -77,8 +77,8 @@ export default function PatientsPage() {
                 <Input type="email" placeholder="paciente@ejemplo.com" />
               </div>
               <div className="space-y-2">
-                <Label>Antecedentes Médicos (Opcional)</Label>
-                <Input placeholder="Alergias, condiciones especiales..." />
+                <Label>Antecedentes Odontológicos / Médicos</Label>
+                <Input placeholder="Alergias, sensibilidad, ortodoncia previa..." />
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancelar</Button>

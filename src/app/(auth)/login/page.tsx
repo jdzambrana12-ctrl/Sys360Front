@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Stethoscope, Lock, User, ShieldCheck } from "lucide-react";
+import { Lock, User, ShieldCheck } from "lucide-react";
+import { ToothIcon } from "@/components/ToothIcon";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
@@ -27,7 +28,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-8">
         <div className="text-center space-y-2">
           <div className="inline-flex items-center justify-center p-3 bg-primary rounded-2xl text-white shadow-lg mb-4">
-            <Stethoscope size={48} />
+            <ToothIcon size={48} />
           </div>
           <h1 className="text-3xl font-headline font-bold text-primary">Sys360</h1>
           <p className="text-muted-foreground font-medium">OdontoGestor Professional</p>
@@ -37,7 +38,7 @@ export default function LoginPage() {
           <CardHeader>
             <CardTitle className="text-xl">Iniciar Sesión</CardTitle>
             <CardDescription>
-              Ingresa tus credenciales para acceder al sistema.
+              Ingresa tus credenciales para acceder al sistema dental.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleLogin}>

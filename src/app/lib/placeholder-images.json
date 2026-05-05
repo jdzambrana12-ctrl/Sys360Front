@@ -4,8 +4,8 @@
     {
       "id": "clinic-logo",
       "description": "Logo de Sys360 Clínica Odontológica",
-      "imageUrl": "https://picsum.photos/seed/sys360-logo/200/200",
-      "imageHint": "dental logo"
+      "imageUrl": "https://picsum.photos/seed/sys360-dental/200/200",
+      "imageHint": "molar tooth"
     },
     {
       "id": "patient-1",
@@ -15,8 +15,8 @@
     },
     {
       "id": "doctor-avatar",
-      "description": "Avatar del doctor",
-      "imageUrl": "https://picsum.photos/seed/doctor/150/150",
+      "description": "Avatar del odontólogo",
+      "imageUrl": "https://picsum.photos/seed/dentist/150/150",
       "imageHint": "dentist doctor"
     }
   ]

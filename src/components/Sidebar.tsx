@@ -12,11 +12,10 @@ import {
   BarChart3, 
   MessageSquareQuote, 
   Settings,
-  LogOut,
-  Stethoscope
+  LogOut
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { ToothIcon } from "@/components/ToothIcon";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Panel", href: "/dashboard" },
@@ -30,13 +29,12 @@ const menuItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const logo = PlaceHolderImages.find(img => img.id === 'clinic-logo');
 
   return (
     <div className="flex flex-col h-screen w-64 bg-primary text-white shadow-xl fixed left-0 top-0 z-20">
       <div className="p-6 flex items-center gap-3">
         <div className="bg-white p-1 rounded-lg">
-          <Stethoscope className="text-primary h-8 w-8" />
+          <ToothIcon className="text-primary h-8 w-8" />
         </div>
         <div>
           <h1 className="font-headline font-bold text-xl tracking-tight">Sys360</h1>
