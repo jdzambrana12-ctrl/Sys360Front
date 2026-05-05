@@ -13,7 +13,8 @@ import {
   MessageSquareQuote, 
   Settings,
   LogOut,
-  MessageCircle
+  MessageCircle,
+  Stethoscope
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ToothIcon } from "@/components/ToothIcon";
@@ -23,6 +24,7 @@ const menuItems = [
   { icon: LayoutDashboard, label: "Panel", href: "/dashboard" },
   { icon: CalendarDays, label: "Citas", href: "/citas" },
   { icon: Users, label: "Pacientes", href: "/pacientes" },
+  { icon: Stethoscope, label: "Doctores", href: "/doctores" },
   { icon: FileText, label: "Facturación", href: "/facturacion" },
   { icon: Package, label: "Inventario", href: "/inventario" },
   { icon: BarChart3, label: "Reportes", href: "/reportes" },
@@ -103,7 +105,6 @@ export function Sidebar() {
           <span className="text-sm">Cerrar Sesión</span>
         </button>
         
-        {/* SOPORTE WHATSAPP EN SIDEBAR */}
         <div className="pt-4 pb-2 px-2 border-t border-white/5">
           <p className="text-[8px] text-slate-600 font-black uppercase mb-3 px-2 tracking-widest">Soporte Técnico</p>
           <div className="space-y-1">

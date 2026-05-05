@@ -9,6 +9,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, HelpCircle, UserPlus, AlertCircle } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
@@ -27,7 +28,6 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
 
-    // Validación de acceso con la contraseña personalizada "Gabino"
     setTimeout(() => {
       if (credentials.password === "Gabino") {
         router.push("/dashboard");
@@ -48,12 +48,10 @@ export default function LoginPage() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[150px] animate-pulse delay-700" />
       </div>
 
-      {/* Background World Map Effect (Pink/Blue) */}
       <div className="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center overflow-hidden">
         <Globe size={800} className="text-pink-500 animate-[spin_120s_linear_infinite]" />
       </div>
 
-      {/* Floating 3D Teeth Elements (Blue) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {[...Array(15)].map((_, i) => (
           <div 
@@ -152,7 +150,6 @@ export default function LoginPage() {
           </form>
         </Card>
 
-        {/* Floating Interactive Links */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
           <button className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-green-400 transition-all group">
             <div className="p-2 rounded-full bg-white/5 group-hover:bg-green-500/10">
@@ -160,12 +157,12 @@ export default function LoginPage() {
             </div>
             <span>Olvidé mi clave</span>
           </button>
-          <button className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-sky-400 transition-all group">
+          <Link href="/register" className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-sky-400 transition-all group">
             <div className="p-2 rounded-full bg-white/5 group-hover:bg-sky-500/10">
               <UserPlus size={14} />
             </div>
-            <span>Cambiar cuenta</span>
-          </button>
+            <span>Crear cuenta</span>
+          </Link>
         </div>
         
         <div className="text-center pt-4">
