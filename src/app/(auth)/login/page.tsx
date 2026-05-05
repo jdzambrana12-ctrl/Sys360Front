@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Lock, User, ShieldCheck, AlertCircle, Globe, Eye, EyeOff, HelpCircle, UserPlus } from "lucide-react";
+import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, HelpCircle, UserPlus } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
@@ -28,15 +27,15 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
 
-    // Simulación de autenticación con la nueva contraseña "Gabino"
+    // Validación de acceso con la contraseña "Gabino"
     setTimeout(() => {
-      if (credentials.email === "admin@sys360.com" && credentials.password === "Gabino") {
+      if (credentials.password === "Gabino") {
         router.push("/dashboard");
       } else {
-        setError("Credenciales inválidas. Por favor, verifica tu usuario o contraseña.");
+        setError("Acceso denegado");
         setLoading(false);
       }
-    }, 1200);
+    }, 1000);
   };
 
   if (!mounted) return null;
@@ -45,20 +44,20 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#050505] flex items-center justify-center p-4 relative overflow-hidden">
       {/* Background World Map Effect */}
       <div className="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center overflow-hidden">
-        <Globe size={800} className="text-primary animate-[spin_60s_linear_infinite]" />
+        <Globe size={800} className="text-primary animate-[spin_120s_linear_infinite]" />
       </div>
 
       {/* Floating 3D Teeth Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(15)].map((_, i) => (
+        {[...Array(12)].map((_, i) => (
           <div 
             key={i}
             className="absolute animate-float opacity-20"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
-              animationDelay: `${i * 1.5}s`,
-              transform: `rotate(${Math.random() * 360}deg) scale(${0.4 + Math.random() * 0.8})`
+              animationDelay: `${i * 2}s`,
+              transform: `rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random() * 0.7})`
             }}
           >
             <ToothIcon size={60} className="text-secondary" />
@@ -84,16 +83,6 @@ export default function LoginPage() {
           </CardHeader>
           <form onSubmit={handleLogin}>
             <CardContent className="space-y-4">
-              {error && (
-                <Alert variant="destructive" className="bg-red-500/10 border-red-500/20 text-red-400 animate-in fade-in slide-in-from-top-2 duration-300">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Error de Acceso</AlertTitle>
-                  <AlertDescription>
-                    {error}
-                  </AlertDescription>
-                </Alert>
-              )}
-              
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-slate-300 font-semibold text-xs uppercase tracking-widest">Usuario</Label>
                 <div className="relative group">
