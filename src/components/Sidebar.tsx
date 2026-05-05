@@ -2,7 +2,7 @@
 "use client"
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { 
   LayoutDashboard, 
   CalendarDays, 
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ToothIcon } from "@/components/ToothIcon";
+import { useToast } from "@/hooks/use-toast";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Panel", href: "/dashboard" },
@@ -29,6 +30,20 @@ const menuItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleLogout = () => {
+    toast({
+      title: "Sesión Finalizada",
+      description: "Has salido del sistema de forma segura.",
+    });
+    
+    // Pequeño retraso para que el usuario vea el toast antes de la redirección
+    setTimeout(() => {
+      router.push("/login");
+    }, 800);
+  };
 
   return (
     <div className="flex flex-col h-screen w-64 bg-slate-900 text-white shadow-xl fixed left-0 top-0 z-20 border-r border-white/5">
@@ -74,7 +89,10 @@ export function Sidebar() {
           <Settings className="h-5 w-5" />
           <span>Configuración</span>
         </Link>
-        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:bg-destructive hover:text-white">
+        <button 
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:bg-destructive hover:text-white"
+        >
           <LogOut className="h-5 w-5" />
           <span>Cerrar Sesión</span>
         </button>
