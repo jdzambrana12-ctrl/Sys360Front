@@ -1,6 +1,7 @@
 
 "use client"
 
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { 
   Users, 
@@ -9,7 +10,9 @@ import {
   AlertCircle,
   Clock,
   CheckCircle2,
-  MoreHorizontal
+  MoreHorizontal,
+  QrCode,
+  ExternalLink
 } from "lucide-react";
 import {
   BarChart,
@@ -22,6 +25,8 @@ import {
   LineChart,
   Line
 } from "recharts";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const data = [
   { name: 'Lun', citas: 12 },
@@ -54,6 +59,14 @@ const recentAppointments = [
 ];
 
 export default function DashboardPage() {
+  const [appUrl, setAppUrl] = useState("");
+
+  useEffect(() => {
+    setAppUrl(window.location.origin);
+  }, []);
+
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(appUrl)}`;
+
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
@@ -61,9 +74,22 @@ export default function DashboardPage() {
           <h2 className="text-3xl font-headline font-bold text-primary">Bienvenido, Dr. Sys360</h2>
           <p className="text-muted-foreground">Resumen general de tu clínica hoy.</p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border text-sm font-medium">
-          <Clock className="h-4 w-4 text-secondary" />
-          <span>{new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        <div className="flex items-center gap-4">
+          <Card className="flex items-center gap-3 px-4 py-2 bg-white rounded-xl shadow-sm border border-secondary/20">
+            <div className="bg-secondary/10 p-1.5 rounded-lg">
+               <QrCode className="h-5 w-5 text-secondary" />
+            </div>
+            <div>
+              <p className="text-[10px] font-bold text-slate-500 uppercase leading-none mb-1">Acceso Móvil</p>
+              <Link href="/configuracion" className="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+                Ver QR <ExternalLink size={10} />
+              </Link>
+            </div>
+          </Card>
+          <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm border text-sm font-medium">
+            <Clock className="h-4 w-4 text-secondary" />
+            <span>{new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          </div>
         </div>
       </div>
 
@@ -104,38 +130,32 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-md">
-          <CardHeader className="flex flex-row items-center justify-between">
+        <Card className="border-none shadow-md overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 bg-slate-50 border-b">
             <div>
-              <CardTitle>Próximas Citas</CardTitle>
-              <CardDescription>Hoy, {new Date().toLocaleDateString()}</CardDescription>
+              <CardTitle className="text-lg">Acceso Rápido QR</CardTitle>
+              <CardDescription>Comparte el acceso al sistema</CardDescription>
             </div>
-            <button className="text-muted-foreground hover:text-primary"><MoreHorizontal size={20}/></button>
+            <QrCode size={20} className="text-secondary" />
           </CardHeader>
-          <CardContent>
-            <div className="space-y-6">
-              {recentAppointments.map((app, i) => (
-                <div key={i} className="flex items-center justify-between border-l-4 border-secondary pl-4 py-1">
-                  <div>
-                    <p className="font-semibold text-sm">{app.patient}</p>
-                    <p className="text-xs text-muted-foreground">{app.treatment}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs font-bold text-primary">{app.time}</p>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
-                      app.status === 'Completado' ? 'bg-green-100 text-green-700' :
-                      app.status === 'En Proceso' ? 'bg-blue-100 text-blue-700' :
-                      'bg-amber-100 text-amber-700'
-                    }`}>
-                      {app.status}
-                    </span>
-                  </div>
-                </div>
-              ))}
-              <button className="w-full text-center text-sm font-semibold text-secondary hover:underline pt-2">
-                Ver calendario completo
-              </button>
+          <CardContent className="flex flex-col items-center justify-center pt-6 space-y-4">
+            <div className="p-2 bg-white rounded-xl shadow-inner border">
+              {appUrl && (
+                <img 
+                  src={qrImageUrl} 
+                  alt="QR Access" 
+                  width={120} 
+                  height={120}
+                  className="rounded-sm"
+                />
+              )}
             </div>
+            <p className="text-[10px] text-center text-muted-foreground leading-tight">
+              Escanea con la cámara de tu celular para abrir este proyecto instantáneamente.
+            </p>
+            <Button asChild variant="outline" size="sm" className="w-full text-xs h-8">
+              <Link href="/configuracion">Gestionar Acceso</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -171,13 +191,6 @@ export default function DashboardPage() {
                 <div>
                   <p className="font-medium text-sm">Actualizar inventario de resinas</p>
                   <p className="text-xs text-white/60 italic">Stock actual: 2 unidades</p>
-                </div>
-              </li>
-              <li className="flex gap-3 items-start">
-                <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
-                <div>
-                  <p className="font-medium text-sm">Revisar facturas pendientes de Mayo</p>
-                  <p className="text-xs text-white/60 italic">Total pendiente: C$ 1,200.00</p>
                 </div>
               </li>
               <li className="flex gap-3 items-start">
