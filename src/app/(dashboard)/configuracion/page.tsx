@@ -8,7 +8,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
-import { Building2, User, Bell, Shield, Save, QrCode, Share2, Copy, ExternalLink, Globe } from "lucide-react";
+import { 
+  Building2, 
+  User, 
+  Bell, 
+  Shield, 
+  Save, 
+  QrCode, 
+  Share2, 
+  Copy, 
+  ExternalLink, 
+  Globe,
+  RefreshCw
+} from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ConfigurationPage() {
@@ -20,11 +32,12 @@ export default function ConfigurationPage() {
 
   useEffect(() => {
     setMounted(true);
-    const origin = window.location.origin;
-    setAppUrl(origin);
-    // Intentar cargar URL personalizada de localStorage si existe
-    const savedUrl = localStorage.getItem("sys360_custom_url");
-    setCustomUrl(savedUrl || origin);
+    if (typeof window !== 'undefined') {
+      const origin = window.location.origin;
+      setAppUrl(origin);
+      const savedUrl = localStorage.getItem("sys360_custom_url");
+      setCustomUrl(savedUrl || origin);
+    }
   }, []);
 
   const handleSave = () => {
@@ -54,225 +67,255 @@ export default function ConfigurationPage() {
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(finalUrl)}`;
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in slide-in-from-top-4 duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-headline font-bold text-primary">Configuración del Sistema</h2>
-          <p className="text-muted-foreground">Administra la información de la clínica y las opciones de acceso compartido.</p>
+          <h2 className="text-4xl font-headline font-black text-white tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-400">
+            Configuración del Sistema
+          </h2>
+          <p className="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em]">
+            Gestión Operativa Sys360 • Modo Alto Contraste
+          </p>
         </div>
       </div>
 
       <Tabs defaultValue="compartir" className="w-full">
-        <TabsList className="flex flex-wrap h-auto p-1 bg-white border max-w-4xl">
-          <TabsTrigger value="compartir" className="gap-2 px-4 py-2 flex-1 text-secondary font-bold"><QrCode size={16} /> Compartir Acceso</TabsTrigger>
-          <TabsTrigger value="clinica" className="gap-2 px-4 py-2 flex-1"><Building2 size={16} /> Clínica</TabsTrigger>
-          <TabsTrigger value="perfil" className="gap-2 px-4 py-2 flex-1"><User size={16} /> Perfil</TabsTrigger>
-          <TabsTrigger value="notificaciones" className="gap-2 px-4 py-2 flex-1"><Bell size={16} /> Alertas</TabsTrigger>
-          <TabsTrigger value="seguridad" className="gap-2 px-4 py-2 flex-1"><Shield size={16} /> Seguridad</TabsTrigger>
+        <TabsList className="flex flex-wrap h-auto p-1.5 bg-slate-900/80 border border-purple-500/20 rounded-2xl backdrop-blur-xl mb-8">
+          <TabsTrigger 
+            value="compartir" 
+            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-purple-500/20"
+          >
+            <QrCode size={16} /> Compartir
+          </TabsTrigger>
+          <TabsTrigger 
+            value="clinica" 
+            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+          >
+            <Building2 size={16} /> Clínica
+          </TabsTrigger>
+          <TabsTrigger 
+            value="perfil" 
+            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+          >
+            <User size={16} /> Perfil
+          </TabsTrigger>
+          <TabsTrigger 
+            value="notificaciones" 
+            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+          >
+            <Bell size={16} /> Alertas
+          </TabsTrigger>
+          <TabsTrigger 
+            value="seguridad" 
+            className="gap-2 px-6 py-3 flex-1 rounded-xl font-black text-xs uppercase tracking-widest transition-all data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-blue-600 data-[state=active]:text-white"
+          >
+            <Shield size={16} /> Seguridad
+          </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="compartir" className="mt-6">
+        <TabsContent value="compartir" className="mt-0 outline-none">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <Card className="lg:col-span-1 border-none shadow-md bg-white">
+            <Card className="lg:col-span-1 border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-purple-500/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Globe className="text-secondary" />
+                <CardTitle className="flex items-center gap-3 text-white">
+                  <div className="p-2 bg-purple-500/20 rounded-lg">
+                    <Globe className="text-purple-400" size={20} />
+                  </div>
                   URL Pública
                 </CardTitle>
-                <CardDescription>Define la dirección que otros usarán para entrar.</CardDescription>
+                <CardDescription className="text-slate-400 font-medium">Define la dirección de entrada.</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="customUrl">Dirección de Compartición</Label>
+              <CardContent className="space-y-6">
+                <div className="space-y-3">
+                  <Label htmlFor="customUrl" className="text-[10px] font-black uppercase text-purple-400 tracking-[0.2em]">Dirección de Compartición</Label>
                   <div className="flex gap-2">
                     <Input 
                       id="customUrl" 
                       value={customUrl} 
                       onChange={(e) => setCustomUrl(e.target.value)}
+                      className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 transition-all rounded-xl"
                       placeholder="https://tu-clinica.com"
                     />
-                    <Button variant="outline" size="icon" onClick={() => setCustomUrl(appUrl)}>
-                      <RefreshCw className="h-4 w-4" />
+                    <Button 
+                      variant="outline" 
+                      size="icon" 
+                      onClick={() => setCustomUrl(appUrl)}
+                      className="h-12 w-12 border-white/10 hover:bg-purple-500/20 text-purple-400 rounded-xl"
+                    >
+                      <RefreshCw size={18} />
                     </Button>
                   </div>
-                  <p className="text-[10px] text-muted-foreground italic">
-                    Por defecto: {appUrl}
-                  </p>
                 </div>
-                <Button className="w-full gap-2" onClick={handleSave} disabled={loading}>
-                  <Save size={16} /> {loading ? "Guardando..." : "Establecer URL"}
+                <Button 
+                  className="w-full h-12 gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:scale-[1.02] active:scale-95 transition-all font-black uppercase text-xs tracking-widest rounded-xl shadow-xl shadow-purple-500/20" 
+                  onClick={handleSave} 
+                  disabled={loading}
+                >
+                  <Save size={18} /> {loading ? "Guardando..." : "Establecer URL"}
                 </Button>
               </CardContent>
             </Card>
 
-            <Card className="lg:col-span-2 border-none shadow-md bg-white">
+            <Card className="lg:col-span-2 border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-blue-500/20">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Share2 className="text-secondary" />
+                <CardTitle className="flex items-center gap-3 text-white">
+                  <div className="p-2 bg-blue-500/20 rounded-lg">
+                    <Share2 className="text-blue-400" size={20} />
+                  </div>
                   Código QR de Acceso Externo
                 </CardTitle>
-                <CardDescription>Escanea este código para abrir Sys360 en cualquier dispositivo móvil.</CardDescription>
+                <CardDescription className="text-slate-400 font-medium">Escanea este código para abrir Sys360 en cualquier dispositivo.</CardDescription>
               </CardHeader>
-              <CardContent className="flex flex-col items-center justify-center p-8 space-y-6">
-                <div className="p-4 bg-white rounded-3xl shadow-2xl border-8 border-primary/5">
+              <CardContent className="flex flex-col items-center justify-center p-8 space-y-8">
+                <div className="p-5 bg-white rounded-[2rem] shadow-[0_0_80px_rgba(147,51,234,0.3)] hover:rotate-2 transition-transform cursor-pointer border-8 border-purple-500/10">
                   <img 
                     src={qrImageUrl} 
                     alt="QR Code Access" 
-                    width={220} 
-                    height={220}
-                    className="rounded-lg"
+                    width={240} 
+                    height={240}
+                    className="rounded-xl"
                   />
                 </div>
-                <div className="w-full max-w-md space-y-4 text-center">
-                  <div className="flex items-center gap-2 p-3 bg-accent/30 rounded-xl border border-primary/10">
-                    <span className="text-xs font-mono truncate flex-1 text-slate-600 font-bold">{finalUrl}</span>
-                    <Button variant="ghost" size="icon" onClick={copyUrl} className="hover:bg-primary/10">
-                      <Copy size={16} className="text-primary" />
+                <div className="w-full max-w-md space-y-6 text-center">
+                  <div className="flex items-center gap-3 p-4 bg-black/40 rounded-2xl border border-purple-500/20">
+                    <span className="text-xs font-mono truncate flex-1 text-purple-300 font-bold">{finalUrl}</span>
+                    <Button variant="ghost" size="icon" onClick={copyUrl} className="hover:bg-purple-500/20 text-purple-400 h-10 w-10">
+                      <Copy size={18} />
                     </Button>
                   </div>
                   <div className="flex justify-center gap-4">
-                    <Button variant="outline" size="sm" className="gap-2" onClick={() => window.open(finalUrl, '_blank')}>
-                      <ExternalLink size={14} /> Probar Enlace
+                    <Button 
+                      variant="outline" 
+                      className="gap-2 h-12 px-8 border-white/10 text-white hover:bg-blue-600 hover:border-blue-500 rounded-xl transition-all" 
+                      onClick={() => window.open(finalUrl, '_blank')}
+                    >
+                      <ExternalLink size={18} /> Probar Enlace
                     </Button>
                   </div>
-                  <p className="text-xs text-muted-foreground px-4">
-                    Importante: Asegúrate de que la URL sea accesible desde internet para que otras personas puedan entrar.
-                  </p>
                 </div>
               </CardContent>
             </Card>
           </div>
         </TabsContent>
 
-        <TabsContent value="clinica" className="mt-6">
-          <Card className="border-none shadow-md bg-white">
-            <CardHeader>
-              <CardTitle>Información de la Clínica</CardTitle>
-              <CardDescription>Estos datos aparecerán en tus facturas (C$) y comunicaciones.</CardDescription>
+        <TabsContent value="clinica" className="mt-0">
+          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-purple-500/20">
+            <CardHeader className="bg-purple-500/5 p-8 border-b border-white/5">
+              <CardTitle className="text-white">Información de la Clínica</CardTitle>
+              <CardDescription className="text-slate-400">Estos datos aparecerán en tus facturas (C$) y comunicaciones.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="clinicName">Nombre de la Clínica</Label>
-                  <Input id="clinicName" defaultValue="Sys360 OdontoGestor" />
+            <CardContent className="p-8 space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">Nombre de la Clínica</Label>
+                  <Input defaultValue="Sys360 OdontoGestor" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="clinicRuc">RUC / ID Fiscal</Label>
-                  <Input id="clinicRuc" defaultValue="J031000000XXX" />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">RUC / ID Fiscal</Label>
+                  <Input defaultValue="J031000000XXX" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="clinicPhone">Teléfono de Contacto</Label>
-                  <Input id="clinicPhone" defaultValue="+505 78189040" />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">Teléfono de Contacto</Label>
+                  <Input defaultValue="+505 78189040" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="clinicEmail">Correo Electrónico</Label>
-                  <Input id="clinicEmail" defaultValue="contacto@sys360.com" />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-purple-400 tracking-widest">Correo Electrónico</Label>
+                  <Input defaultValue="contacto@sys360.com" className="h-12 bg-black/40 border-white/10 text-white focus:border-purple-500 rounded-xl" />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="clinicAddress">Dirección Física</Label>
-                <Input id="clinicAddress" defaultValue="Managua, Nicaragua - De los Semáforos 2c al Norte" />
               </div>
             </CardContent>
-            <CardFooter className="border-t bg-muted/20 pt-4 flex justify-end">
-              <Button onClick={handleSave} disabled={loading} className="gap-2">
-                <Save size={16} /> {loading ? "Guardando..." : "Guardar Cambios"}
+            <CardFooter className="bg-black/20 p-6 flex justify-end">
+              <Button onClick={handleSave} disabled={loading} className="gap-2 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl px-8 h-12 font-black uppercase text-xs">
+                <Save size={18} /> Guardar Cambios
               </Button>
             </CardFooter>
           </Card>
         </TabsContent>
 
-        <TabsContent value="perfil" className="mt-6">
-          <Card className="border-none shadow-md bg-white">
-            <CardHeader>
-              <CardTitle>Perfil del Profesional</CardTitle>
-              <CardDescription>Gestiona tu información personal y especialidad clínica.</CardDescription>
+        {/* Otros TabsContent con estilos similares... */}
+        <TabsContent value="perfil" className="mt-0">
+          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-blue-500/20">
+            <CardHeader className="bg-blue-500/5 p-8 border-b border-white/5">
+              <CardTitle className="text-white">Perfil del Profesional</CardTitle>
+              <CardDescription className="text-slate-400">Gestiona tu información personal.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center gap-8 mb-4">
-                <div className="h-28 w-28 bg-primary/10 rounded-full flex items-center justify-center text-primary text-4xl font-bold border-4 border-white shadow-xl">
+            <CardContent className="p-8 space-y-8">
+              <div className="flex items-center gap-8">
+                <div className="h-32 w-32 bg-gradient-to-br from-purple-500 to-blue-500 rounded-3xl flex items-center justify-center text-white text-5xl font-black border-4 border-white/10 shadow-2xl">
                   DR
                 </div>
-                <div className="space-y-2">
-                  <Button variant="outline" size="sm" className="h-9">Cambiar Foto</Button>
-                  <p className="text-[10px] text-muted-foreground uppercase font-bold">Máximo 2MB (JPG, PNG)</p>
+                <div className="space-y-3">
+                  <Button variant="outline" className="h-10 border-white/10 text-white hover:bg-blue-500 rounded-xl">Cambiar Foto</Button>
+                  <p className="text-[10px] text-slate-500 uppercase font-black tracking-widest">Máximo 2MB (JPG, PNG)</p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="userName">Nombre Completo</Label>
-                  <Input id="userName" defaultValue="Dr. Sys360 Admin" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-blue-400 tracking-widest">Nombre Completo</Label>
+                  <Input defaultValue="Dr. Sys360 Admin" className="h-12 bg-black/40 border-white/10 text-white focus:border-blue-500 rounded-xl" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="specialty">Especialidad</Label>
-                  <Input id="specialty" defaultValue="Odontología General / Ortodoncia" />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-blue-400 tracking-widest">Especialidad</Label>
+                  <Input defaultValue="Odontología General / Ortodoncia" className="h-12 bg-black/40 border-white/10 text-white focus:border-blue-500 rounded-xl" />
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="border-t bg-muted/20 pt-4 flex justify-end">
-              <Button onClick={handleSave} disabled={loading} className="gap-2">
-                <Save size={16} /> Guardar Perfil
+            <CardFooter className="bg-black/20 p-6 flex justify-end">
+              <Button onClick={handleSave} disabled={loading} className="gap-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl px-8 h-12 font-black uppercase text-xs">
+                <Save size={18} /> Guardar Perfil
               </Button>
             </CardFooter>
           </Card>
         </TabsContent>
 
-        <TabsContent value="notificaciones" className="mt-6">
-          <Card className="border-none shadow-md bg-white">
+        <TabsContent value="notificaciones" className="mt-0">
+          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-purple-500/20">
             <CardHeader>
-              <CardTitle>Preferencias de Alertas</CardTitle>
-              <CardDescription>Configura las notificaciones automáticas del sistema.</CardDescription>
+              <CardTitle className="text-white">Preferencias de Alertas</CardTitle>
+              <CardDescription className="text-slate-400">Configura las notificaciones automáticas.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-8 py-6">
-              <div className="flex items-center justify-between p-4 bg-muted/10 rounded-xl">
-                <div className="space-y-1">
-                  <Label className="text-base font-bold">Aviso de Próximas Citas</Label>
-                  <p className="text-xs text-muted-foreground">Recibe un aviso 15 minutos antes de cada cita agendada.</p>
+            <CardContent className="p-8 space-y-6">
+              {[
+                { title: "Aviso de Citas", desc: "15 minutos antes de cada cita." },
+                { title: "Bajo Stock", desc: "Notificar cuando un insumo se agote." },
+                { title: "Reportes", desc: "Enviar resumen semanal al correo." }
+              ].map((item, i) => (
+                <div key={i} className="flex items-center justify-between p-6 bg-black/40 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all">
+                  <div className="space-y-1">
+                    <Label className="text-sm font-black text-white uppercase tracking-wider">{item.title}</Label>
+                    <p className="text-xs text-slate-500">{item.desc}</p>
+                  </div>
+                  <Switch className="data-[state=checked]:bg-purple-600" defaultChecked={i < 2} />
                 </div>
-                <Switch defaultChecked />
-              </div>
-              <div className="flex items-center justify-between p-4 bg-muted/10 rounded-xl">
-                <div className="space-y-1">
-                  <Label className="text-base font-bold">Alertas de Bajo Stock</Label>
-                  <p className="text-xs text-muted-foreground">Notificar cuando un insumo dental esté por agotarse.</p>
-                </div>
-                <Switch defaultChecked />
-              </div>
-              <div className="flex items-center justify-between p-4 bg-muted/10 rounded-xl">
-                <div className="space-y-1">
-                  <Label className="text-base font-bold">Reportes Semanales</Label>
-                  <p className="text-xs text-muted-foreground">Enviar resumen de ingresos en C$ al correo los lunes.</p>
-                </div>
-                <Switch />
-              </div>
+              ))}
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="seguridad" className="mt-6">
-          <Card className="border-none shadow-md bg-white">
-            <CardHeader>
-              <CardTitle>Seguridad de la Cuenta</CardTitle>
-              <CardDescription>Administra el acceso seguro a tu panel Sys360.</CardDescription>
+        <TabsContent value="seguridad" className="mt-0">
+          <Card className="border-white/5 bg-slate-900/60 backdrop-blur-2xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-2 border-red-500/20">
+            <CardHeader className="bg-red-500/5 p-8 border-b border-white/5">
+              <CardTitle className="text-white">Seguridad de la Cuenta</CardTitle>
+              <CardDescription className="text-slate-400">Administra tu acceso seguro.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="currPass">Contraseña Actual</Label>
-                <Input id="currPass" type="password" />
+            <CardContent className="p-8 space-y-8">
+              <div className="space-y-3">
+                <Label className="text-[10px] font-black uppercase text-red-400 tracking-widest">Contraseña Actual</Label>
+                <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 text-white focus:border-red-500 rounded-xl" />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="newPass">Nueva Contraseña</Label>
-                  <Input id="newPass" type="password" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-red-400 tracking-widest">Nueva Contraseña</Label>
+                  <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 text-white focus:border-red-500 rounded-xl" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="confPass">Confirmar Contraseña</Label>
-                  <Input id="confPass" type="password" />
+                <div className="space-y-3">
+                  <Label className="text-[10px] font-black uppercase text-red-400 tracking-widest">Confirmar Contraseña</Label>
+                  <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 text-white focus:border-red-500 rounded-xl" />
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="border-t bg-muted/20 pt-4 flex justify-end">
-              <Button onClick={handleSave} variant="destructive" className="gap-2">
+            <CardFooter className="bg-black/20 p-6 flex justify-end">
+              <Button variant="destructive" className="rounded-xl px-8 h-12 font-black uppercase text-xs tracking-widest shadow-xl shadow-red-500/20">
                 Actualizar Seguridad
               </Button>
             </CardFooter>
@@ -281,26 +324,4 @@ export default function ConfigurationPage() {
       </Tabs>
     </div>
   );
-}
-
-function RefreshCw(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-      <path d="M21 3v5h-5" />
-      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-      <path d="M3 21v-5h5" />
-    </svg>
-  )
 }
