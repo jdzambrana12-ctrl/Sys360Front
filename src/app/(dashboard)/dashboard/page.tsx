@@ -68,25 +68,12 @@ export default function DashboardPage() {
           <h2 className="text-3xl font-headline font-bold text-primary">Panel de Control</h2>
           <p className="text-muted-foreground">Estatus operativo de Sys360 - {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}</p>
         </div>
-        <div className="flex items-center gap-4">
-          <Card className="flex items-center gap-3 px-4 py-2 bg-white rounded-xl shadow-sm border border-secondary/20 hover:border-secondary transition-colors cursor-pointer group" onClick={() => window.location.href = '/configuracion'}>
-            <div className="bg-secondary/10 p-1.5 rounded-lg group-hover:bg-secondary/20">
-               <QrCode className="h-5 w-5 text-secondary" />
-            </div>
-            <div>
-              <p className="text-[10px] font-bold text-slate-500 uppercase leading-none mb-1">Acceso Compartido</p>
-              <span className="text-xs font-bold text-primary hover:underline flex items-center gap-1">
-                Ver QR <ExternalLink size={10} />
-              </span>
-            </div>
-          </Card>
-        </div>
       </div>
 
-      {/* Main Stats Grid - RESTRUCTURED BASED ON USER IMAGE */}
+      {/* Main Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
-        {/* 1. Citas de Hoy (Total + Desglose) */}
+        {/* 1. Citas de Hoy */}
         <Card className="border-none shadow-md bg-white overflow-hidden">
           <CardHeader className="pb-2">
             <div className="flex justify-between items-center">
@@ -130,7 +117,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* 2. Ingresos del Día (Bimoneda + Comparativa) */}
+        {/* 2. Ingresos del Día */}
         <Card className="border-none shadow-md bg-white overflow-hidden">
           <CardHeader className="pb-2">
             <div className="flex justify-between items-center">
@@ -161,7 +148,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* 3. Usuarios del Equipo Activos */}
+        {/* 3. Usuarios Activos */}
         <Card className="border-none shadow-md bg-white overflow-hidden">
           <CardHeader className="pb-2">
             <div className="flex justify-between items-center">
@@ -191,7 +178,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* 4. Gráfico de Citas de la Semana */}
+      {/* 4. Gráfico y QR */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 border-none shadow-md bg-white">
           <CardHeader>
@@ -247,7 +234,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* Area de Contactos - MULTIPLE NUMBERS WITH WHATSAPP LINKS */}
+      {/* Area de Contactos */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8">
         <Card className="border-none shadow-md bg-slate-900 text-white">
           <CardHeader>
