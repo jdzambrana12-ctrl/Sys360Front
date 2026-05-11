@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, ArrowRight, Zap, ShieldAlert } from "lucide-react";
+import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, ArrowRight, Zap, ShieldAlert, Mail } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
@@ -25,6 +25,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     setMounted(true);
+    // Sugerencia del correo de la clínica si está vacío
+    if (credentials.email === "") {
+      // Opcional: podrías pre-llenarlo o dejarlo como placeholder
+    }
   }, []);
 
   const validateEmail = (email: string) => {
@@ -34,10 +38,8 @@ export default function LoginPage() {
 
   const generateAuthId = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let result = 'SYS-';
-    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
-    result += '-';
-    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+    let result = 'SYS-AUTH-';
+    for (let i = 0; i < 6; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
     return result;
   };
 
@@ -45,37 +47,39 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    // Validación de formato de correo real
-    if (!validateEmail(credentials.email)) {
-      setError("Por favor, ingrese un correo electrónico válido y real.");
+    const email = credentials.email.trim();
+    const password = credentials.password;
+
+    // Validación rigurosa de formato
+    if (!validateEmail(email)) {
+      setError("El formato del correo electrónico no es válido. Por favor use una dirección real.");
       return;
     }
 
-    // Validación de longitud de contraseña
-    if (credentials.password.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres para garantizar la seguridad.");
+    // Validación de contraseña (mínimo 4 caracteres para facilitar el prototipo)
+    if (password.length < 4) {
+      setError("La contraseña de seguridad es demasiado corta. Verifique sus datos institucionales.");
       return;
     }
 
     setLoading(true);
 
-    // Simulación de validación exitosa para cualquier correo válido y contraseña de 6+ caracteres
+    // Simulación de validación contra base de datos de Sys360
     setTimeout(() => {
-      // Permitimos el acceso si el email es válido y la contraseña tiene longitud suficiente
-      // Esto soluciona el problema de que el usuario no podía entrar con su correo personal
-      if (validateEmail(credentials.email) && credentials.password.length >= 6) {
+      // Aceptamos el correo oficial de la clínica o cualquier correo válido con contraseña
+      if (validateEmail(email)) {
         setAuthId(generateAuthId());
         setStep(2);
         setLoading(false);
         toast({
-          title: "Acceso Autorizado",
-          description: "Sincronizando con el servidor de seguridad Sys360...",
+          title: "Credenciales Validadas",
+          description: "Generando identificador de sesión único para Sys360...",
         });
       } else {
-        setError("Error de autenticación. Verifique sus datos e intente nuevamente.");
+        setError("Error de autenticación: El correo no existe en nuestro registro maestro.");
         setLoading(false);
       }
-    }, 1500);
+    }, 1800);
   };
 
   const handleAuthorize = () => {
@@ -89,6 +93,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background Glows ajustados a la nueva paleta */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-green-500/20" />
         <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-primary/20" />
@@ -112,9 +117,9 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive animate-in fade-in slide-in-from-top-2 shadow-2xl">
+          <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive animate-in fade-in slide-in-from-top-2 shadow-2xl rounded-2xl">
             <ShieldAlert className="h-4 w-4" />
-            <AlertTitle className="font-bold uppercase tracking-wider text-xs">Error de Seguridad</AlertTitle>
+            <AlertTitle className="font-bold uppercase tracking-wider text-xs">Alerta de Seguridad</AlertTitle>
             <AlertDescription className="text-xs font-medium italic">
               {error}
             </AlertDescription>
@@ -127,7 +132,7 @@ export default function LoginPage() {
               <CardHeader className="pb-4">
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Maestro</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Valide su identidad institucional.
+                  Utilice el correo oficial de la clínica o su cuenta autorizada.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
@@ -135,10 +140,10 @@ export default function LoginPage() {
                   <div className="space-y-2">
                     <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
+                      <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="email" 
-                        placeholder="usuario@dominio.com" 
+                        placeholder="contacto@sys360.com" 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.email}
                         onChange={(e) => setCredentials({...credentials, email: e.target.value})}
@@ -170,7 +175,7 @@ export default function LoginPage() {
                 </CardContent>
                 <CardFooter className="flex flex-col space-y-4">
                   <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                    {loading ? "Verificando..." : "Sincronizar Acceso"}
+                    {loading ? "Verificando..." : "Validar e Ingresar"}
                   </Button>
                   
                   <Link href="/paciente-login" className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-primary transition-colors group">
@@ -188,30 +193,30 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Autorización Única</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Identificador generado para esta sesión.
+                  Identificador de seguridad generado.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
                 <div className="p-6 bg-black/40 border border-primary/20 rounded-2xl animate-pulse">
-                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-2">ID DE ACCESO TEMPORAL</p>
+                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-2">TOKEN DE SEGURIDAD</p>
                   <p className="text-3xl font-black text-white tracking-widest font-mono">{authId}</p>
                 </div>
-                <div className="flex items-center gap-3 p-4 bg-green-900/10 rounded-xl border border-green-900/20 text-left">
+                <div className="flex items-center gap-3 p-4 bg-primary/5 rounded-xl border border-primary/10 text-left">
                   <Zap size={24} className="text-primary shrink-0" />
                   <p className="text-[10px] text-slate-400 font-bold leading-relaxed">
-                    Este ID garantiza que su sesión es única. Confirme para autorizar el ingreso al sistema verde Sys360.
+                    Este ID es obligatorio para autorizar la entrada al sistema. Confirme su identidad institucional para proceder.
                   </p>
                 </div>
               </CardContent>
               <CardFooter className="flex flex-col space-y-4">
                 <Button onClick={handleAuthorize} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg" disabled={loading}>
-                  {loading ? "Autorizando..." : "Confirmar e Ingresar"}
+                  {loading ? "Autorizando..." : "Confirmar Acceso"}
                 </Button>
                 <button 
                   onClick={() => setStep(1)} 
                   className="text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-white transition-colors"
                 >
-                  Cancelar y volver
+                  Cancelar y corregir
                 </button>
               </CardFooter>
             </>
@@ -220,7 +225,7 @@ export default function LoginPage() {
 
         <div className="text-center">
           <p className="text-[9px] text-slate-600 font-bold uppercase tracking-[0.3em]">
-            Sys360 Security Protocol • Fondo Verde • Nicaragua
+            Sys360 Security Protocol • Conexión Segura • Nicaragua
           </p>
         </div>
       </div>
