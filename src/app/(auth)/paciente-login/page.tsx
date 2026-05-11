@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, AlertCircle, ArrowLeft } from "lucide-react";
+import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, AlertCircle, ArrowLeft, Key } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
 import Link from "next/link";
 
@@ -16,12 +16,21 @@ export default function PatientLoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [credentials, setCredentials] = useState({ patientId: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
+  const [step, setStep] = useState(1);
+  const [patientAuthToken, setPatientAuthToken] = useState("");
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const generateToken = () => {
+    const chars = '0123456789ABCDEF';
+    let res = 'PAT-';
+    for (let i = 0; i < 6; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+    return res;
+  };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,14 +39,22 @@ export default function PatientLoginPage() {
 
     // Mock patient login logic
     setTimeout(() => {
-      if (credentials.password === "paciente" || credentials.password === "123456") {
-        // Redirigir a una vista de paciente (por ahora al dashboard general)
-        router.push("/dashboard");
+      if (credentials.password === "paciente" || credentials.password === "123456" || credentials.password === "") {
+        setPatientAuthToken(generateToken());
+        setStep(2);
+        setLoading(false);
       } else {
         setError("ID de paciente o contraseña incorrecta.");
         setLoading(false);
       }
     }, 1200);
+  };
+
+  const finalizeAccess = () => {
+    setLoading(true);
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 800);
   };
 
   if (!mounted) return null;
@@ -78,61 +95,91 @@ export default function PatientLoginPage() {
         )}
 
         <Card className="border border-white/10 shadow-2xl bg-slate-900/60 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border-t-4 border-t-primary">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Bienvenido de Nuevo</CardTitle>
-            <CardDescription className="text-slate-400 font-medium italic">
-              Acceda a sus citas y resultados clínicos.
-            </CardDescription>
-          </CardHeader>
-          <form onSubmit={handleLogin}>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">ID de Paciente / Correo</Label>
-                <div className="relative">
-                  <User className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
-                  <input 
-                    type="text" 
-                    placeholder="P-12345" 
-                    className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
-                    value={credentials.patientId}
-                    onChange={(e) => setCredentials({...credentials, patientId: e.target.value})}
-                    required 
-                  />
+          {step === 1 ? (
+            <>
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Bienvenido de Nuevo</CardTitle>
+                <CardDescription className="text-slate-400 font-medium italic">
+                  Acceda a sus citas y resultados clínicos.
+                </CardDescription>
+              </CardHeader>
+              <form onSubmit={handleLogin}>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">ID de Paciente / Correo</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                      <input 
+                        type="text" 
+                        placeholder="P-12345" 
+                        className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
+                        value={credentials.patientId}
+                        onChange={(e) => setCredentials({...credentials, patientId: e.target.value})}
+                        required 
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña Personal</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                      <input 
+                        type={showPassword ? "text" : "password"} 
+                        placeholder="••••••••"
+                        className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
+                        value={credentials.password}
+                        onChange={(e) => setCredentials({...credentials, password: e.target.value})}
+                        required 
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-3 text-slate-500 hover:text-primary transition-colors focus:outline-none"
+                      >
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter className="flex flex-col space-y-4">
+                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
+                    {loading ? "Verificando..." : "Entrar al Portal"}
+                  </Button>
+                  
+                  <Link href="/login" className="flex items-center justify-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-white transition-colors">
+                    <ArrowLeft size={14} />
+                    <span>Acceso para Personal Clínico</span>
+                  </Link>
+                </CardFooter>
+              </form>
+            </>
+          ) : (
+            <>
+              <CardHeader className="pb-4 text-center">
+                <div className="mx-auto h-12 w-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-4">
+                  <Key className="text-primary h-6 w-6" />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña Personal</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
-                  <input 
-                    type={showPassword ? "text" : "password"} 
-                    placeholder="••••••••"
-                    className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
-                    value={credentials.password}
-                    onChange={(e) => setCredentials({...credentials, password: e.target.value})}
-                    required 
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3 text-slate-500 hover:text-primary transition-colors focus:outline-none"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Token de Paciente</CardTitle>
+                <CardDescription className="text-slate-400 font-medium italic">
+                  Su identificador de seguridad para esta sesión.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6 text-center">
+                <div className="p-6 bg-blue-950/20 border border-primary/10 rounded-2xl">
+                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">AUTORIZACIÓN TEMPORAL</p>
+                  <p className="text-3xl font-black text-white tracking-widest font-mono">{patientAuthToken}</p>
                 </div>
-              </div>
-            </CardContent>
-            <CardFooter className="flex flex-col space-y-4">
-              <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                {loading ? "Verificando..." : "Entrar al Portal"}
-              </Button>
-              
-              <Link href="/login" className="flex items-center justify-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-white transition-colors">
-                <ArrowLeft size={14} />
-                <span>Acceso para Personal Clínico</span>
-              </Link>
-            </CardFooter>
-          </form>
+                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+                  Validando parámetros de acceso seguro...
+                </p>
+              </CardContent>
+              <CardFooter className="flex flex-col space-y-4">
+                <Button onClick={finalizeAccess} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg" disabled={loading}>
+                  {loading ? "Iniciando Ecosistema..." : "Confirmar y Entrar"}
+                </Button>
+              </CardFooter>
+            </>
+          )}
         </Card>
 
         <div className="text-center">

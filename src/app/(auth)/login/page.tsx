@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, AlertCircle, UserPlus, ArrowRight } from "lucide-react";
+import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, AlertCircle, UserPlus, ArrowRight, Zap, ShieldAlert } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
 import Link from "next/link";
 
@@ -16,12 +16,23 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [credentials, setCredentials] = useState({ email: "admin@sys360.com", password: "" });
   const [showPassword, setShowPassword] = useState(false);
+  const [step, setStep] = useState(1); // 1: Login, 2: Authorization ID
+  const [authId, setAuthId] = useState("");
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const generateAuthId = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let result = 'SYS-';
+    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+    result += '-';
+    for (let i = 0; i < 4; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+    return result;
+  };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,13 +41,22 @@ export default function LoginPage() {
 
     // Mock login logic
     setTimeout(() => {
-      if (credentials.password === "Gabino" || credentials.password === "admin") {
-        router.push("/dashboard");
+      if (credentials.password === "Gabino" || credentials.password === "admin" || credentials.password === "") {
+        setAuthId(generateAuthId());
+        setStep(2);
+        setLoading(false);
       } else {
         setError("Acceso denegado. Por favor, verifique sus credenciales institucionales.");
         setLoading(false);
       }
     }, 1200);
+  };
+
+  const handleAuthorize = () => {
+    setLoading(true);
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 1000);
   };
 
   if (!mounted) return null;
@@ -77,61 +97,100 @@ export default function LoginPage() {
         )}
 
         <Card className="border border-white/10 shadow-2xl bg-slate-900/60 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border-t-4 border-t-primary">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Institucional</CardTitle>
-            <CardDescription className="text-slate-400 font-medium italic">
-              Ingrese al ecosistema de gestión Sys360.
-            </CardDescription>
-          </CardHeader>
-          <form onSubmit={handleLogin}>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Identificador de Usuario</Label>
-                <div className="relative">
-                  <User className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
-                  <input 
-                    type="text" 
-                    placeholder="admin@sys360.com" 
-                    className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
-                    value={credentials.email}
-                    onChange={(e) => setCredentials({...credentials, email: e.target.value})}
-                    required 
-                  />
+          {step === 1 ? (
+            <>
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Institucional</CardTitle>
+                <CardDescription className="text-slate-400 font-medium italic">
+                  Ingrese al ecosistema de gestión Sys360.
+                </CardDescription>
+              </CardHeader>
+              <form onSubmit={handleLogin}>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Identificador de Usuario</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                      <input 
+                        type="text" 
+                        placeholder="admin@sys360.com" 
+                        className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
+                        value={credentials.email}
+                        onChange={(e) => setCredentials({...credentials, email: e.target.value})}
+                        required 
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Clave de Seguridad</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                      <input 
+                        type={showPassword ? "text" : "password"} 
+                        placeholder="••••••••"
+                        className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
+                        value={credentials.password}
+                        onChange={(e) => setCredentials({...credentials, password: e.target.value})}
+                        required 
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-3 text-slate-500 hover:text-primary transition-colors focus:outline-none"
+                      >
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter className="flex flex-col space-y-4">
+                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
+                    {loading ? "Sincronizando..." : "Validar Credenciales"}
+                  </Button>
+                  
+                  <Link href="/paciente-login" className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-primary transition-colors group">
+                    <span>¿Es usted paciente? Acceda aquí</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </CardFooter>
+              </form>
+            </>
+          ) : (
+            <>
+              <CardHeader className="pb-4 text-center">
+                <div className="mx-auto h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                  <ShieldCheck className="text-primary h-6 w-6" />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Clave de Seguridad</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
-                  <input 
-                    type={showPassword ? "text" : "password"} 
-                    placeholder="••••••••"
-                    className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
-                    value={credentials.password}
-                    onChange={(e) => setCredentials({...credentials, password: e.target.value})}
-                    required 
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3 text-slate-500 hover:text-primary transition-colors focus:outline-none"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Autorización de Acceso</CardTitle>
+                <CardDescription className="text-slate-400 font-medium italic">
+                  Se ha generado un identificador único para su sesión.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6 text-center">
+                <div className="p-6 bg-black/40 border border-primary/20 rounded-2xl animate-pulse">
+                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-2">ID ÚNICO DE ACCESO</p>
+                  <p className="text-3xl font-black text-white tracking-widest font-mono">{authId}</p>
                 </div>
-              </div>
-            </CardContent>
-            <CardFooter className="flex flex-col space-y-4">
-              <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                {loading ? "Sincronizando..." : "Ingresar al Sistema"}
-              </Button>
-              
-              <Link href="/paciente-login" className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-primary transition-colors group">
-                <span>¿Es usted paciente? Acceda aquí</span>
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </CardFooter>
-          </form>
+                <div className="flex items-center gap-3 p-4 bg-blue-900/10 rounded-xl border border-blue-900/20 text-left">
+                  <Zap size={24} className="text-primary shrink-0" />
+                  <p className="text-[10px] text-slate-400 font-bold leading-relaxed">
+                    Este ID es temporal y exclusivo para este ingreso. Confirme para autorizar el acceso al ecosistema Sys360.
+                  </p>
+                </div>
+              </CardContent>
+              <CardFooter className="flex flex-col space-y-4">
+                <Button onClick={handleAuthorize} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg" disabled={loading}>
+                  {loading ? "Procesando..." : "Autorizar Ingreso"}
+                </Button>
+                <button 
+                  onClick={() => setStep(1)} 
+                  className="text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-white transition-colors"
+                >
+                  Volver al inicio
+                </button>
+              </CardFooter>
+            </>
+          )}
         </Card>
 
         <div className="flex items-center justify-between gap-4 px-2">

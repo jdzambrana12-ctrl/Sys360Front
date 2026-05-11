@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { User, Mail, Lock, ShieldCheck, ArrowLeft, UserPlus, Globe } from "lucide-react";
+import { User, Mail, Lock, ShieldCheck, ArrowLeft, UserPlus, Globe, CheckCircle2 } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [successId, setSuccessId] = useState<string | null>(null);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -21,16 +22,22 @@ export default function RegisterPage() {
     setMounted(true);
   }, []);
 
+  const generateClinicalId = () => {
+    return 'CLIN-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  };
+
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     setTimeout(() => {
+      const newId = generateClinicalId();
+      setSuccessId(newId);
+      setLoading(false);
       toast({
         title: "Cuenta Creada",
-        description: "Tu acceso a Sys360 ha sido configurado con éxito.",
+        description: "Su acceso a Sys360 ha sido configurado con éxito.",
       });
-      router.push("/login");
     }, 1500);
   };
 
@@ -59,46 +66,71 @@ export default function RegisterPage() {
         </div>
 
         <Card className="border border-sky-500/20 bg-black/60 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border-t-4 border-t-green-500 shadow-3xl">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white font-black uppercase">Nueva Cuenta</CardTitle>
-            <CardDescription className="text-slate-400 font-bold italic">Completa tus datos para acceder al ecosistema.</CardDescription>
-          </CardHeader>
-          <form onSubmit={handleRegister}>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Nombre Completo</Label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-3.5 h-4 w-4 text-sky-600" />
-                    <input className="flex h-12 w-full pl-10 rounded-xl border border-sky-500/10 bg-black/40 text-white font-bold focus:border-green-500 transition-all outline-none" placeholder="Ej. Juan Pérez" required />
+          {!successId ? (
+            <>
+              <CardHeader>
+                <CardTitle className="text-2xl text-white font-black uppercase">Nueva Cuenta</CardTitle>
+                <CardDescription className="text-slate-400 font-bold italic">Completa tus datos para acceder al ecosistema.</CardDescription>
+              </CardHeader>
+              <form onSubmit={handleRegister}>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Nombre Completo</Label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-3.5 h-4 w-4 text-sky-600" />
+                        <input className="flex h-12 w-full pl-10 rounded-xl border border-sky-500/10 bg-black/40 text-white font-bold focus:border-green-500 transition-all outline-none" placeholder="Ej. Juan Pérez" required />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Correo Electrónico</Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-3.5 h-4 w-4 text-sky-600" />
+                        <input className="flex h-12 w-full pl-10 rounded-xl border border-sky-500/10 bg-black/40 text-white font-bold focus:border-green-500 transition-all outline-none" type="email" placeholder="admin@clinica.com" required />
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Correo Electrónico</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-3.5 h-4 w-4 text-sky-600" />
-                    <input className="flex h-12 w-full pl-10 rounded-xl border border-sky-500/10 bg-black/40 text-white font-bold focus:border-green-500 transition-all outline-none" type="email" placeholder="admin@clinica.com" required />
+                  <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Contraseña de Seguridad</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-sky-600" />
+                      <input className="flex h-12 w-full pl-10 rounded-xl border border-sky-500/10 bg-black/40 text-white font-bold focus:border-green-500 transition-all outline-none" type="password" placeholder="••••••••" required />
+                    </div>
                   </div>
-                </div>
+                </CardContent>
+                <CardFooter className="flex flex-col space-y-4 pt-4">
+                  <Button type="submit" className="w-full bg-gradient-to-r from-sky-500 via-green-500 to-yellow-500 hover:scale-105 text-black font-black h-14 rounded-2xl shadow-2xl transition-all" disabled={loading}>
+                    {loading ? "Sincronizando..." : "Crear Acceso Maestro"}
+                  </Button>
+                  <Link href="/login" className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-sky-400 transition-all">
+                    <ArrowLeft size={14} />
+                    <span>Ya tengo una cuenta</span>
+                  </Link>
+                </CardFooter>
+              </form>
+            </>
+          ) : (
+            <div className="p-8 text-center space-y-6">
+              <div className="mx-auto h-20 w-20 rounded-full bg-green-500/20 flex items-center justify-center border border-green-500/30">
+                <CheckCircle2 className="h-10 w-10 text-green-400" />
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase text-yellow-400 tracking-widest">Contraseña de Seguridad</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-3.5 h-4 w-4 text-sky-600" />
-                  <input className="flex h-12 w-full pl-10 rounded-xl border border-sky-500/10 bg-black/40 text-white font-bold focus:border-green-500 transition-all outline-none" type="password" placeholder="••••••••" required />
-                </div>
+                <h3 className="text-2xl font-black text-white uppercase tracking-tight">Registro Completado</h3>
+                <p className="text-xs text-slate-400 italic">Guarde su ID de autorización institucional para su primer ingreso.</p>
               </div>
-            </CardContent>
-            <CardFooter className="flex flex-col space-y-4 pt-4">
-              <Button type="submit" className="w-full bg-gradient-to-r from-sky-500 via-green-500 to-yellow-500 hover:scale-105 text-black font-black h-14 rounded-2xl shadow-2xl transition-all" disabled={loading}>
-                {loading ? "Sincronizando..." : "Crear Acceso Maestro"}
-              </Button>
-              <Link href="/login" className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-500 hover:text-sky-400 transition-all">
-                <ArrowLeft size={14} />
-                <span>Ya tengo una cuenta</span>
-              </Link>
-            </CardFooter>
-          </form>
+              <div className="p-8 bg-black/40 border border-green-500/20 rounded-3xl">
+                <p className="text-[10px] font-black text-green-400 uppercase tracking-[0.4em] mb-3">SU ID DE CLÍNICA</p>
+                <p className="text-4xl font-black text-white tracking-widest font-mono">{successId}</p>
+              </div>
+              <div className="pt-4">
+                <Link href="/login">
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 rounded-xl">
+                    Ir al Inicio de Sesión
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          )}
         </Card>
       </div>
     </div>
