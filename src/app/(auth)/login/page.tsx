@@ -39,7 +39,9 @@ export default function LoginPage() {
   }, []);
 
   const validateEmail = (email: string) => {
-    return email.toLowerCase() === officialEmail.toLowerCase();
+    // Validar formato de email real y que sea el oficial
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email.toLowerCase()) && email.toLowerCase() === officialEmail.toLowerCase();
   };
 
   const generateAuthId = () => {
@@ -58,12 +60,12 @@ export default function LoginPage() {
     const pin = credentials.pin;
 
     if (!validateEmail(email)) {
-      setError("Acceso Denegado: Credenciales institucionales no reconocidas.");
+      setError("Acceso Denegado: Correo electrónico inválido o no autorizado.");
       return;
     }
 
     if (!/^\d+$/.test(pin) || pin.length < 4) {
-      setError("Error de Credencial: La contraseña asignada debe ser numérica.");
+      setError("Error de Credencial: El PIN debe ser numérico (mínimo 4 dígitos).");
       return;
     }
 
@@ -89,7 +91,7 @@ export default function LoginPage() {
     const pin = credentials.pin;
 
     if (!validateEmail(email) || !pin) {
-      setError("Datos de recuperación incorrectos.");
+      setError("Datos de recuperación incorrectos. Verifique su correo y PIN.");
       return;
     }
 
@@ -104,7 +106,7 @@ export default function LoginPage() {
           description: "Se ha restaurado el identificador de su sesión activa.",
         });
       } else {
-        setError("No se encontró un ID previo. Por favor, inicie una nueva sesión.");
+        setError("No se encontró un ID previo para estas credenciales.");
       }
       setLoading(false);
     }, 1200);
@@ -163,7 +165,7 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Validación Clínica</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese sus credenciales institucionales.
+                  Ingrese sus credenciales para autorizar el ingreso.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
@@ -189,7 +191,6 @@ export default function LoginPage() {
                       <input 
                         type={showPassword ? "text" : "password"} 
                         placeholder="••••"
-                        pattern="\d*"
                         className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium focus:border-primary/50 transition-all outline-none"
                         value={credentials.pin}
                         onChange={(e) => setCredentials({...credentials, pin: e.target.value.replace(/\D/g, '')})}
@@ -236,7 +237,7 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Autorización Única</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Identificador generado para su ingreso.
+                  Identificador generado para su ingreso seguro.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
@@ -247,7 +248,7 @@ export default function LoginPage() {
                 <div className="flex items-center gap-3 p-4 bg-primary/5 rounded-xl border border-primary/10 text-left">
                   <Zap size={24} className="text-primary shrink-0" />
                   <p className="text-[10px] text-slate-400 font-bold leading-relaxed">
-                    Este ID es obligatorio para autorizar la entrada. Confirme su identidad institucional para proceder.
+                    Este ID es obligatorio para autorizar la entrada. Confirme su identidad para proceder.
                   </p>
                 </div>
               </CardContent>
@@ -272,34 +273,49 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Recuperar ID</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Confirme su contraseña para ver su identificador.
+                  Confirme sus credenciales para ver su identificador.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleRecovery}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
-                    <Input 
-                      type="email" 
-                      className="h-12 bg-black/40 border-white/10 rounded-xl text-white"
-                      value={credentials.email}
-                      onChange={(e) => setCredentials({...credentials, email: e.target.value})}
-                      required
-                    />
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
+                      <input 
+                        type="email" 
+                        placeholder="ejemplo@correo.com" 
+                        className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium focus:border-primary/50 transition-all outline-none"
+                        value={credentials.email}
+                        onChange={(e) => setCredentials({...credentials, email: e.target.value})}
+                        required 
+                      />
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">PIN Numérico</Label>
-                    <Input 
-                      type="password"
-                      className="h-12 bg-black/40 border-white/10 rounded-xl text-white"
-                      value={credentials.pin}
-                      onChange={(e) => setCredentials({...credentials, pin: e.target.value.replace(/\D/g, '')})}
-                      required
-                    />
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
+                      <input 
+                        type={showPassword ? "text" : "password"} 
+                        placeholder="••••"
+                        className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium focus:border-primary/50 transition-all outline-none"
+                        value={credentials.pin}
+                        onChange={(e) => setCredentials({...credentials, pin: e.target.value.replace(/\D/g, '')})}
+                        required 
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 top-3 text-slate-500 hover:text-primary transition-colors focus:outline-none"
+                      >
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col space-y-4">
-                  <Button type="submit" className="w-full bg-primary text-primary-foreground font-black h-12 rounded-xl" disabled={loading}>
+                  <Button type="submit" className="w-full bg-primary text-primary-foreground font-black h-12 rounded-xl shadow-lg" disabled={loading}>
                     <RefreshCcw size={18} className={loading ? "animate-spin mr-2" : "mr-2"} />
                     {loading ? "Recuperando..." : "Mostrar Identificador"}
                   </Button>
