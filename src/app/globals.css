@@ -5,26 +5,26 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%; /* Negro azulado profundo para máximo contraste */
+    --background: 222 47% 4%;
     --foreground: 210 40% 98%;
-    --card: 222 47% 7%;
+    --card: 222 47% 6%;
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 187 100% 45%; /* Cian eléctrico para resaltar sobre el fondo oscuro */
+    --primary: 187 100% 42%; /* Teal profesional */
     --primary-foreground: 222 47% 4%;
-    --secondary: 217 91% 60%; /* Azul real para acentos secundarios */
+    --secondary: 215 25% 27%; /* Azul acero sutil */
     --secondary-foreground: 210 40% 98%;
-    --muted: 222 47% 15%;
-    --muted-foreground: 215 20% 75%; /* Gris claro para legibilidad */
-    --accent: 187 100% 45%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 187 100% 42%;
     --accent-foreground: 222 47% 4%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 47% 15%;
-    --input: 222 47% 15%;
-    --ring: 187 100% 45%;
-    --radius: 1.25rem;
+    --border: 222 47% 12%;
+    --input: 222 47% 12%;
+    --ring: 187 100% 42%;
+    --radius: 1rem;
   }
 }
 
@@ -34,27 +34,29 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-image: radial-gradient(at top left, rgba(38, 198, 218, 0.08), transparent),
-                      radial-gradient(at bottom right, rgba(31, 92, 173, 0.08), transparent);
+    background-image: radial-gradient(at top left, rgba(0, 180, 216, 0.03), transparent),
+                      radial-gradient(at bottom right, rgba(15, 23, 42, 0.03), transparent);
   }
 }
 
-/* Efectos de movimiento dinámico */
 @layer components {
   .interactive-card {
-    @apply transition-all duration-300 hover:scale-[1.01] hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10 border-white/5 active:scale-[0.99] bg-slate-900/40 backdrop-blur-md;
+    @apply transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 border-white/5 bg-slate-900/40 backdrop-blur-md;
   }
   .movable-button {
-    @apply transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-lg active:shadow-inner;
+    @apply transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+  }
+  .glass-panel {
+    @apply bg-slate-950/50 backdrop-blur-xl border border-white/10;
   }
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
   @apply bg-transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-white/10 rounded-full;
+  @apply bg-white/5 rounded-full hover:bg-white/10;
 }

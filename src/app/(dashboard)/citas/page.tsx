@@ -36,97 +36,79 @@ export default function AppointmentsPage() {
   if (!mounted) return null;
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-10">
+    <div className="space-y-8 animate-in fade-in duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-4xl font-headline font-bold text-white tracking-tight">Gestión de Citas</h2>
-          <p className="text-secondary font-medium tracking-wide">Calendario de atención operativa Sys360.</p>
+          <h2 className="text-3xl font-bold text-white tracking-tight">Agenda de Citas</h2>
+          <p className="text-sm text-muted-foreground font-medium">Control operativo diario y programación de pacientes.</p>
         </div>
         <div className="flex gap-3">
-           <Button variant="outline" className="movable-button border-white/10 text-white hover:bg-white/5 h-12">
+           <Button variant="outline" className="h-11 px-6 rounded-xl border-white/10 text-xs font-bold uppercase tracking-wider">
             <Filter size={18} className="mr-2" />
-            Filtrar Doctor
+            Filtros
           </Button>
-          <Button className="movable-button bg-primary hover:bg-primary/90 text-black font-bold h-12 gap-2 shadow-lg shadow-primary/20">
-            <Plus size={18} />
-            Agendar Cita
+          <Button className="bg-primary text-primary-foreground font-bold h-11 px-6 rounded-xl shadow-lg shadow-primary/10">
+            <Plus size={18} className="mr-2" />
+            Agendar
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-1 border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl p-4 rounded-3xl h-fit">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="lg:col-span-1 border-white/5 bg-slate-900/40 p-4 rounded-2xl h-fit">
           <Calendar
             mode="single"
             selected={date}
             onSelect={setDate}
-            className="rounded-md w-full text-white"
+            className="rounded-md w-full"
             locale={es}
           />
-          <div className="mt-6 p-6 bg-primary/5 rounded-2xl border border-primary/10">
-            <h4 className="text-xs font-black text-primary flex items-center gap-2 mb-3 uppercase tracking-[0.2em]">
-              <CalendarIcon size={14} />
-              Resumen del Día
+          <div className="mt-4 p-4 bg-white/2 rounded-xl border border-white/5">
+            <h4 className="text-[10px] font-bold text-primary uppercase tracking-widest flex items-center gap-2 mb-2">
+              <CalendarIcon size={12} /> Resumen Diario
             </h4>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-400 text-xs font-medium">Citas agendadas:</span>
-                <span className="font-black text-white text-sm">12</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-400 text-xs font-medium">Espacios libres:</span>
-                <span className="font-black text-secondary text-sm">4</span>
-              </div>
+            <div className="flex justify-between text-xs text-muted-foreground">
+              <span>Total Citas</span>
+              <span className="font-bold text-white">12</span>
             </div>
           </div>
         </Card>
 
-        <Card className="lg:col-span-2 border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden">
-          <CardHeader className="bg-white/5 p-8 border-b border-white/5">
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="text-2xl text-white font-bold">Agenda Diaria</CardTitle>
-                <CardDescription className="text-secondary font-bold uppercase text-[10px] tracking-widest mt-1">
-                  {date?.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
-                </CardDescription>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="ghost" size="icon" className="text-slate-500 hover:text-white hover:bg-white/5"><ChevronLeft size={24} /></Button>
-                <Button variant="ghost" size="icon" className="text-slate-500 hover:text-white hover:bg-white/5"><ChevronRight size={24} /></Button>
-              </div>
+        <Card className="lg:col-span-2 border-white/5 bg-slate-900/40 shadow-sm overflow-hidden rounded-2xl">
+          <CardHeader className="bg-white/5 border-b border-white/5 p-8 flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="text-lg font-bold text-white">Programación del Día</CardTitle>
+              <CardDescription className="text-xs font-bold text-primary uppercase mt-1">
+                {date?.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}
+              </CardDescription>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground"><ChevronLeft size={20} /></Button>
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground"><ChevronRight size={20} /></Button>
             </div>
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y divide-white/5">
               {appointments.map((app, i) => (
-                <div key={i} className="group flex gap-6 items-start p-6 hover:bg-white/5 transition-all duration-300">
-                  <div className="w-24 shrink-0">
-                    <span className="text-xs font-black text-primary bg-primary/10 px-3 py-1.5 rounded-xl border border-primary/20">{app.time}</span>
+                <div key={i} className="flex gap-4 p-6 hover:bg-white/2 transition-colors">
+                  <div className="w-20 text-xs font-bold text-primary bg-primary/5 h-fit px-2 py-1 rounded-md text-center">
+                    {app.time}
                   </div>
-                  <div className="flex-1 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-lg text-white group-hover:text-primary transition-colors">{app.patient}</h4>
-                      <span className={`text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter ${
-                        app.status === 'Confirmado' ? 'bg-green-500/20 text-green-400 border border-green-500/20' :
-                        app.status === 'Cancelado' ? 'bg-red-500/20 text-red-400 border border-red-500/20' :
-                        'bg-amber-500/20 text-amber-400 border border-amber-500/20'
+                  <div className="flex-1">
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-bold text-white text-sm">{app.patient}</h4>
+                      <span className={`text-[9px] font-bold px-2 py-0.5 rounded-md uppercase border ${
+                        app.status === 'Confirmado' ? 'bg-green-500/10 text-green-400 border-green-500/20' :
+                        app.status === 'Cancelado' ? 'bg-red-500/10 text-red-400 border-red-500/20' :
+                        'bg-slate-800 text-slate-400 border-white/5'
                       }`}>
                         {app.status}
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400 font-medium">
-                      <div className="flex items-center gap-2">
-                        <User size={14} className="text-secondary" />
-                        <span>{app.doctor}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock size={14} className="text-secondary" />
-                        <span>{app.treatment}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Phone size={14} className="text-secondary" />
-                        <span>+505 7818-XXXX</span>
-                      </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[10px] text-muted-foreground">
+                       <div className="flex items-center gap-2"><User size={12} className="text-primary/60" /> {app.doctor}</div>
+                       <div className="flex items-center gap-2"><Clock size={12} className="text-primary/60" /> {app.treatment}</div>
+                       <div className="flex items-center gap-2"><Phone size={12} className="text-primary/60" /> +505 0000-0000</div>
                     </div>
                   </div>
                 </div>

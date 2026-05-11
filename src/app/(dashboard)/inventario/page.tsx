@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Package, Plus, AlertTriangle, RefreshCw, Search, ArrowRight, Boxes } from "lucide-react";
+import { Package, Plus, AlertTriangle, RefreshCw, Search, Boxes } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
@@ -22,81 +22,63 @@ const initialInventory = [
 
 export default function InventoryPage() {
   const { toast } = useToast();
-  const [inventory, setInventory] = useState(initialInventory);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const filteredInventory = inventory.filter(item => 
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
   const handleAddStock = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
       title: "Stock Actualizado",
-      description: "Los cambios han sido registrados en la base de datos de Sys360.",
+      description: "El registro ha sido guardado exitosamente.",
     });
-    setIsDialogOpen(false);
   };
 
   if (!mounted) return null;
 
   return (
-    <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-700 pb-10">
+    <div className="space-y-8 animate-in fade-in duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-pink-500 to-sky-400 tracking-tight">
-            Control de Inventario
-          </h2>
-          <p className="text-sky-400 font-black uppercase text-[10px] tracking-[0.4em] flex items-center gap-2">
-            <Boxes size={14} className="text-pink-500" />
-            Stock Crítico Sys360 • Rojo, Rosado y Celeste
-          </p>
+          <h2 className="text-3xl font-bold text-white tracking-tight">Control de Inventario</h2>
+          <p className="text-sm text-muted-foreground font-medium">Gestión de insumos y existencias críticas.</p>
         </div>
-        <div className="flex gap-4">
-          <Button variant="outline" className="movable-button gap-2 border-sky-500/20 text-sky-400 hover:bg-sky-500/10 h-14 px-8 rounded-2xl font-black uppercase text-xs">
-            <RefreshCw size={20} />
+        <div className="flex gap-3">
+          <Button variant="outline" className="h-11 px-6 rounded-xl border-white/10 hover:bg-white/5 text-xs font-bold uppercase tracking-widest">
+            <RefreshCw size={18} className="mr-2" />
             Sincronizar
           </Button>
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+          <Dialog>
             <DialogTrigger asChild>
-              <Button className="movable-button bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white font-black h-14 px-8 gap-3 shadow-2xl shadow-pink-600/20 rounded-2xl transition-all">
-                <Plus size={24} />
-                Registrar Insumo
+              <Button className="bg-primary text-primary-foreground font-bold h-11 px-6 rounded-xl shadow-lg shadow-primary/10">
+                <Plus size={20} className="mr-2" />
+                Añadir Insumo
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-slate-950 border-pink-500/20 text-white sm:max-w-[500px] rounded-[2.5rem] shadow-3xl">
+            <DialogContent className="bg-slate-950 border-white/10 text-white rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="text-3xl font-black text-red-500 uppercase tracking-tighter">Nueva Entrada</DialogTitle>
-                <CardDescription className="text-slate-400 font-bold italic">Actualización estratégica de existencia clínica.</CardDescription>
+                <DialogTitle className="text-xl">Nuevo Registro de Insumo</DialogTitle>
+                <CardDescription>Actualice el inventario con nuevos productos.</CardDescription>
               </DialogHeader>
-              <form onSubmit={handleAddStock} className="space-y-6 pt-6">
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Producto / Insumo</Label>
-                  <Input placeholder="Ej. Resina A3 Universal" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" required />
+              <form onSubmit={handleAddStock} className="space-y-4 pt-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-bold text-primary uppercase">Producto</Label>
+                  <Input placeholder="Nombre del material" className="bg-white/5 border-white/10 rounded-xl" required />
                 </div>
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Cantidad Nueva</Label>
-                    <Input type="number" placeholder="0" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" required />
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-bold text-primary uppercase">Cantidad</Label>
+                    <Input type="number" placeholder="0" className="bg-white/5 border-white/10 rounded-xl" required />
                   </div>
-                  <div className="space-y-3">
-                    <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Costo Unitario (C$)</Label>
-                    <Input type="number" placeholder="0.00" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" />
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-bold text-primary uppercase">Unidad</Label>
+                    <Input placeholder="Unidades/Cajas" className="bg-white/5 border-white/10 rounded-xl" />
                   </div>
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-pink-400 tracking-widest ml-1">Categoría Operativa</Label>
-                  <Input placeholder="Materiales / Fármacos" className="h-14 bg-black/60 border-pink-500/20 text-white font-bold rounded-2xl px-6 focus:border-red-500" />
-                </div>
-                <DialogFooter className="pt-6">
-                  <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-slate-500 font-bold">Cerrar</Button>
-                  <Button type="submit" className="bg-pink-600 hover:bg-pink-500 text-white font-black flex-1 h-14 rounded-2xl uppercase text-xs tracking-widest shadow-xl shadow-pink-600/20">Guardar Registro</Button>
+                <DialogFooter className="pt-4">
+                  <Button type="submit" className="w-full bg-primary font-bold h-11 rounded-xl">Guardar</Button>
                 </DialogFooter>
               </form>
             </DialogContent>
@@ -104,81 +86,71 @@ export default function InventoryPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <Card className="lg:col-span-1 border-red-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] h-fit border-t-4 border-t-red-600">
-          <CardHeader className="bg-red-600/5 border-b border-red-500/10 p-8">
-            <div className="flex items-center gap-3 text-red-500">
-              <AlertTriangle size={24} />
-              <CardTitle className="text-xl font-black uppercase tracking-tight">Alertas Críticas</CardTitle>
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <Card className="lg:col-span-1 border-white/5 bg-slate-900/40 h-fit rounded-2xl">
+          <CardHeader className="pb-4">
+            <div className="flex items-center gap-2 text-primary">
+              <AlertTriangle size={18} />
+              <CardTitle className="text-sm font-bold uppercase tracking-wider">Alertas de Stock</CardTitle>
             </div>
-            <CardDescription className="text-red-400/60 font-black uppercase text-[9px] tracking-widest mt-2">Bajo nivel de existencia</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 p-8">
-            {inventory.filter(item => item.stock < item.minStock).map((item) => (
-              <div key={item.id} className="p-5 bg-black/40 rounded-2xl border border-red-500/10 hover:border-red-500/30 transition-all group relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-red-600" />
-                <p className="text-sm font-black text-white group-hover:text-red-500 transition-colors uppercase tracking-tight">{item.name}</p>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="text-[10px] font-black text-red-400 bg-red-400/10 px-3 py-1.5 rounded-xl uppercase tracking-widest border border-red-500/20">{item.stock} {item.unit}</span>
-                  <ArrowRight size={16} className="text-slate-700 group-hover:text-red-500 group-hover:translate-x-1 transition-all" />
+          <CardContent className="space-y-3">
+            {initialInventory.filter(item => item.stock < item.minStock).map((item) => (
+              <div key={item.id} className="p-4 bg-white/5 rounded-xl border border-white/5 flex flex-col gap-2">
+                <p className="text-xs font-bold text-white">{item.name}</p>
+                <div className="flex justify-between items-baseline">
+                  <span className="text-[10px] text-red-400 font-bold uppercase">Bajo nivel</span>
+                  <span className="text-xs font-bold text-white">{item.stock} {item.unit}</span>
                 </div>
               </div>
             ))}
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3 border-sky-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] overflow-hidden border-t-4 border-t-sky-500">
-          <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between bg-sky-500/5 p-10 border-b border-sky-500/10 gap-8">
-             <CardTitle className="text-2xl text-white font-black uppercase tracking-tighter">Inventario General de Clínica</CardTitle>
-             <div className="relative w-full lg:w-96">
-                <Search className="absolute left-4 top-4 h-5 w-5 text-sky-500" />
-                <Input 
-                  placeholder="Filtrar por nombre de insumo..." 
-                  className="pl-12 h-14 bg-black/60 border-sky-500/20 text-white font-bold rounded-2xl focus:border-sky-400" 
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+        <Card className="lg:col-span-3 border-white/5 bg-slate-900/40 shadow-sm overflow-hidden rounded-2xl">
+          <CardHeader className="bg-white/5 border-b border-white/5 p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+             <div className="flex items-center gap-3">
+                <Boxes className="text-primary" size={20} />
+                <CardTitle className="text-lg font-bold text-white">Inventario Detallado</CardTitle>
+             </div>
+             <div className="relative w-full md:w-80">
+                <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <Input placeholder="Buscar insumo..." className="pl-10 h-10 bg-white/5 border-white/10 rounded-lg text-sm" />
              </div>
           </CardHeader>
           <CardContent className="p-0 overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-black/40 border-sky-500/10 hover:bg-black/40">
-                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest pl-10 py-8">Insumo / Material</TableHead>
-                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest">Categoría</TableHead>
-                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest">Nivel de Stock</TableHead>
-                  <TableHead className="text-sky-500 font-black uppercase text-[10px] tracking-widest">Existencia</TableHead>
-                  <TableHead className="text-right text-sky-500 font-black uppercase text-[10px] tracking-widest pr-10">Acción</TableHead>
+                <TableRow className="border-white/5 hover:bg-transparent">
+                  <TableHead className="text-[10px] font-bold uppercase text-muted-foreground pl-8 h-12">Insumo</TableHead>
+                  <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Categoría</TableHead>
+                  <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Nivel</TableHead>
+                  <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Stock</TableHead>
+                  <TableHead className="text-right text-[10px] font-bold uppercase text-muted-foreground pr-8 h-12">Acción</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredInventory.map((item) => {
+                {initialInventory.map((item) => {
                   const percentage = Math.min((item.stock / (item.minStock * 2)) * 100, 100);
                   const isLow = item.stock < item.minStock;
                   return (
-                    <TableRow key={item.id} className="border-sky-500/5 hover:bg-sky-500/5 transition-all group h-24">
-                      <TableCell className="font-black text-white text-base tracking-tight pl-10">{item.name}</TableCell>
+                    <TableRow key={item.id} className="border-white/5 hover:bg-white/5 h-16 transition-colors">
+                      <TableCell className="font-semibold text-white text-sm pl-8">{item.name}</TableCell>
                       <TableCell>
-                        <span className="text-[10px] bg-pink-500/10 px-4 py-1.5 rounded-xl text-pink-400 font-black uppercase tracking-widest border border-pink-500/20">
+                        <span className="text-[9px] font-bold uppercase text-muted-foreground bg-white/5 px-2 py-1 rounded">
                           {item.category}
                         </span>
                       </TableCell>
-                      <TableCell className="w-[200px]">
-                        <div className="space-y-3">
-                          <div className="flex justify-between text-[9px] font-black uppercase tracking-tighter text-slate-500">
-                            <span>0%</span>
-                            <span>{percentage.toFixed(0)}%</span>
-                          </div>
-                          <Progress value={percentage} className={`h-2.5 ${isLow ? 'bg-red-900/40' : 'bg-sky-900/40'}`} />
-                        </div>
+                      <TableCell className="w-40">
+                         <div className="space-y-2">
+                           <Progress value={percentage} className={`h-1.5 ${isLow ? 'bg-red-900/20' : 'bg-primary/20'}`} />
+                         </div>
                       </TableCell>
-                      <TableCell>
-                        <span className={`font-black text-lg tracking-tighter ${isLow ? 'text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.4)]' : 'text-sky-400'}`}>
-                          {item.stock} {item.unit}
-                        </span>
+                      <TableCell className={`text-sm font-bold ${isLow ? 'text-red-400' : 'text-white'}`}>
+                        {item.stock} {item.unit}
                       </TableCell>
-                      <TableCell className="text-right pr-10">
-                        <Button variant="ghost" size="sm" className="h-10 px-6 text-slate-500 hover:text-white hover:bg-white/5 rounded-xl font-black uppercase text-[10px] tracking-widest">Editar</Button>
+                      <TableCell className="text-right pr-8">
+                        <Button variant="ghost" className="h-8 px-4 text-xs font-bold text-primary hover:bg-primary/10">Editar</Button>
                       </TableCell>
                     </TableRow>
                   );

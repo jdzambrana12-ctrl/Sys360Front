@@ -6,12 +6,11 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Download, FilePlus, Search, Wallet, CreditCard, Coins, FileText, Landmark } from "lucide-react";
+import { Download, FilePlus, Search, Wallet, CreditCard, Coins, FileText } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { cn } from "@/lib/utils";
 
 const initialInvoices = [
   { id: "INV-2024-001", patient: "Ana García", amount: 1500.00, status: "Pagado", date: "10/06/2024" },
@@ -22,8 +21,6 @@ const initialInvoices = [
 
 export default function BillingPage() {
   const { toast } = useToast();
-  const [invoices, setInvoices] = useState(initialInvoices);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -33,132 +30,113 @@ export default function BillingPage() {
   const handleCreateInvoice = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
-      title: "Factura Generada",
-      description: "El comprobante ha sido registrado correctamente en Córdobas (C$).",
+      title: "Factura Emitida",
+      description: "La transacción en Córdobas (C$) ha sido registrada.",
     });
-    setIsDialogOpen(false);
   };
 
   if (!mounted) return null;
 
   return (
-    <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500 pb-10">
+    <div className="space-y-8 animate-in fade-in duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-5xl font-headline font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-800 via-slate-400 to-amber-900 tracking-tight">
-            Facturación Clínica
-          </h2>
-          <p className="text-slate-400 font-black uppercase text-[10px] tracking-[0.4em] flex items-center gap-2">
-            <Landmark size={14} className="text-amber-700" />
-            Tesorería Sys360 • Café y Plateado
-          </p>
+          <h2 className="text-3xl font-bold text-white tracking-tight">Tesorería y Facturación</h2>
+          <p className="text-sm text-muted-foreground font-medium">Administración de ingresos y registros contables.</p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog>
           <DialogTrigger asChild>
-            <Button className="movable-button bg-amber-800 hover:bg-amber-700 text-white font-black h-14 px-8 gap-3 shadow-2xl shadow-amber-900/40 rounded-2xl">
-              <FilePlus size={22} />
-              Emitir Factura (C$)
+            <Button className="bg-primary text-primary-foreground font-bold h-11 px-6 rounded-xl shadow-lg shadow-primary/10">
+              <FilePlus size={18} className="mr-2" />
+              Nueva Factura (C$)
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-slate-950 border-amber-800/30 text-white sm:max-w-[500px] rounded-[2.5rem] shadow-3xl">
+          <DialogContent className="bg-slate-950 border-white/10 text-white rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="text-3xl font-black text-amber-700 uppercase tracking-tighter">Nuevo Comprobante</DialogTitle>
-              <CardDescription className="text-slate-400 font-bold italic">Registro oficial de ingresos en Córdobas.</CardDescription>
+              <DialogTitle className="text-xl">Nuevo Comprobante</DialogTitle>
+              <CardDescription>Registro oficial de ingresos clínicos.</CardDescription>
             </DialogHeader>
-            <form onSubmit={handleCreateInvoice} className="space-y-6 pt-6">
-              <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase text-amber-600 tracking-widest ml-1">Paciente</Label>
-                <Input placeholder="Nombre del paciente..." className="h-14 bg-black/60 border-amber-800/20 text-white font-bold rounded-2xl px-6 focus:border-amber-700" required />
+            <form onSubmit={handleCreateInvoice} className="space-y-4 pt-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs font-bold text-primary uppercase">Paciente</Label>
+                <Input placeholder="Nombre completo" className="bg-white/5 border-white/10 rounded-xl" required />
               </div>
-              <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase text-amber-600 tracking-widest ml-1">Tratamiento</Label>
-                <Input placeholder="Ej. Endodoncia + Restauración" className="h-14 bg-black/60 border-amber-800/20 text-white font-bold rounded-2xl px-6 focus:border-amber-700" required />
-              </div>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-amber-600 tracking-widest ml-1">Total (C$)</Label>
-                  <Input type="number" step="1" placeholder="0" className="h-14 bg-black/60 border-amber-800/20 text-white font-bold rounded-2xl px-6 focus:border-amber-700" required />
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-bold text-primary uppercase">Monto (C$)</Label>
+                  <Input type="number" placeholder="0" className="bg-white/5 border-white/10 rounded-xl" required />
                 </div>
-                <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase text-amber-600 tracking-widest ml-1">Método</Label>
-                  <Input placeholder="Efectivo / POS" className="h-14 bg-black/60 border-amber-800/20 text-white font-bold rounded-2xl px-6 focus:border-amber-700" />
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-bold text-primary uppercase">Método</Label>
+                  <Input placeholder="Efectivo / POS" className="bg-white/5 border-white/10 rounded-xl" />
                 </div>
               </div>
-              <DialogFooter className="pt-6 gap-4">
-                <Button type="button" variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-slate-500 font-bold">Cancelar</Button>
-                <Button type="submit" className="bg-amber-800 hover:bg-amber-700 text-white font-black flex-1 h-14 rounded-2xl uppercase text-xs tracking-widest shadow-xl shadow-amber-900/20">Finalizar Transacción</Button>
+              <DialogFooter className="pt-4">
+                <Button type="submit" className="w-full bg-primary font-bold h-11 rounded-xl">Registrar Pago</Button>
               </DialogFooter>
             </form>
           </DialogContent>
         </Dialog>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
-          { label: "Total Facturado Mes", val: "C$ 124,500", icon: Coins, color: "text-amber-600", border: "border-amber-800/20" },
-          { label: "Cuentas Pendientes", val: "C$ 32,000", icon: Wallet, color: "text-slate-400", border: "border-slate-500/20" },
-          { label: "Ingresos Hoy", val: "C$ 8,500", icon: CreditCard, color: "text-amber-700", border: "border-amber-900/20" }
+          { label: "Recaudación Mes", val: "C$ 124,500", icon: Coins },
+          { label: "Cuentas Pendientes", val: "C$ 32,000", icon: Wallet },
+          { label: "Ingresos Hoy", val: "C$ 8,500", icon: CreditCard }
         ].map((stat, i) => (
-          <Card key={i} className={`interactive-card bg-slate-950/60 ${stat.border} backdrop-blur-3xl shadow-2xl p-6 rounded-[2rem] border-l-8 ${stat.color.replace('text', 'border')}`}>
-            <CardHeader className="p-0 pb-4">
-              <p className={`text-[10px] uppercase font-black tracking-[0.3em] ${stat.color} mb-2`}>{stat.label}</p>
-              <CardTitle className="text-4xl text-white font-black flex items-center justify-between tracking-tighter">
-                {stat.val}
-                <stat.icon className={`h-8 w-8 ${stat.color} opacity-40`} />
-              </CardTitle>
-            </CardHeader>
+          <Card key={i} className="interactive-card border-white/5 bg-slate-900/40 p-6 rounded-xl">
+             <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest mb-1">{stat.label}</p>
+             <div className="flex items-center justify-between">
+                <span className="text-2xl font-bold text-white">{stat.val}</span>
+                <stat.icon className="h-5 w-5 text-primary opacity-60" />
+             </div>
           </Card>
         ))}
       </div>
 
-      <Card className="border-amber-800/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] overflow-hidden">
-        <CardHeader className="flex flex-col lg:flex-row items-center justify-between bg-amber-900/5 p-10 border-b border-amber-800/10 gap-8">
-          <CardTitle className="text-2xl text-white font-black flex items-center gap-4 uppercase tracking-tighter">
-            <div className="p-3 bg-amber-800/20 rounded-2xl">
-              <FileText className="text-amber-600" size={24} />
-            </div>
-            Historial Transaccional
-          </CardTitle>
-          <div className="flex items-center gap-4 w-full lg:w-auto">
-             <div className="relative flex-1 lg:w-96">
-               <Search className="absolute left-4 top-4 h-5 w-5 text-amber-700" />
-               <Input placeholder="Buscar factura o paciente..." className="pl-12 h-14 bg-black/60 border-amber-800/20 text-white font-bold rounded-2xl focus:border-amber-700" />
-             </div>
-             <Button variant="outline" className="movable-button h-14 px-8 border-slate-500/20 text-slate-400 hover:bg-slate-500/10 rounded-2xl font-black uppercase text-xs tracking-widest">Filtros</Button>
+      <Card className="border-white/5 bg-slate-900/40 shadow-sm overflow-hidden">
+        <CardHeader className="bg-white/5 border-b border-white/5 p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+             <FileText className="text-primary" size={20} />
+             <CardTitle className="text-lg font-bold text-white">Historial de Transacciones</CardTitle>
+          </div>
+          <div className="relative w-full lg:w-80">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input placeholder="Buscar por referencia..." className="pl-10 h-10 bg-white/5 border-white/10 rounded-lg" />
           </div>
         </CardHeader>
         <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-black/40 border-amber-800/10 hover:bg-black/40">
-                <TableHead className="text-amber-700 font-black uppercase text-[10px] tracking-widest pl-10 py-8">Referencia</TableHead>
-                <TableHead className="text-amber-700 font-black uppercase text-[10px] tracking-widest">Paciente</TableHead>
-                <TableHead className="text-amber-700 font-black uppercase text-[10px] tracking-widest">Fecha Emisión</TableHead>
-                <TableHead className="text-amber-700 font-black uppercase text-[10px] tracking-widest">Monto Total</TableHead>
-                <TableHead className="text-amber-700 font-black uppercase text-[10px] tracking-widest">Estado</TableHead>
-                <TableHead className="text-right text-amber-700 font-black uppercase text-[10px] tracking-widest pr-10">Acción</TableHead>
+              <TableRow className="border-white/5 hover:bg-transparent">
+                <TableHead className="text-[10px] font-bold uppercase text-muted-foreground pl-8 h-12">Referencia</TableHead>
+                <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Paciente</TableHead>
+                <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Fecha</TableHead>
+                <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Monto</TableHead>
+                <TableHead className="text-[10px] font-bold uppercase text-muted-foreground h-12">Estado</TableHead>
+                <TableHead className="text-right text-[10px] font-bold uppercase text-muted-foreground pr-8 h-12">Acción</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {invoices.map((inv) => (
-                <TableRow key={inv.id} className="border-amber-800/5 hover:bg-amber-800/5 transition-all group h-24">
-                  <TableCell className="font-mono text-xs font-black text-amber-600 pl-10">{inv.id}</TableCell>
-                  <TableCell className="font-black text-white text-base tracking-tight">{inv.patient}</TableCell>
-                  <TableCell className="text-slate-400 font-bold text-xs uppercase tracking-tighter">{inv.date}</TableCell>
-                  <TableCell className="font-black text-white text-lg tracking-tighter">C$ {inv.amount.toLocaleString()}</TableCell>
+              {initialInvoices.map((inv) => (
+                <TableRow key={inv.id} className="border-white/5 hover:bg-white/5 h-16 transition-colors">
+                  <TableCell className="font-mono text-[10px] text-primary/80 pl-8">{inv.id}</TableCell>
+                  <TableCell className="font-semibold text-white text-sm">{inv.patient}</TableCell>
+                  <TableCell className="text-xs text-muted-foreground">{inv.date}</TableCell>
+                  <TableCell className="font-bold text-white text-sm">C$ {inv.amount.toLocaleString()}</TableCell>
                   <TableCell>
-                    <Badge variant="outline" className={cn(
-                      "font-black text-[9px] uppercase border-none px-4 py-1.5 rounded-xl shadow-lg",
-                      inv.status === 'Pagado' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 
-                      inv.status === 'Vencido' ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 
-                      'bg-amber-600/10 text-amber-500 border border-amber-600/20'
-                    )}>
+                    <Badge variant="outline" className={`text-[9px] uppercase font-bold border-none px-3 py-1 rounded-md ${
+                      inv.status === 'Pagado' ? 'bg-green-500/10 text-green-400' :
+                      inv.status === 'Vencido' ? 'bg-red-500/10 text-red-400' :
+                      'bg-primary/10 text-primary'
+                    }`}>
                       {inv.status}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right pr-10">
-                    <Button variant="ghost" size="icon" className="movable-button h-12 w-12 text-slate-500 hover:text-amber-600 hover:bg-amber-800/10 rounded-2xl">
-                      <Download size={24} />
+                  <TableCell className="text-right pr-8">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-white">
+                      <Download size={18} />
                     </Button>
                   </TableCell>
                 </TableRow>

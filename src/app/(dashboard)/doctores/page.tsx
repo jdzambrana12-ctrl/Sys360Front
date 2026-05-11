@@ -12,7 +12,7 @@ import {
   Star, 
   ShieldCheck,
   Search,
-  UserRoundCheck
+  UserCheck
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -32,72 +32,63 @@ export default function DoctorsPage() {
 
   if (!mounted) return null;
 
-  const openWhatsApp = (number: string) => {
-    window.open(`https://wa.me/50578189040`, '_blank');
-  };
-
   return (
     <div className="space-y-8 animate-in fade-in duration-700 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-600 to-yellow-700 tracking-tight uppercase">
-            Cuerpo Médico
-          </h2>
-          <p className="text-amber-500/80 font-black uppercase text-[10px] tracking-[0.4em] flex items-center gap-2">
-            <UserRoundCheck size={14} />
-            Staff Profesional • Sys360 Gold Edition
-          </p>
+          <h2 className="text-3xl font-bold text-white tracking-tight">Staff Médico</h2>
+          <p className="text-sm text-muted-foreground font-medium">Especialistas certificados de Sys360.</p>
         </div>
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-4 top-4 h-5 w-5 text-amber-500" />
-          <Input placeholder="Buscar especialista..." className="pl-12 h-14 bg-black/60 border-amber-500/20 text-white font-bold rounded-2xl focus:border-amber-500" />
+          <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Buscar especialista..." className="pl-10 h-11 bg-white/5 border-white/10 rounded-xl" />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {doctors.map((doc) => (
-          <Card key={doc.id} className="interactive-card border-amber-500/20 bg-slate-950/60 backdrop-blur-3xl shadow-3xl rounded-[2.5rem] overflow-hidden group border-t-4 border-t-amber-500">
-            <CardHeader className="p-8 flex flex-row items-start justify-between bg-amber-500/5">
-              <div className="flex items-center gap-6">
-                <div className="h-20 w-20 bg-gradient-to-br from-amber-400 to-yellow-700 rounded-3xl flex items-center justify-center text-white shadow-2xl group-hover:rotate-6 transition-transform">
-                  <Stethoscope size={40} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <Badge className="bg-amber-500 text-black font-black text-[9px] uppercase">{doc.experience}</Badge>
-                    <div className="flex items-center text-yellow-400 gap-1">
-                      <Star size={12} fill="currentColor" />
-                      <span className="text-xs font-black">{doc.rating}</span>
-                    </div>
+          <Card key={doc.id} className="interactive-card border-white/5 bg-slate-900/40 overflow-hidden rounded-2xl">
+            <CardHeader className="p-6 bg-white/2">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                    <Stethoscope size={32} />
                   </div>
-                  <CardTitle className="text-2xl text-white font-black">{doc.name}</CardTitle>
-                  <CardDescription className="text-amber-500 font-bold uppercase text-[10px] tracking-widest">{doc.specialty}</CardDescription>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge variant="outline" className="text-[9px] uppercase border-primary/20 text-primary font-bold">
+                        {doc.experience} EXP
+                      </Badge>
+                      <div className="flex items-center text-primary gap-1">
+                        <Star size={12} fill="currentColor" />
+                        <span className="text-xs font-bold">{doc.rating}</span>
+                      </div>
+                    </div>
+                    <CardTitle className="text-lg font-bold text-white">{doc.name}</CardTitle>
+                    <CardDescription className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{doc.specialty}</CardDescription>
+                  </div>
                 </div>
+                <span className={`px-2 py-1 rounded-md text-[9px] font-bold uppercase ${
+                  doc.status === 'Disponible' ? 'bg-green-500/10 text-green-400' :
+                  doc.status === 'En Consulta' ? 'bg-primary/10 text-primary' :
+                  'bg-slate-800 text-slate-500'
+                }`}>
+                  {doc.status}
+                </span>
               </div>
-              <span className={`px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest border ${
-                doc.status === 'Disponible' ? 'bg-green-500/10 text-green-400 border-green-500/20' :
-                doc.status === 'En Consulta' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
-                'bg-slate-800 text-slate-500 border-slate-700'
-              }`}>
-                {doc.status}
-              </span>
             </CardHeader>
-            <CardContent className="p-8 space-y-6">
-              <div className="flex items-center justify-between p-4 bg-black/40 rounded-2xl border border-white/5">
-                <div className="flex items-center gap-3">
-                  <ShieldCheck className="text-amber-500" size={20} />
-                  <span className="text-xs text-slate-300 font-bold uppercase tracking-tighter">Certificación Sys360 Verificada</span>
-                </div>
-                <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+            <CardContent className="p-6 space-y-4">
+              <div className="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                <ShieldCheck className="text-primary" size={18} />
+                <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-tight">Certificación clínica verificada</span>
               </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <Button onClick={() => openWhatsApp("")} className="movable-button bg-green-600 hover:bg-green-500 text-white font-black h-14 rounded-2xl gap-3 shadow-xl shadow-green-600/20">
-                  <MessageCircle size={20} />
-                  Contactar
+              <div className="grid grid-cols-2 gap-3">
+                <Button className="h-11 bg-white/10 hover:bg-white/15 text-white font-bold rounded-xl gap-2">
+                  <MessageCircle size={18} />
+                  Mensaje
                 </Button>
-                <Button className="movable-button bg-amber-600 hover:bg-amber-500 text-white font-black h-14 rounded-2xl gap-3 shadow-xl shadow-amber-600/20">
-                  <Calendar size={20} />
+                <Button className="h-11 bg-primary text-primary-foreground font-bold rounded-xl gap-2">
+                  <Calendar size={18} />
                   Agendar
                 </Button>
               </div>
