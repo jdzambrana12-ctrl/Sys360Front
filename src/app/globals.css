@@ -4,35 +4,35 @@
 
 @layer base {
   :root {
-    /* Nueva Paleta Sys360 */
-    --sys-azul-oscuro: 211 81% 22%;    /* #0B3767 */
-    --sys-azul-principal: 204 62% 35%; /* #226593 */
-    --sys-azul-medio: 199 58% 44%;     /* #2F89B0 */
-    --sys-azul-claro: 200 67% 47%;     /* #2895C7 */
-    --sys-celeste-suave: 174 43% 72%;  /* #98D6D0 */
-    --sys-gris-texto: 300 1% 41%;      /* #686568 */
+    /* Paleta Sys360 - Colores del Logo */
+    --sys-amarillo: 45 100% 50%;    /* #FFD700 */
+    --sys-rosado: 330 100% 71%;     /* #FF69B4 */
+    --sys-morado: 271 76% 53%;      /* #8A2BE2 */
+    --sys-negro: 0 0% 0%;
+    --sys-blanco: 0 0% 100%;
+    --sys-gris-texto: 300 1% 41%;
 
     /* Mapeo a Variables ShadCN */
-    --background: 211 81% 4%; /* Basado en Azul Oscuro para el fondo */
+    --background: 275 80% 2%; /* Fondo casi negro con tinte morado */
     --foreground: 210 40% 98%;
-    --card: 211 81% 6%;
+    --card: 275 80% 3%;
     --card-foreground: 210 40% 98%;
-    --popover: 211 81% 5%;
+    --popover: 275 80% 4%;
     --popover-foreground: 210 40% 98%;
-    --primary: 204 62% 35%; /* Azul Principal */
+    --primary: 271 76% 53%; /* Morado Principal */
     --primary-foreground: 210 40% 98%;
-    --secondary: 199 58% 44%; /* Azul Medio */
+    --secondary: 330 100% 71%; /* Rosado */
     --secondary-foreground: 210 40% 98%;
-    --muted: 211 30% 15%;
-    --muted-foreground: 300 1% 41%; /* Gris Texto */
-    --accent: 174 43% 72%; /* Celeste Suave */
-    --accent-foreground: 211 81% 10%;
+    --muted: 275 30% 10%;
+    --muted-foreground: 300 1% 41%;
+    --accent: 45 100% 50%; /* Amarillo/Dorado para acentos */
+    --accent-foreground: 275 80% 5%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 211 50% 15%;
-    --input: 211 50% 15%;
-    --ring: 204 62% 35%;
-    --radius: 1rem;
+    --border: 275 50% 10%;
+    --input: 275 50% 10%;
+    --ring: 271 76% 53%;
+    --radius: 1.25rem;
   }
 }
 
@@ -42,21 +42,24 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
-    /* Gradiente suave usando la nueva paleta */
-    background-image: radial-gradient(at top left, hsla(204, 62%, 35%, 0.1), transparent),
-                      radial-gradient(at bottom right, hsla(174, 43%, 72%, 0.05), transparent);
+    /* Fondo con gradiente dinámico Morado, Rosado y Amarillo */
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(271, 76%, 53%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(330, 100%, 71%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, hsla(45, 100%, 50%, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
   }
 }
 
 @layer components {
   .interactive-card {
-    @apply transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 border-white/5 bg-slate-900/40 backdrop-blur-md;
+    @apply transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 border-white/5 bg-slate-950/40 backdrop-blur-md;
   }
   .movable-button {
     @apply transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
   }
   .glass-panel {
-    @apply bg-slate-950/50 backdrop-blur-xl border border-white/10;
+    @apply bg-black/40 backdrop-blur-xl border border-white/10;
   }
 }
 
@@ -67,7 +70,7 @@
   @apply bg-transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-white/5 rounded-full hover:bg-white/10;
+  @apply bg-white/10 rounded-full hover:bg-primary/50;
 }
 
 @media print {
