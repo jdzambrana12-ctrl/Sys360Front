@@ -53,13 +53,13 @@ export default function LoginPage() {
 
     // Validación estricta: Solo el correo oficial de la clínica
     if (!validateEmail(email)) {
-      setError(`Acceso Denegado: Solo el correo oficial de la clínica (${officialEmail}) está autorizado.`);
+      setError("Acceso Denegado: El correo electrónico ingresado no está autorizado en este portal.");
       return;
     }
 
     // Validación de PIN numérico
     if (!/^\d+$/.test(pin) || pin.length < 4) {
-      setError("Error de Credencial: La contraseña asignada debe ser numérica (mínimo 4 dígitos).");
+      setError("Error de Credencial: La contraseña asignada debe ser numérica.");
       return;
     }
 
@@ -131,7 +131,7 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Validación Clínica</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese el correo oficial configurado en el sistema.
+                  Ingrese sus credenciales de acceso institucional.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
@@ -142,7 +142,7 @@ export default function LoginPage() {
                       <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="email" 
-                        placeholder={officialEmail} 
+                        placeholder="Ej. usuario@clinica.com" 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.email}
                         onChange={(e) => setCredentials({...credentials, email: e.target.value})}
