@@ -55,8 +55,10 @@ export default function PatientLoginPage() {
       return;
     }
 
-    if (credentials.password.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres.");
+    // Validar que la contraseña sea un correo electrónico válido
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(credentials.password)) {
+      setError("La contraseña debe ser su correo electrónico registrado (ej. usuario@gmail.com).");
       return;
     }
 
@@ -149,7 +151,7 @@ export default function PatientLoginPage() {
               <CardHeader className="pb-4">
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Seguro</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese su ID de Paciente (5 caracteres) y contraseña.
+                  Ingrese su ID de Paciente (5 caracteres) y su correo registrado.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
@@ -170,12 +172,12 @@ export default function PatientLoginPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña (Correo Electrónico)</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
+                      <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type={showPassword ? "text" : "password"} 
-                        placeholder="••••••••"
+                        placeholder="ejemplo@gmail.com"
                         className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.password}
                         onChange={(e) => setCredentials({...credentials, password: e.target.value})}
@@ -305,7 +307,7 @@ export default function PatientLoginPage() {
                 </div>
                 <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
                   <p className="text-[10px] text-slate-400 font-bold leading-relaxed italic">
-                    Guarde este ID. Es necesario para su ingreso junto con su contraseña.
+                    Guarde este ID. Es necesario para su ingreso junto con su correo electrónico como contraseña.
                   </p>
                 </div>
               </CardContent>
