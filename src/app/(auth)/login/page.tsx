@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Lock, ShieldCheck, Globe, Eye, EyeOff, ArrowRight, Zap, ShieldAlert, Mail, UserCog, History, RefreshCcw } from "lucide-react";
+import { Lock, ShieldCheck, Globe, Eye, EyeOff, ArrowRight, Zap, ShieldAlert, Mail, UserCog, History, RefreshCcw, CheckCircle2 } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
@@ -18,7 +18,9 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [credentials, setCredentials] = useState({ email: "", pin: "" });
   const [showPassword, setShowPassword] = useState(false);
-  const [step, setStep] = useState(1); // 1: Login, 2: Token Display, 3: Recovery
+  const [step, setStep] = useState(1); // 1: Email Verification, 2: PIN Entry, 3: Token Display, 4: Recovery
+  const [emailValidated, setEmailValidated] = useState(false);
+  const [assignedPin, setAssignedPin] = useState("");
   const [authId, setAuthId] = useState("");
   const [officialEmail, setOfficialEmail] = useState("contacto@sys360.com");
   const [mounted, setMounted] = useState(false);
@@ -31,7 +33,6 @@ export default function LoginPage() {
     if (savedEmail) {
       setOfficialEmail(savedEmail);
     }
-    // Recuperar último ID generado de la sesión actual
     const lastId = sessionStorage.getItem("sys360_last_auth_id");
     if (lastId) {
       setAuthId(lastId);
@@ -39,9 +40,33 @@ export default function LoginPage() {
   }, []);
 
   const validateEmail = (email: string) => {
-    // Validar formato de email real y que sea el oficial
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email.toLowerCase()) && email.toLowerCase() === officialEmail.toLowerCase();
+  };
+
+  const handleVerifyEmail = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    const email = credentials.email.trim();
+
+    if (!validateEmail(email)) {
+      setError("Acceso Denegado: Correo electrónico no autorizado para personal clínico.");
+      return;
+    }
+
+    setLoading(true);
+    setTimeout(() => {
+      // Generar un PIN aleatorio de 4 dígitos para esta sesión
+      const newPin = Math.floor(1000 + Math.random() * 9000).toString();
+      setAssignedPin(newPin);
+      setEmailValidated(true);
+      setStep(2);
+      setLoading(false);
+      toast({
+        title: "Identidad Verificada",
+        description: `PIN ASIGNADO: ${newPin}. Ingréselo para autorizar su sesión.`,
+      });
+    }, 1500);
   };
 
   const generateAuthId = () => {
@@ -56,41 +81,30 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    const email = credentials.email.trim();
-    const pin = credentials.pin;
-
-    if (!validateEmail(email)) {
-      setError("Acceso Denegado: Correo electrónico inválido o no autorizado.");
-      return;
-    }
-
-    if (!/^\d+$/.test(pin) || pin.length < 4) {
-      setError("Error de Credencial: El PIN debe ser numérico (mínimo 4 dígitos).");
+    if (credentials.pin !== assignedPin) {
+      setError("Error de Credencial: El PIN ingresado no coincide con el asignado.");
       return;
     }
 
     setLoading(true);
-
     setTimeout(() => {
       const newId = generateAuthId();
       setAuthId(newId);
-      setStep(2);
+      setStep(3);
       setLoading(false);
       toast({
-        title: "Personal Autorizado Detectado",
+        title: "Personal Autorizado",
         description: "Generando identificador de sesión único...",
       });
-    }, 1500);
+    }, 1200);
   };
 
   const handleRecovery = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
     const email = credentials.email.trim();
-    const pin = credentials.pin;
 
-    if (!validateEmail(email) || !pin) {
+    if (!validateEmail(email) || !credentials.pin) {
       setError("Datos de recuperación incorrectos. Verifique su correo y PIN.");
       return;
     }
@@ -100,7 +114,7 @@ export default function LoginPage() {
       const lastId = sessionStorage.getItem("sys360_last_auth_id");
       if (lastId) {
         setAuthId(lastId);
-        setStep(2);
+        setStep(3);
         toast({
           title: "ID Recuperado",
           description: "Se ha restaurado el identificador de su sesión activa.",
@@ -160,23 +174,23 @@ export default function LoginPage() {
             <>
               <CardHeader className="pb-4">
                 <div className="flex items-center gap-2 text-primary mb-2">
-                  <UserCog size={20} />
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em]">Acceso Maestro</span>
+                  <Mail size={20} />
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em]">Fase 1: Identificación</span>
                 </div>
-                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Validación Clínica</CardTitle>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Validación de Correo</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese sus credenciales para autorizar el ingreso.
+                  Ingrese su correo institucional para recibir su PIN de acceso.
                 </CardDescription>
               </CardHeader>
-              <form onSubmit={handleLogin}>
+              <form onSubmit={handleVerifyEmail}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico Oficial</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="email" 
-                        placeholder="ejemplo@correo.com" 
+                        placeholder="••••••••@••••.com" 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium focus:border-primary/50 transition-all outline-none"
                         value={credentials.email}
                         onChange={(e) => setCredentials({...credentials, email: e.target.value})}
@@ -184,8 +198,40 @@ export default function LoginPage() {
                       />
                     </div>
                   </div>
+                </CardContent>
+                <CardFooter className="flex flex-col space-y-4">
+                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
+                    {loading ? "Verificando..." : "Verificar y Solicitar PIN"}
+                  </Button>
+                  <Link href="/paciente-login" className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-primary transition-colors group">
+                    <span>Acceso para Pacientes</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </CardFooter>
+              </form>
+            </>
+          ) : step === 2 ? (
+            <>
+              <CardHeader className="pb-4">
+                <div className="flex items-center gap-2 text-primary mb-2">
+                  <Lock size={20} />
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em]">Fase 2: Autorización</span>
+                </div>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Ingresar PIN</CardTitle>
+                <CardDescription className="text-slate-400 font-medium italic">
+                  El sistema le ha asignado un PIN temporal para esta sesión.
+                </CardDescription>
+              </CardHeader>
+              <form onSubmit={handleLogin}>
+                <CardContent className="space-y-4">
+                  <div className="p-4 bg-primary/10 border border-primary/20 rounded-xl flex items-center gap-3 mb-2">
+                    <CheckCircle2 className="text-primary shrink-0" size={20} />
+                    <p className="text-[10px] text-slate-300 font-bold leading-tight">
+                      Correo validado con éxito. Por favor ingrese el PIN numérico asignado para continuar.
+                    </p>
+                  </div>
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">PIN Numérico Asignado</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">PIN de Usuario Asignado</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
@@ -208,28 +254,19 @@ export default function LoginPage() {
                 </CardContent>
                 <CardFooter className="flex flex-col space-y-4">
                   <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                    {loading ? "Verificando..." : "Validar e Ingresar"}
+                    {loading ? "Validando PIN..." : "Validar e Ingresar"}
                   </Button>
-                  
-                  <div className="flex flex-col items-center gap-3 w-full">
-                    <button 
-                      type="button"
-                      onClick={() => setStep(3)}
-                      className="flex items-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-primary transition-colors"
-                    >
-                      <History size={12} />
-                      <span>¿Olvidó su ID de Sesión?</span>
-                    </button>
-                    
-                    <Link href="/paciente-login" className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-primary transition-colors group">
-                      <span>Acceso para Pacientes</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
+                  <button 
+                    type="button"
+                    onClick={() => { setStep(1); setEmailValidated(false); }}
+                    className="text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-white transition-colors"
+                  >
+                    Usar otro correo
+                  </button>
                 </CardFooter>
               </form>
             </>
-          ) : step === 2 ? (
+          ) : step === 3 ? (
             <>
               <CardHeader className="pb-4 text-center">
                 <div className="mx-auto h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
@@ -284,7 +321,7 @@ export default function LoginPage() {
                       <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="email" 
-                        placeholder="ejemplo@correo.com" 
+                        placeholder="••••••••@••••.com" 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium focus:border-primary/50 transition-all outline-none"
                         value={credentials.email}
                         onChange={(e) => setCredentials({...credentials, email: e.target.value})}
@@ -334,7 +371,7 @@ export default function LoginPage() {
 
         <div className="text-center">
           <p className="text-[9px] text-slate-600 font-bold uppercase tracking-[0.3em]">
-            Sys360 Security Protocol • Conexión Segura • Nicaragua
+            Sys360 Security Protocol • Fase de Doble Verificación • Nicaragua
           </p>
         </div>
       </div>
