@@ -2,6 +2,7 @@
 "use client"
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +16,8 @@ import {
   UserPlus,
   Edit2,
   Trash2,
-  MoreVertical
+  MoreVertical,
+  Phone
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { 
@@ -55,17 +57,19 @@ interface Doctor {
   experience: string;
   status: string;
   rating: number;
+  phone: string;
 }
 
 const initialDoctors: Doctor[] = [
-  { id: 1, name: "Dr. Gabriel Castillo", specialty: "Cirugía Maxilofacial", experience: "12 años", status: "Disponible", rating: 5.0 },
-  { id: 2, name: "Dra. Elena Méndez", specialty: "Ortodoncia Digital", experience: "8 años", status: "En Consulta", rating: 4.9 },
-  { id: 3, name: "Dr. Roberto Solís", specialty: "Endodoncia Avanzada", experience: "15 años", status: "Disponible", rating: 5.0 },
-  { id: 4, name: "Dra. Lucía Rivas", specialty: "Odontopediatría", experience: "6 años", status: "Ausente", rating: 4.8 },
+  { id: 1, name: "Dr. Gabriel Castillo", specialty: "Cirugía Maxilofacial", experience: "12 años", status: "Disponible", rating: 5.0, phone: "+505 78189040" },
+  { id: 2, name: "Dra. Elena Méndez", specialty: "Ortodoncia Digital", experience: "8 años", status: "En Consulta", rating: 4.9, phone: "+505 81422197" },
+  { id: 3, name: "Dr. Roberto Solís", specialty: "Endodoncia Avanzada", experience: "15 años", status: "Disponible", rating: 5.0, phone: "+505 78189040" },
+  { id: 4, name: "Dra. Lucía Rivas", specialty: "Odontopediatría", experience: "6 años", status: "Ausente", rating: 4.8, phone: "+505 81422197" },
 ];
 
 export default function DoctorsPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [doctors, setDoctors] = useState<Doctor[]>(initialDoctors);
   const [mounted, setMounted] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -81,7 +85,8 @@ export default function DoctorsPage() {
     name: "",
     specialty: "",
     experience: "",
-    status: "Disponible"
+    status: "Disponible",
+    phone: "+505 "
   });
 
   // Load from localStorage on mount
@@ -105,7 +110,7 @@ export default function DoctorsPage() {
   }, [doctors, mounted]);
 
   const handleOpenAdd = () => {
-    setFormData({ name: "", specialty: "", experience: "", status: "Disponible" });
+    setFormData({ name: "", specialty: "", experience: "", status: "Disponible", phone: "+505 " });
     setIsAddOpen(true);
   };
 
@@ -115,7 +120,8 @@ export default function DoctorsPage() {
       name: doctor.name,
       specialty: doctor.specialty,
       experience: doctor.experience.replace(" años", ""),
-      status: doctor.status
+      status: doctor.status,
+      phone: doctor.phone
     });
     setIsEditOpen(true);
   };
@@ -133,7 +139,8 @@ export default function DoctorsPage() {
       specialty: formData.specialty,
       experience: `${formData.experience} años`,
       status: formData.status,
-      rating: 5.0
+      rating: 5.0,
+      phone: formData.phone
     };
     setDoctors([newDoctor, ...doctors]);
     setIsAddOpen(false);
@@ -149,7 +156,7 @@ export default function DoctorsPage() {
     
     const updatedDoctors = doctors.map(d => 
       d.id === selectedDoctor.id 
-        ? { ...d, name: formData.name, specialty: formData.specialty, experience: `${formData.experience} años`, status: formData.status }
+        ? { ...d, name: formData.name, specialty: formData.specialty, experience: `${formData.experience} años`, status: formData.status, phone: formData.phone }
         : d
     );
     
@@ -170,6 +177,20 @@ export default function DoctorsPage() {
       title: "Registro Eliminado",
       description: `El especialista ${selectedDoctor.name} ha sido removido del staff.`,
     });
+  };
+
+  const handleContactDoctor = (doctor: Doctor) => {
+    const cleanNumber = doctor.phone.replace(/\s+/g, '').replace('+', '');
+    const message = encodeURIComponent(`Hola ${doctor.name}, te contacto desde el sistema Sys360 para coordinar un caso clínico.`);
+    window.open(`https://wa.me/${cleanNumber}?text=${message}`, '_blank');
+  };
+
+  const handleScheduleWithDoctor = (doctor: Doctor) => {
+    toast({
+      title: "Redirigiendo a Agenda",
+      description: `Programando cita para el área de ${doctor.specialty}.`,
+    });
+    router.push("/citas");
   };
 
   const filteredDoctors = doctors.filter(d => 
@@ -267,11 +288,17 @@ export default function DoctorsPage() {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3 pt-2">
-                  <Button className="h-12 bg-white/5 hover:bg-white/10 text-white font-black rounded-xl gap-2 border border-white/5 transition-all">
+                  <Button 
+                    onClick={() => handleContactDoctor(doc)}
+                    className="h-12 bg-white/5 hover:bg-white/10 text-white font-black rounded-xl gap-2 border border-white/5 transition-all"
+                  >
                     <MessageCircle size={18} />
                     CONTACTAR
                   </Button>
-                  <Button className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-black rounded-xl gap-2 shadow-lg shadow-primary/20 transition-all">
+                  <Button 
+                    onClick={() => handleScheduleWithDoctor(doc)}
+                    className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-black rounded-xl gap-2 shadow-lg shadow-primary/20 transition-all"
+                  >
                     <Calendar size={18} />
                     AGENDAR
                   </Button>
@@ -314,6 +341,19 @@ export default function DoctorsPage() {
                 onChange={(e) => setFormData({...formData, specialty: e.target.value})}
                 required 
               />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black text-primary uppercase tracking-widest ml-1">WhatsApp / Contacto</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-3.5 h-4 w-4 text-primary" />
+                <Input 
+                  placeholder="+505 0000-0000" 
+                  className="h-12 pl-10 bg-white/5 border-white/10 rounded-xl focus:border-primary text-sm font-bold" 
+                  value={formData.phone}
+                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                  required 
+                />
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -372,6 +412,18 @@ export default function DoctorsPage() {
                 onChange={(e) => setFormData({...formData, specialty: e.target.value})}
                 required 
               />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-[10px] font-black text-primary uppercase tracking-widest ml-1">WhatsApp</Label>
+              <div className="relative">
+                <Phone className="absolute left-3 top-3.5 h-4 w-4 text-primary" />
+                <Input 
+                  className="h-12 pl-10 bg-white/5 border-white/10 rounded-xl focus:border-primary text-sm font-bold" 
+                  value={formData.phone}
+                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                  required 
+                />
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
