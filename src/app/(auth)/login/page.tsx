@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Lock, User, ShieldCheck, Globe, Eye, EyeOff, ArrowRight, Zap, ShieldAlert, Mail } from "lucide-react";
+import { Lock, ShieldCheck, Globe, Eye, EyeOff, ArrowRight, Zap, ShieldAlert, Mail, UserCog } from "lucide-react";
 import { ToothIcon } from "@/components/ToothIcon";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
@@ -15,30 +15,31 @@ import { useToast } from "@/hooks/use-toast";
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [credentials, setCredentials] = useState({ email: "", password: "" });
+  const [credentials, setCredentials] = useState({ email: "", pin: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [step, setStep] = useState(1);
   const [authId, setAuthId] = useState("");
+  const [officialEmail, setOfficialEmail] = useState("contacto@sys360.com");
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
     setMounted(true);
-    // Sugerencia del correo de la clínica si está vacío
-    if (credentials.email === "") {
-      // Opcional: podrías pre-llenarlo o dejarlo como placeholder
+    // Recuperar el correo oficial de la configuración de la aplicación
+    const savedEmail = localStorage.getItem("sys360_official_email");
+    if (savedEmail) {
+      setOfficialEmail(savedEmail);
     }
   }, []);
 
   const validateEmail = (email: string) => {
-    const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return re.test(email);
+    return email.toLowerCase() === officialEmail.toLowerCase();
   };
 
   const generateAuthId = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let result = 'SYS-AUTH-';
+    let result = 'AUTH-';
     for (let i = 0; i < 6; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
     return result;
   };
@@ -48,37 +49,31 @@ export default function LoginPage() {
     setError(null);
 
     const email = credentials.email.trim();
-    const password = credentials.password;
+    const pin = credentials.pin;
 
-    // Validación rigurosa de formato
+    // Validación estricta: Solo el correo oficial de la clínica
     if (!validateEmail(email)) {
-      setError("El formato del correo electrónico no es válido. Por favor use una dirección real.");
+      setError(`Acceso Denegado: Solo el correo oficial de la clínica (${officialEmail}) está autorizado.`);
       return;
     }
 
-    // Validación de contraseña (mínimo 4 caracteres para facilitar el prototipo)
-    if (password.length < 4) {
-      setError("La contraseña de seguridad es demasiado corta. Verifique sus datos institucionales.");
+    // Validación de PIN numérico
+    if (!/^\d+$/.test(pin) || pin.length < 4) {
+      setError("Error de Credencial: La contraseña asignada debe ser numérica (mínimo 4 dígitos).");
       return;
     }
 
     setLoading(true);
 
-    // Simulación de validación contra base de datos de Sys360
+    // Simulación de validación de personal autorizado
     setTimeout(() => {
-      // Aceptamos el correo oficial de la clínica o cualquier correo válido con contraseña
-      if (validateEmail(email)) {
-        setAuthId(generateAuthId());
-        setStep(2);
-        setLoading(false);
-        toast({
-          title: "Credenciales Validadas",
-          description: "Generando identificador de sesión único para Sys360...",
-        });
-      } else {
-        setError("Error de autenticación: El correo no existe en nuestro registro maestro.");
-        setLoading(false);
-      }
+      setAuthId(generateAuthId());
+      setStep(2);
+      setLoading(false);
+      toast({
+        title: "Personal Autorizado Detectado",
+        description: "Generando identificador de sesión único para Sys360...",
+      });
     }, 1800);
   };
 
@@ -93,7 +88,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Glows ajustados a la nueva paleta */}
+      {/* Background Glows con la nueva paleta */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-green-500/20" />
         <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-primary/20" />
@@ -112,14 +107,14 @@ export default function LoginPage() {
             <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-primary tracking-tighter uppercase">
               Sys360
             </h1>
-            <p className="text-primary font-bold tracking-[0.4em] uppercase text-[10px]">CLÍNICA ODONTOLÓGICA</p>
+            <p className="text-primary font-bold tracking-[0.4em] uppercase text-[10px]">Portal Personal Autorizado</p>
           </div>
         </div>
 
         {error && (
           <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive animate-in fade-in slide-in-from-top-2 shadow-2xl rounded-2xl">
             <ShieldAlert className="h-4 w-4" />
-            <AlertTitle className="font-bold uppercase tracking-wider text-xs">Alerta de Seguridad</AlertTitle>
+            <AlertTitle className="font-bold uppercase tracking-wider text-xs">Fallo de Seguridad</AlertTitle>
             <AlertDescription className="text-xs font-medium italic">
               {error}
             </AlertDescription>
@@ -130,20 +125,24 @@ export default function LoginPage() {
           {step === 1 ? (
             <>
               <CardHeader className="pb-4">
-                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Maestro</CardTitle>
+                <div className="flex items-center gap-2 text-primary mb-2">
+                  <UserCog size={20} />
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em]">Acceso Maestro</span>
+                </div>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Validación Clínica</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Utilice el correo oficial de la clínica o su cuenta autorizada.
+                  Ingrese el correo oficial configurado en el sistema.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Institucional</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="email" 
-                        placeholder="contacto@sys360.com" 
+                        placeholder={officialEmail} 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.email}
                         onChange={(e) => setCredentials({...credentials, email: e.target.value})}
@@ -152,15 +151,16 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña Numérica Asignada</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type={showPassword ? "text" : "password"} 
-                        placeholder="••••••••"
+                        placeholder="PIN Asignado"
+                        pattern="\d*"
                         className="flex h-12 w-full pl-10 pr-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
-                        value={credentials.password}
-                        onChange={(e) => setCredentials({...credentials, password: e.target.value})}
+                        value={credentials.pin}
+                        onChange={(e) => setCredentials({...credentials, pin: e.target.value.replace(/\D/g, '')})}
                         required 
                       />
                       <button
@@ -193,7 +193,7 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Autorización Única</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Identificador de seguridad generado.
+                  Identificador de seguridad generado para esta sesión.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
