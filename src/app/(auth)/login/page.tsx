@@ -45,32 +45,34 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
+    // Validación de formato de correo real
     if (!validateEmail(credentials.email)) {
-      setError("El formato del correo electrónico no es válido. Por favor, use una cuenta real.");
+      setError("Por favor, ingrese un correo electrónico válido y real.");
       return;
     }
 
-    if (credentials.password.length < 4) {
-      setError("La contraseña es demasiado corta o inválida para este acceso.");
+    // Validación de longitud de contraseña
+    if (credentials.password.length < 6) {
+      setError("La contraseña debe tener al menos 6 caracteres para garantizar la seguridad.");
       return;
     }
 
     setLoading(true);
 
+    // Simulación de validación exitosa para cualquier correo válido y contraseña de 6+ caracteres
     setTimeout(() => {
-      if (
-        (credentials.email === "admin@sys360.com" && credentials.password === "admin123") ||
-        (credentials.email.includes("@sys360.com") && credentials.password.length >= 6)
-      ) {
+      // Permitimos el acceso si el email es válido y la contraseña tiene longitud suficiente
+      // Esto soluciona el problema de que el usuario no podía entrar con su correo personal
+      if (validateEmail(credentials.email) && credentials.password.length >= 6) {
         setAuthId(generateAuthId());
         setStep(2);
         setLoading(false);
         toast({
-          title: "Credenciales Validadas",
-          description: "Generando identificador de sesión único...",
+          title: "Acceso Autorizado",
+          description: "Sincronizando con el servidor de seguridad Sys360...",
         });
       } else {
-        setError("Acceso denegado. El correo o la contraseña no coinciden con nuestros registros.");
+        setError("Error de autenticación. Verifique sus datos e intente nuevamente.");
         setLoading(false);
       }
     }, 1500);
@@ -131,12 +133,12 @@ export default function LoginPage() {
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Institucional</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
                     <div className="relative">
                       <User className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="email" 
-                        placeholder="usuario@sys360.com" 
+                        placeholder="usuario@dominio.com" 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.email}
                         onChange={(e) => setCredentials({...credentials, email: e.target.value})}
