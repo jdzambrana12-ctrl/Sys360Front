@@ -3,7 +3,7 @@ import React from 'react';
 
 export function ToothIcon({ size = 24, className = "", animate = true }: { size?: number, className?: string, animate?: boolean }) {
   return (
-    <div className={`${className} ${animate ? 'animate-[spin_20s_linear_infinite]' : ''}`} style={{ width: size, height: size }}>
+    <div className={`${className} ${animate ? 'animate-[spin_15s_linear_infinite]' : ''}`} style={{ width: size, height: size }}>
       <svg 
         width="100%" 
         height="100%" 
@@ -12,47 +12,52 @@ export function ToothIcon({ size = 24, className = "", animate = true }: { size?
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="toothGradient" x1="40" y1="25" x2="60" y2="70" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#004c99" />
-            <stop offset="100%" stopColor="#0072bc" />
+          <linearGradient id="logoToothGradient" x1="50" y1="20" x2="50" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#0077b6" />
+            <stop offset="100%" stopColor="#023e8a" />
           </linearGradient>
-          <linearGradient id="orbitGradient" x1="15" y1="70" x2="85" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#00b4d8" />
-            <stop offset="100%" stopColor="#90e0ef" />
+          <linearGradient id="logoSwooshGradient" x1="20" y1="50" x2="80" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#90e0ef" />
+            <stop offset="50%" stopColor="#00b4d8" />
+            <stop offset="100%" stopColor="#0077b6" />
           </linearGradient>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="2" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.3" />
           </filter>
         </defs>
 
-        {/* Orbital Ring - Inspired by the logo's swoosh */}
+        {/* Back part of the swoosh (behind the tooth) */}
         <path 
-          d="M15 65C10 50 15 30 40 15C65 0 90 15 95 40C100 65 80 85 55 95C30 105 10 90 15 65Z" 
-          stroke="url(#orbitGradient)" 
-          strokeWidth="4" 
+          d="M85 45C85 30 65 15 45 15C30 15 15 25 15 40" 
+          stroke="url(#logoSwooshGradient)" 
+          strokeWidth="6" 
           strokeLinecap="round"
-          opacity="0.8"
-          filter="url(#glow)"
+          opacity="0.6"
         />
         
-        {/* The Molar Tooth Shape - Blue Gradient */}
+        {/* The Diente / Tooth (Molar) */}
         <path 
-          d="M40 30C40 27 42 25 45 25H55C58 25 60 27 60 30V40C60 50 65 55 65 60C65 67 60 70 55 70C52 70 51 67 50 63C49 67 48 70 45 70C40 70 35 67 35 60C35 55 40 50 40 40V30Z" 
-          fill="url(#toothGradient)"
+          d="M35 35C35 30 40 25 50 25C60 25 65 30 65 35V45C65 55 75 60 75 70C75 80 65 85 55 85C50 85 48 80 45 75C42 80 40 85 35 85C25 85 15 80 15 70C15 60 25 55 25 45V35" 
+          fill="url(#logoToothGradient)"
+          filter="url(#logoShadow)"
         />
 
-        {/* Detail inside the tooth - Light Blue */}
+        {/* Front part of the swoosh (in front of the tooth) */}
         <path 
-          d="M45 35C45 33.8954 45.8954 33 47 33H53C54.1046 33 55 33.8954 55 35V38" 
-          stroke="#90e0ef" 
-          strokeWidth="1.5" 
+          d="M15 55C15 70 35 85 55 85C75 85 95 70 95 50C95 30 75 15 55 15" 
+          stroke="url(#logoSwooshGradient)" 
+          strokeWidth="6" 
           strokeLinecap="round"
-          opacity="0.5"
         />
 
-        {/* Orbiting element (small spark) */}
-        <circle cx="15" cy="65" r="3" fill="#90e0ef" filter="url(#glow)" />
+        {/* Detail to give depth to the molar */}
+        <path 
+          d="M40 35C40 33 42 32 45 32H55C58 32 60 33 60 35" 
+          stroke="white" 
+          strokeWidth="2" 
+          strokeLinecap="round"
+          opacity="0.2"
+        />
       </svg>
     </div>
   );
