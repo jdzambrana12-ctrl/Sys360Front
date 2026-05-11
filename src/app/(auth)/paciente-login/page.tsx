@@ -34,8 +34,9 @@ export default function PatientLoginPage() {
   }, []);
 
   const generatePatientId = () => {
-    const num = Math.floor(10000 + Math.random() * 90000);
-    return `P-${num}`;
+    // Generar un ID de exactamente 5 caracteres (ej. P1234)
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `P${num}`;
   };
 
   const generateSessionToken = () => {
@@ -49,8 +50,8 @@ export default function PatientLoginPage() {
     e.preventDefault();
     setError(null);
 
-    if (!credentials.patientId.trim()) {
-      setError("Por favor, ingrese su ID de Paciente.");
+    if (credentials.patientId.trim().length !== 5) {
+      setError("El ID de Paciente debe tener exactamente 5 caracteres (ej. P1234).");
       return;
     }
 
@@ -61,7 +62,6 @@ export default function PatientLoginPage() {
 
     setLoading(true);
     setTimeout(() => {
-      // Simulación de validación: Acepta el ID recuperado o cualquier ID con contraseña de 6+ chars
       const token = generateSessionToken();
       setPatientIdDisplay(token);
       setStep(2);
@@ -86,7 +86,7 @@ export default function PatientLoginPage() {
     setLoading(true);
     setTimeout(() => {
       let recoveredId = sessionStorage.getItem("sys360_recovered_patient_id");
-      if (!recoveredId) {
+      if (!recoveredId || recoveredId.length !== 5) {
         recoveredId = generatePatientId();
         sessionStorage.setItem("sys360_recovered_patient_id", recoveredId);
       }
@@ -149,21 +149,22 @@ export default function PatientLoginPage() {
               <CardHeader className="pb-4">
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Seguro</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese su ID de Paciente y contraseña.
+                  Ingrese su ID de Paciente (5 caracteres) y contraseña.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">ID de Paciente</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">ID de Paciente (5 Caracteres)</Label>
                     <div className="relative">
                       <User className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="text" 
-                        placeholder="P-XXXXX" 
+                        placeholder="P1234" 
+                        maxLength={5}
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.patientId}
-                        onChange={(e) => setCredentials({...credentials, patientId: e.target.value})}
+                        onChange={(e) => setCredentials({...credentials, patientId: e.target.value.toUpperCase()})}
                         required 
                       />
                     </div>
@@ -252,7 +253,7 @@ export default function PatientLoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Recuperar con Google</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese su correo electrónico registrado para recuperar su ID.
+                  Ingrese su correo electrónico registrado para recuperar su ID de 5 caracteres.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleRecoverId}>
@@ -294,7 +295,7 @@ export default function PatientLoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">ID Recuperado</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Utilice este ID para ingresar a su cuenta.
+                  Utilice este ID de 5 caracteres para ingresar a su cuenta.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
