@@ -12,7 +12,16 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
-const initialInventory = [
+interface InventoryItem {
+  id: number;
+  name: string;
+  category: string;
+  stock: number;
+  minStock: number;
+  unit: string;
+}
+
+const initialInventory: InventoryItem[] = [
   { id: 1, name: "Resina A2 3M", category: "Materiales", stock: 15, minStock: 20, unit: "Jeringas" },
   { id: 2, name: "Guantes Nitrilo (M)", category: "Consumibles", stock: 120, minStock: 50, unit: "Cajas" },
   { id: 3, name: "Anestesia Lidocaína", category: "Fármacos", stock: 8, minStock: 10, unit: "Cajas" },
@@ -22,14 +31,42 @@ const initialInventory = [
 
 export default function InventoryPage() {
   const { toast } = useToast();
+  const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
   const [mounted, setMounted] = useState(false);
+  const [formData, setFormData] = useState({ name: "", stock: "", unit: "", category: "Materiales" });
 
+  // Load from localStorage on mount
   useEffect(() => {
+    const saved = localStorage.getItem("sys360_inventory");
+    if (saved) {
+      try {
+        setInventory(JSON.parse(saved));
+      } catch (e) {
+        setInventory(initialInventory);
+      }
+    }
     setMounted(true);
   }, []);
 
+  // Save to localStorage on change
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem("sys360_inventory", JSON.stringify(inventory));
+    }
+  }, [inventory, mounted]);
+
   const handleAddStock = (e: React.FormEvent) => {
     e.preventDefault();
+    const newItem: InventoryItem = {
+      id: Date.now(),
+      name: formData.name,
+      stock: parseInt(formData.stock),
+      unit: formData.unit,
+      category: formData.category,
+      minStock: 10 // Default
+    };
+    setInventory([newItem, ...inventory]);
+    setFormData({ name: "", stock: "", unit: "", category: "Materiales" });
     toast({
       title: "Stock Actualizado",
       description: "El registro ha sido guardado exitosamente.",
@@ -65,16 +102,34 @@ export default function InventoryPage() {
               <form onSubmit={handleAddStock} className="space-y-4 pt-4">
                 <div className="space-y-1.5">
                   <Label className="text-xs font-bold text-primary uppercase">Producto</Label>
-                  <Input placeholder="Nombre del material" className="bg-white/5 border-white/10 rounded-xl" required />
+                  <Input 
+                    placeholder="Nombre del material" 
+                    className="bg-white/5 border-white/10 rounded-xl" 
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    required 
+                  />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label className="text-xs font-bold text-primary uppercase">Cantidad</Label>
-                    <Input type="number" placeholder="0" className="bg-white/5 border-white/10 rounded-xl" required />
+                    <Input 
+                      type="number" 
+                      placeholder="0" 
+                      className="bg-white/5 border-white/10 rounded-xl" 
+                      value={formData.stock}
+                      onChange={(e) => setFormData({...formData, stock: e.target.value})}
+                      required 
+                    />
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs font-bold text-primary uppercase">Unidad</Label>
-                    <Input placeholder="Unidades/Cajas" className="bg-white/5 border-white/10 rounded-xl" />
+                    <Input 
+                      placeholder="Unidades/Cajas" 
+                      className="bg-white/5 border-white/10 rounded-xl" 
+                      value={formData.unit}
+                      onChange={(e) => setFormData({...formData, unit: e.target.value})}
+                    />
                   </div>
                 </div>
                 <DialogFooter className="pt-4">
@@ -95,7 +150,7 @@ export default function InventoryPage() {
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            {initialInventory.filter(item => item.stock < item.minStock).map((item) => (
+            {inventory.filter(item => item.stock < item.minStock).map((item) => (
               <div key={item.id} className="p-4 bg-white/5 rounded-xl border border-white/5 flex flex-col gap-2">
                 <p className="text-xs font-bold text-white">{item.name}</p>
                 <div className="flex justify-between items-baseline">
@@ -130,7 +185,7 @@ export default function InventoryPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {initialInventory.map((item) => {
+                {inventory.map((item) => {
                   const percentage = Math.min((item.stock / (item.minStock * 2)) * 100, 100);
                   const isLow = item.stock < item.minStock;
                   return (

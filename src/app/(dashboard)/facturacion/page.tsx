@@ -12,7 +12,15 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 
-const initialInvoices = [
+interface Invoice {
+  id: string;
+  patient: string;
+  amount: number;
+  status: string;
+  date: string;
+}
+
+const initialInvoices: Invoice[] = [
   { id: "INV-2024-001", patient: "Ana García", amount: 1500.00, status: "Pagado", date: "10/06/2024" },
   { id: "INV-2024-002", patient: "Carlos Ruiz", amount: 8500.00, status: "Pendiente", date: "11/06/2024" },
   { id: "INV-2024-003", patient: "Elena Torres", amount: 2000.00, status: "Vencido", date: "05/06/2024" },
@@ -21,14 +29,41 @@ const initialInvoices = [
 
 export default function BillingPage() {
   const { toast } = useToast();
+  const [invoices, setInvoices] = useState<Invoice[]>(initialInvoices);
   const [mounted, setMounted] = useState(false);
+  const [formData, setFormData] = useState({ patient: "", amount: "" });
 
+  // Load from localStorage on mount
   useEffect(() => {
+    const saved = localStorage.getItem("sys360_invoices");
+    if (saved) {
+      try {
+        setInvoices(JSON.parse(saved));
+      } catch (e) {
+        setInvoices(initialInvoices);
+      }
+    }
     setMounted(true);
   }, []);
 
+  // Save to localStorage on change
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem("sys360_invoices", JSON.stringify(invoices));
+    }
+  }, [invoices, mounted]);
+
   const handleCreateInvoice = (e: React.FormEvent) => {
     e.preventDefault();
+    const newInvoice: Invoice = {
+      id: `INV-${new Date().getFullYear()}-${(invoices.length + 1).toString().padStart(3, '0')}`,
+      patient: formData.patient,
+      amount: parseFloat(formData.amount),
+      status: "Pendiente",
+      date: new Date().toLocaleDateString('es-ES')
+    };
+    setInvoices([newInvoice, ...invoices]);
+    setFormData({ patient: "", amount: "" });
     toast({
       title: "Factura Emitida",
       description: "La transacción en Córdobas (C$) ha sido registrada.",
@@ -36,6 +71,9 @@ export default function BillingPage() {
   };
 
   if (!mounted) return null;
+
+  const totalCollected = invoices.filter(i => i.status === "Pagado").reduce((acc, curr) => acc + curr.amount, 0);
+  const totalPending = invoices.filter(i => i.status === "Pendiente").reduce((acc, curr) => acc + curr.amount, 0);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-700 pb-10">
@@ -59,12 +97,25 @@ export default function BillingPage() {
             <form onSubmit={handleCreateInvoice} className="space-y-4 pt-4">
               <div className="space-y-1.5">
                 <Label className="text-xs font-bold text-primary uppercase">Paciente</Label>
-                <Input placeholder="Nombre completo" className="bg-white/5 border-white/10 rounded-xl" required />
+                <Input 
+                  placeholder="Nombre completo" 
+                  className="bg-white/5 border-white/10 rounded-xl" 
+                  value={formData.patient}
+                  onChange={(e) => setFormData({...formData, patient: e.target.value})}
+                  required 
+                />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label className="text-xs font-bold text-primary uppercase">Monto (C$)</Label>
-                  <Input type="number" placeholder="0" className="bg-white/5 border-white/10 rounded-xl" required />
+                  <Input 
+                    type="number" 
+                    placeholder="0" 
+                    className="bg-white/5 border-white/10 rounded-xl" 
+                    value={formData.amount}
+                    onChange={(e) => setFormData({...formData, amount: e.target.value})}
+                    required 
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs font-bold text-primary uppercase">Método</Label>
@@ -81,9 +132,9 @@ export default function BillingPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
-          { label: "Recaudación Mes", val: "C$ 124,500", icon: Coins },
-          { label: "Cuentas Pendientes", val: "C$ 32,000", icon: Wallet },
-          { label: "Ingresos Hoy", val: "C$ 8,500", icon: CreditCard }
+          { label: "Recaudación Total (C$)", val: `C$ ${totalCollected.toLocaleString()}`, icon: Coins },
+          { label: "Pendiente Total (C$)", val: `C$ ${totalPending.toLocaleString()}`, icon: Wallet },
+          { label: "Transacciones", val: invoices.length.toString(), icon: CreditCard }
         ].map((stat, i) => (
           <Card key={i} className="interactive-card border-white/5 bg-slate-900/40 p-6 rounded-xl">
              <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest mb-1">{stat.label}</p>
@@ -103,7 +154,7 @@ export default function BillingPage() {
           </div>
           <div className="relative w-full lg:w-80">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Buscar por referencia..." className="pl-10 h-10 bg-white/5 border-white/10 rounded-lg" />
+            <Input placeholder="Buscar por paciente..." className="pl-10 h-10 bg-white/5 border-white/10 rounded-lg" />
           </div>
         </CardHeader>
         <CardContent className="p-0 overflow-x-auto">
@@ -119,7 +170,7 @@ export default function BillingPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {initialInvoices.map((inv) => (
+              {invoices.map((inv) => (
                 <TableRow key={inv.id} className="border-white/5 hover:bg-white/5 h-16 transition-colors">
                   <TableCell className="font-mono text-[10px] text-primary/80 pl-8">{inv.id}</TableCell>
                   <TableCell className="font-semibold text-white text-sm">{inv.patient}</TableCell>

@@ -91,9 +91,25 @@ export default function PatientsPage() {
     status: "Activo"
   });
 
+  // Load from localStorage on mount
   useEffect(() => {
+    const saved = localStorage.getItem("sys360_patients");
+    if (saved) {
+      try {
+        setPatients(JSON.parse(saved));
+      } catch (e) {
+        setPatients(initialPatientsData);
+      }
+    }
     setMounted(true);
   }, []);
+
+  // Save to localStorage on change
+  useEffect(() => {
+    if (mounted) {
+      localStorage.setItem("sys360_patients", JSON.stringify(patients));
+    }
+  }, [patients, mounted]);
 
   const handleOpenAdd = () => {
     setFormData({ name: "", age: "", phone: "", status: "Activo" });
