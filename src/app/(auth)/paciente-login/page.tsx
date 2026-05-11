@@ -18,46 +18,58 @@ export default function PatientLoginPage() {
   const [credentials, setCredentials] = useState({ patientId: "", password: "" });
   const [recoveryEmail, setRecoveryEmail] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [step, setStep] = useState(1); // 1: Login, 2: Token Display, 3: Recovery Form, 4: Recovery Success
-  const [patientAuthToken, setPatientAuthToken] = useState("");
+  const [step, setStep] = useState(1); // 1: Login, 2: Access Token Display, 3: Recovery Form, 4: Recovery Success
+  const [patientIdDisplay, setPatientIdDisplay] = useState("");
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
     setMounted(true);
-    const savedToken = sessionStorage.getItem("sys360_patient_token");
-    if (savedToken) setPatientAuthToken(savedToken);
+    // Recuperar el ID de paciente si fue recuperado previamente
+    const savedId = sessionStorage.getItem("sys360_recovered_patient_id");
+    if (savedId) {
+      setCredentials(prev => ({ ...prev, patientId: savedId }));
+    }
   }, []);
 
-  const generateToken = () => {
+  const generatePatientId = () => {
+    const num = Math.floor(10000 + Math.random() * 90000);
+    return `P-${num}`;
+  };
+
+  const generateSessionToken = () => {
     const chars = '0123456789ABCDEF';
     let res = 'PAT-';
     for (let i = 0; i < 6; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
-    sessionStorage.setItem("sys360_patient_token", res);
     return res;
   };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setLoading(true);
 
+    if (!credentials.patientId.trim()) {
+      setError("Por favor, ingrese su ID de Paciente.");
+      return;
+    }
+
+    if (credentials.password.length < 6) {
+      setError("La contraseña debe tener al menos 6 caracteres.");
+      return;
+    }
+
+    setLoading(true);
     setTimeout(() => {
-      // Simulación de validación simple para prototipo
-      if (credentials.password === "paciente" || credentials.password === "123456" || credentials.password.length >= 6) {
-        const token = generateToken();
-        setPatientAuthToken(token);
-        setStep(2);
-        setLoading(false);
-        toast({
-          title: "Acceso Autorizado",
-          description: "Bienvenido al portal de pacientes de Sys360.",
-        });
-      } else {
-        setError("Credenciales no reconocidas. Verifique su ID y contraseña.");
-        setLoading(false);
-      }
+      // Simulación de validación: Acepta el ID recuperado o cualquier ID con contraseña de 6+ chars
+      const token = generateSessionToken();
+      setPatientIdDisplay(token);
+      setStep(2);
+      setLoading(false);
+      toast({
+        title: "Acceso Autorizado",
+        description: "Bienvenido al portal de pacientes de Sys360.",
+      });
     }, 1200);
   };
 
@@ -73,16 +85,17 @@ export default function PatientLoginPage() {
 
     setLoading(true);
     setTimeout(() => {
-      let token = sessionStorage.getItem("sys360_patient_token");
-      if (!token) {
-        token = generateToken();
+      let recoveredId = sessionStorage.getItem("sys360_recovered_patient_id");
+      if (!recoveredId) {
+        recoveredId = generatePatientId();
+        sessionStorage.setItem("sys360_recovered_patient_id", recoveredId);
       }
-      setPatientAuthToken(token);
+      setPatientIdDisplay(recoveredId);
       setStep(4);
       setLoading(false);
       toast({
-        title: "ID Recuperado",
-        description: "Su identificador ha sido localizado con éxito.",
+        title: "ID Localizado",
+        description: "Su identificador de paciente ha sido recuperado con éxito.",
       });
     }, 1500);
   };
@@ -123,7 +136,7 @@ export default function PatientLoginPage() {
         {error && (
           <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive animate-in fade-in slide-in-from-top-2 shadow-2xl rounded-2xl">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle className="font-bold uppercase tracking-wider text-xs">Error de Validación</AlertTitle>
+            <AlertTitle className="font-bold uppercase tracking-wider text-xs">Fallo de Validación</AlertTitle>
             <AlertDescription className="text-xs font-medium italic">
               {error}
             </AlertDescription>
@@ -134,9 +147,9 @@ export default function PatientLoginPage() {
           {step === 1 ? (
             <>
               <CardHeader className="pb-4">
-                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Bienvenido de Nuevo</CardTitle>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Seguro</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Acceso seguro para pacientes Sys360.
+                  Ingrese su ID de Paciente y contraseña.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
@@ -147,7 +160,7 @@ export default function PatientLoginPage() {
                       <User className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="text" 
-                        placeholder="P-12345" 
+                        placeholder="P-XXXXX" 
                         className="flex h-12 w-full pl-10 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white font-medium placeholder:text-slate-700 focus:border-primary/50 transition-all outline-none"
                         value={credentials.patientId}
                         onChange={(e) => setCredentials({...credentials, patientId: e.target.value})}
@@ -204,23 +217,23 @@ export default function PatientLoginPage() {
                 <div className="mx-auto h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
                   <Key className="text-primary h-6 w-6" />
                 </div>
-                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Token de Paciente</CardTitle>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Token de Acceso</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Su identificador de seguridad para esta sesión.
+                  Su identificador de sesión temporal.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
                 <div className="p-6 bg-green-950/20 border border-primary/10 rounded-2xl animate-pulse">
-                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">AUTORIZACIÓN TEMPORAL</p>
-                  <p className="text-3xl font-black text-white tracking-widest font-mono">{patientAuthToken}</p>
+                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">AUTORIZACIÓN ACTIVA</p>
+                  <p className="text-3xl font-black text-white tracking-widest font-mono">{patientIdDisplay}</p>
                 </div>
                 <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
-                  Fondo Verde Activado • Sys360
+                  Protocolo de Seguridad • Sys360
                 </p>
               </CardContent>
               <CardFooter className="flex flex-col space-y-4">
                 <Button onClick={finalizeAccess} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg" disabled={loading}>
-                  {loading ? "Sincronizando..." : "Confirmar y Entrar"}
+                  {loading ? "Sincronizando..." : "Confirmar e Ingresar"}
                 </Button>
                 <button 
                   onClick={() => setStep(1)} 
@@ -239,7 +252,7 @@ export default function PatientLoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Recuperar con Google</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese su correo electrónico de Google para localizar su ID.
+                  Ingrese su correo electrónico registrado para recuperar su ID.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleRecoverId}>
@@ -261,7 +274,7 @@ export default function PatientLoginPage() {
                 </CardContent>
                 <CardFooter className="flex flex-col space-y-4">
                   <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                    {loading ? "Localizando..." : "Recuperar mi ID"}
+                    {loading ? "Localizando..." : "Localizar mi ID"}
                   </Button>
                   <button 
                     type="button"
@@ -279,25 +292,25 @@ export default function PatientLoginPage() {
                 <div className="mx-auto h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
                   <CheckCircle2 className="text-primary h-6 w-6" />
                 </div>
-                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">ID Localizado</CardTitle>
+                <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">ID Recuperado</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Se ha recuperado su identificador de paciente.
+                  Utilice este ID para ingresar a su cuenta.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
                 <div className="p-8 bg-black/40 border border-primary/20 rounded-2xl">
-                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-2">SU IDENTIFICADOR</p>
-                  <p className="text-3xl font-black text-white tracking-widest font-mono">{patientAuthToken}</p>
+                  <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-2">SU ID DE PACIENTE</p>
+                  <p className="text-3xl font-black text-white tracking-widest font-mono">{patientIdDisplay}</p>
                 </div>
                 <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
                   <p className="text-[10px] text-slate-400 font-bold leading-relaxed italic">
-                    Utilice este ID junto con su contraseña para ingresar normalmente.
+                    Guarde este ID. Es necesario para su ingreso junto con su contraseña.
                   </p>
                 </div>
               </CardContent>
               <CardFooter className="flex flex-col space-y-4">
                 <Button onClick={() => setStep(1)} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg">
-                  Ir al Inicio de Sesión
+                  Regresar al Inicio de Sesión
                 </Button>
               </CardFooter>
             </>
