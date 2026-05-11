@@ -10,16 +10,36 @@ import { z } from 'genkit';
 
 const ClinicAssistantInputSchema = z.object({
   prompt: z.string().describe('La consulta o instrucción del usuario.'),
-  context: z.string().optional().describe('Contexto adicional opcional.'),
 });
+export type ClinicAssistantInput = z.infer<typeof ClinicAssistantInputSchema>;
 
 const ClinicAssistantOutputSchema = z.object({
   response: z.string().describe('La respuesta generada por la IA.'),
 });
+export type ClinicAssistantOutput = z.infer<typeof ClinicAssistantOutputSchema>;
 
-export async function clinicAssistant(input: { prompt: string; context?: string }) {
+export async function clinicAssistant(input: ClinicAssistantInput): Promise<ClinicAssistantOutput> {
   return clinicAssistantFlow(input);
 }
+
+const prompt = ai.definePrompt({
+  name: 'clinicAssistantPrompt',
+  input: { schema: ClinicAssistantInputSchema },
+  output: { schema: ClinicAssistantOutputSchema },
+  prompt: `Eres el Asistente Maestro de Sys360, una clínica odontológica de alta tecnología en Nicaragua. 
+  Tu tono es profesional, servicial y experto. 
+  
+  Tu objetivo es dar respuestas claras, útiles y precisas a cualquier consulta del personal clínico. 
+  Puedes ayudar con:
+  - Redacción de correos y mensajes.
+  - Consejos sobre procedimientos dentales (siempre indicando que eres un asistente de IA y no sustituyes el criterio del doctor).
+  - Organización de tareas y gestión de pacientes.
+  - Atención al cliente y resolución de dudas administrativas.
+
+  Si la respuesta requiere contacto con la clínica, usa el número: +505 78189040.
+
+  Consulta del usuario: {{{prompt}}}`,
+});
 
 const clinicAssistantFlow = ai.defineFlow(
   {
@@ -28,15 +48,10 @@ const clinicAssistantFlow = ai.defineFlow(
     outputSchema: ClinicAssistantOutputSchema,
   },
   async (input) => {
-    const { text } = await ai.generate({
-      system: `Eres el Asistente Maestro de Sys360, una clínica odontológica de alta tecnología en Nicaragua. 
-      Tu tono es profesional, servicial y experto. 
-      Puedes ayudar con redacción de correos, consejos sobre procedimientos dentales (aclarando que no sustituyes al doctor), 
-      organización de tareas clínicas y atención al cliente. 
-      Siempre mencionas el contacto de la clínica si es necesario: +505 78189040.`,
-      prompt: input.prompt,
-    });
-
-    return { response: text };
+    const { output } = await prompt(input);
+    if (!output) {
+      throw new Error('No se pudo generar una respuesta.');
+    }
+    return output;
   }
 );

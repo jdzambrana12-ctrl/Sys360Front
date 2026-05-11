@@ -45,7 +45,7 @@ export default function AICommunicationPage() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [chatMessages]);
+  }, [chatMessages, chatLoading]);
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,7 +119,7 @@ export default function AICommunicationPage() {
         </TabsList>
 
         <TabsContent value="chat">
-          <Card className="border-white/5 bg-slate-900/40 rounded-3xl overflow-hidden flex flex-col h-[600px]">
+          <Card className="border-white/5 bg-slate-900/40 rounded-3xl overflow-hidden flex flex-col h-[600px] shadow-2xl">
             <CardHeader className="bg-white/2 border-b border-white/5 p-6">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
@@ -127,15 +127,15 @@ export default function AICommunicationPage() {
                 </div>
                 <div>
                   <CardTitle className="text-lg font-bold text-white uppercase tracking-tight">Asistente Maestro</CardTitle>
-                  <CardDescription className="text-[10px] font-bold text-primary uppercase">En línea • Motor Gemini AI</CardDescription>
+                  <CardDescription className="text-[10px] font-bold text-primary uppercase">En línea • Procesamiento en tiempo real</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar" ref={scrollRef}>
-              {chatMessages.length === 0 && (
+              {chatMessages.length === 0 && !chatLoading && (
                 <div className="h-full flex flex-col items-center justify-center text-center opacity-30 space-y-4">
                   <MessageSquare size={48} />
-                  <p className="text-xs font-bold uppercase tracking-[0.2em]">Inicia una conversación para recibir asistencia</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em]">Inicia una conversación para recibir respuestas inmediatas</p>
                 </div>
               )}
               {chatMessages.map((msg, i) => (
@@ -149,19 +149,21 @@ export default function AICommunicationPage() {
                     </div>
                   )}
                   <div className={cn(
-                    "max-w-[80%] p-4 rounded-2xl text-sm leading-relaxed",
+                    "max-w-[80%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm",
                     msg.role === 'user' 
                       ? "bg-primary text-black font-semibold rounded-tr-none" 
                       : "bg-white/5 text-slate-300 border border-white/5 rounded-tl-none"
                   )}>
                     {msg.content}
                     {msg.role === 'assistant' && (
-                      <button 
-                        onClick={() => copyToClipboard(msg.content)}
-                        className="block mt-2 text-[10px] uppercase font-bold text-primary hover:text-white transition-colors"
-                      >
-                        Copiar Respuesta
-                      </button>
+                      <div className="flex gap-4 mt-2 border-t border-white/5 pt-2">
+                        <button 
+                          onClick={() => copyToClipboard(msg.content)}
+                          className="flex items-center gap-1 text-[10px] uppercase font-bold text-primary hover:text-white transition-colors"
+                        >
+                          <Copy size={10} /> Copiar
+                        </button>
+                      </div>
                     )}
                   </div>
                   {msg.role === 'user' && (
@@ -188,7 +190,7 @@ export default function AICommunicationPage() {
               <form onSubmit={handleChatSubmit} className="flex w-full gap-3">
                 <input 
                   className="flex-1 h-12 bg-black/40 border border-white/10 rounded-2xl px-6 text-sm text-white focus:border-primary outline-none transition-all placeholder:text-slate-600"
-                  placeholder="Escribe tu consulta aquí..."
+                  placeholder="Escribe tu consulta o instrucción aquí..."
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   disabled={chatLoading}
@@ -196,7 +198,7 @@ export default function AICommunicationPage() {
                 <Button 
                   type="submit" 
                   disabled={chatLoading || !chatInput.trim()}
-                  className="h-12 w-12 rounded-2xl bg-primary hover:bg-primary/90 text-black shadow-lg shadow-primary/20"
+                  className="h-12 w-12 rounded-2xl bg-primary hover:bg-primary/90 text-black shadow-lg shadow-primary/20 transition-transform active:scale-95"
                 >
                   <Send size={18} />
                 </Button>
@@ -207,15 +209,15 @@ export default function AICommunicationPage() {
 
         <TabsContent value="generator">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="border-white/5 bg-slate-900/40 rounded-3xl overflow-hidden">
+            <Card className="border-white/5 bg-slate-900/40 rounded-3xl overflow-hidden shadow-xl">
               <CardHeader className="bg-white/2 border-b border-white/5 p-6">
-                <CardTitle className="text-lg font-bold text-white uppercase">Parámetros Clínicos</CardTitle>
-                <CardDescription className="text-xs">Contexto para mensajes de seguimiento.</CardDescription>
+                <CardTitle className="text-lg font-bold text-white uppercase">Generador de Mensajes</CardTitle>
+                <CardDescription className="text-xs">Crea comunicaciones personalizadas para tus pacientes.</CardDescription>
               </CardHeader>
               <form onSubmit={handleGenerate}>
                 <CardContent className="p-6 space-y-4">
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-bold text-primary uppercase ml-1">Paciente</Label>
+                    <Label className="text-xs font-bold text-primary uppercase ml-1">Nombre del Paciente</Label>
                     <input 
                       className="flex h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-sm text-white focus:border-primary outline-none transition-all"
                       placeholder="Nombre completo" 
@@ -228,7 +230,10 @@ export default function AICommunicationPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <Label className="text-xs font-bold text-primary uppercase ml-1">Tipo de Comunicación</Label>
-                      <Select onValueChange={(val) => setFormData({...formData, communicationType: val as any})}>
+                      <Select 
+                        value={formData.communicationType} 
+                        onValueChange={(val) => setFormData({...formData, communicationType: val as any})}
+                      >
                         <SelectTrigger className="h-12 bg-white/5 border-white/10 rounded-2xl text-sm">
                           <SelectValue placeholder="Seleccionar..." />
                         </SelectTrigger>
@@ -240,7 +245,7 @@ export default function AICommunicationPage() {
                       </Select>
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold text-primary uppercase ml-1">Cita Próxima</Label>
+                      <Label className="text-xs font-bold text-primary uppercase ml-1">Próxima Cita (Opcional)</Label>
                       <input 
                         className="flex h-12 w-full rounded-2xl border border-white/10 bg-white/5 px-4 text-sm text-white focus:border-primary outline-none transition-all"
                         placeholder="Fecha y hora" 
@@ -251,10 +256,10 @@ export default function AICommunicationPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-bold text-primary uppercase ml-1">Observaciones de la Visita</Label>
+                    <Label className="text-xs font-bold text-primary uppercase ml-1">Observaciones / Historial</Label>
                     <Textarea 
                       className="min-h-[120px] bg-white/5 border-white/10 rounded-2xl text-sm p-4 focus-visible:ring-primary"
-                      placeholder="Detalles del tratamiento, recomendaciones, etc."
+                      placeholder="Detalles relevantes para personalizar el mensaje..."
                       value={formData.visitDetails}
                       onChange={(e) => setFormData({...formData, visitDetails: e.target.value})}
                       required
@@ -264,21 +269,21 @@ export default function AICommunicationPage() {
                 <CardFooter className="p-6 pt-0">
                   <Button 
                     type="submit" 
-                    className="w-full bg-primary hover:bg-primary/90 text-black font-bold h-12 rounded-2xl gap-2 shadow-lg shadow-primary/20"
+                    className="w-full bg-primary hover:bg-primary/90 text-black font-bold h-12 rounded-2xl gap-2 shadow-lg shadow-primary/20 transition-all"
                     disabled={loading}
                   >
                     {loading ? <RefreshCw className="animate-spin h-4 w-4" /> : <Sparkles size={18} />}
-                    {loading ? "PROCESANDO..." : "GENERAR MENSAJE IA"}
+                    {loading ? "PROCESANDO..." : "GENERAR CON IA"}
                   </Button>
                 </CardFooter>
               </form>
             </Card>
 
-            <Card className="border-white/5 bg-slate-900/40 rounded-3xl overflow-hidden flex flex-col">
+            <Card className="border-white/5 bg-slate-900/40 rounded-3xl overflow-hidden flex flex-col shadow-xl">
               <CardHeader className="bg-white/2 border-b border-white/5 p-6 flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-lg font-bold text-white uppercase">Resultado Generado</CardTitle>
-                  <CardDescription className="text-xs">Borrador listo para enviar.</CardDescription>
+                  <CardTitle className="text-lg font-bold text-white uppercase">Borrador Generado</CardTitle>
+                  <CardDescription className="text-xs">Listo para ser enviado vía WhatsApp o correo.</CardDescription>
                 </div>
                 {result && (
                   <div className="flex gap-2">
@@ -296,7 +301,7 @@ export default function AICommunicationPage() {
               </CardHeader>
               <CardContent className="flex-1 p-8 flex flex-col items-center justify-center">
                 {result ? (
-                  <div className="w-full bg-white/2 p-6 rounded-2xl border border-white/5 italic text-sm text-slate-300 leading-relaxed shadow-inner">
+                  <div className="w-full bg-white/2 p-6 rounded-2xl border border-white/5 italic text-sm text-slate-300 leading-relaxed shadow-inner animate-in zoom-in-95 duration-300">
                     "{result}"
                   </div>
                 ) : (
