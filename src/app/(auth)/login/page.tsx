@@ -45,22 +45,30 @@ export default function LoginPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    const inputEmail = credentials.email.trim().toLowerCase();
-    const inputPass = credentials.password.trim();
-
-    // Validaciones de seguridad
-    if (inputEmail !== officialEmail) {
-      setError("Fallo de Autenticación: Correo institucional no reconocido.");
-      return;
-    }
-
-    if (inputPass !== officialPassword) {
-      setError("Error de Seguridad: La contraseña ingresada es incorrecta.");
-      return;
-    }
-
     setLoading(true);
+
+    // Pequeño delay para simular proceso de validación seguro
     setTimeout(() => {
+      const inputEmail = credentials.email.trim().toLowerCase();
+      const inputPass = credentials.password.trim();
+
+      // Validación ultra-defensiva
+      const targetEmail = officialEmail.trim().toLowerCase();
+      const targetPass = officialPassword.trim();
+
+      if (inputEmail !== targetEmail) {
+        setError("Fallo de Autenticación: Correo institucional no reconocido.");
+        setLoading(false);
+        return;
+      }
+
+      if (inputPass !== targetPass) {
+        setError("Error de Seguridad: La contraseña maestra ingresada es incorrecta.");
+        setLoading(false);
+        return;
+      }
+
+      // Generar Token de Sesión si todo es correcto
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let result = 'AUTH-';
       for (let i = 0; i < 6; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -73,22 +81,26 @@ export default function LoginPage() {
         title: "Identidad Verificada",
         description: "Acceso concedido al personal autorizado.",
       });
-    }, 1500);
+    }, 1000);
   };
 
   const handleRecovery = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    const inputEmail = credentials.email.trim().toLowerCase();
-    const inputPass = credentials.password.trim();
-
-    if (inputEmail !== officialEmail || inputPass !== officialPassword) {
-      setError("Datos de recuperación inválidos. Contacte al administrador.");
-      return;
-    }
-
     setLoading(true);
+
     setTimeout(() => {
+      const inputEmail = credentials.email.trim().toLowerCase();
+      const inputPass = credentials.password.trim();
+      const targetEmail = officialEmail.trim().toLowerCase();
+      const targetPass = officialPassword.trim();
+
+      if (inputEmail !== targetEmail || inputPass !== targetPass) {
+        setError("Datos de recuperación inválidos. Verifique sus credenciales maestras.");
+        setLoading(false);
+        return;
+      }
+
       const lastId = sessionStorage.getItem("sys360_last_auth_id");
       if (lastId) {
         setAuthId(lastId);
@@ -98,7 +110,7 @@ export default function LoginPage() {
           description: "Se ha restaurado su identificador de sesión activa.",
         });
       } else {
-        setError("No se encontró una sesión activa para recuperar. Inicie sesión nuevamente.");
+        setError("No se encontró una sesión previa. Por favor, inicie sesión nuevamente.");
         setStep(1);
       }
       setLoading(false);
@@ -109,7 +121,7 @@ export default function LoginPage() {
     setLoading(true);
     setTimeout(() => {
       router.push("/dashboard");
-    }, 1000);
+    }, 800);
   };
 
   if (!mounted) return null;
@@ -161,7 +173,7 @@ export default function LoginPage() {
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico Oficial</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <Input 
@@ -198,7 +210,7 @@ export default function LoginPage() {
                 </CardContent>
                 <CardFooter className="flex flex-col space-y-4">
                   <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                    {loading ? "Sincronizando..." : "Validar Acceso Maestro"}
+                    {loading ? "Verificando..." : "Validar Acceso Maestro"}
                   </Button>
                   <div className="flex flex-col gap-2 w-full items-center">
                     <button 
@@ -206,7 +218,7 @@ export default function LoginPage() {
                       onClick={() => { setStep(3); setError(null); }}
                       className="text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-primary transition-colors"
                     >
-                      ¿Olvidó su Token de Sesión?
+                      ¿Olvidó su ID de Sesión?
                     </button>
                     <Link href="/paciente-login" className="flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-widest hover:text-primary transition-colors group">
                       <span>Acceso para Pacientes</span>
@@ -279,7 +291,7 @@ export default function LoginPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña Maestra</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <Input 

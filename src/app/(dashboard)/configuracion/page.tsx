@@ -32,25 +32,36 @@ export default function ConfigurationPage() {
       const savedPassword = localStorage.getItem("sys360_official_password");
       const savedName = localStorage.getItem("sys360_clinic_name");
 
-      setCustomUrl(savedUrl || origin);
-      if (savedEmail) setOfficialEmail(savedEmail);
-      if (savedPassword) setOfficialPassword(savedPassword);
+      if (savedUrl) setCustomUrl(savedUrl);
+      else setCustomUrl(origin);
+      
+      if (savedEmail) setOfficialEmail(savedEmail.trim().toLowerCase());
+      if (savedPassword) setOfficialPassword(savedPassword.trim());
       if (savedName) setClinicName(savedName);
     }
   }, []);
 
   const handleSave = () => {
     setLoading(true);
-    localStorage.setItem("sys360_custom_url", customUrl);
-    localStorage.setItem("sys360_official_email", officialEmail);
-    localStorage.setItem("sys360_official_password", officialPassword);
-    localStorage.setItem("sys360_clinic_name", clinicName);
+    
+    // Guardar datos limpios
+    const cleanEmail = officialEmail.trim().toLowerCase();
+    const cleanPassword = officialPassword.trim();
+    
+    localStorage.setItem("sys360_custom_url", customUrl.trim());
+    localStorage.setItem("sys360_official_email", cleanEmail);
+    localStorage.setItem("sys360_official_password", cleanPassword);
+    localStorage.setItem("sys360_clinic_name", clinicName.trim());
+    
+    // Actualizar estado local con datos limpios
+    setOfficialEmail(cleanEmail);
+    setOfficialPassword(cleanPassword);
     
     setTimeout(() => {
       setLoading(false);
       toast({ 
         title: "Configuración Guardada", 
-        description: "Las credenciales y datos institucionales han sido actualizados." 
+        description: "Las credenciales y datos institucionales han sido actualizados con éxito." 
       });
     }, 800);
   };
