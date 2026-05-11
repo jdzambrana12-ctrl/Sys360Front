@@ -8,9 +8,11 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="flex min-h-screen bg-background">
-      <Sidebar />
-      <main className="flex-1 ml-64 p-8">
-        <div className="max-w-7xl mx-auto">
+      <aside className="print:hidden">
+        <Sidebar />
+      </aside>
+      <main className="flex-1 ml-64 p-8 print:ml-0 print:p-0">
+        <div className="max-w-7xl mx-auto print:max-w-full">
           {children}
         </div>
       </main>

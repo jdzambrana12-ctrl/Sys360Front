@@ -60,3 +60,16 @@
 .custom-scrollbar::-webkit-scrollbar-thumb {
   @apply bg-white/5 rounded-full hover:bg-white/10;
 }
+
+@media print {
+  .sidebar-hidden-print {
+    display: none !important;
+  }
+  .flex.min-h-screen {
+    display: block !important;
+  }
+  main.ml-64 {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+}
