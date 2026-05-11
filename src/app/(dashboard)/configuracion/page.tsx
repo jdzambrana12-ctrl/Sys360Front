@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, User, Shield, Save, QrCode, Share2, Copy, RefreshCw, Globe, ExternalLink, Mail } from "lucide-react";
+import { Building2, User, Shield, Save, QrCode, Share2, Copy, RefreshCw, Globe, ExternalLink, Mail, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ConfigurationPage() {
@@ -16,6 +16,8 @@ export default function ConfigurationPage() {
   const [appUrl, setAppUrl] = useState("");
   const [customUrl, setCustomUrl] = useState("");
   const [officialEmail, setOfficialEmail] = useState("contacto@sys360.com");
+  const [officialPassword, setOfficialPassword] = useState("123456");
+  const [showPassword, setShowPassword] = useState(false);
   const [clinicName, setClinicName] = useState("Sys360 OdontoGestor");
   const [mounted, setMounted] = useState(false);
 
@@ -27,10 +29,12 @@ export default function ConfigurationPage() {
       
       const savedUrl = localStorage.getItem("sys360_custom_url");
       const savedEmail = localStorage.getItem("sys360_official_email");
+      const savedPassword = localStorage.getItem("sys360_official_password");
       const savedName = localStorage.getItem("sys360_clinic_name");
 
       setCustomUrl(savedUrl || origin);
       if (savedEmail) setOfficialEmail(savedEmail);
+      if (savedPassword) setOfficialPassword(savedPassword);
       if (savedName) setClinicName(savedName);
     }
   }, []);
@@ -39,13 +43,14 @@ export default function ConfigurationPage() {
     setLoading(true);
     localStorage.setItem("sys360_custom_url", customUrl);
     localStorage.setItem("sys360_official_email", officialEmail);
+    localStorage.setItem("sys360_official_password", officialPassword);
     localStorage.setItem("sys360_clinic_name", clinicName);
     
     setTimeout(() => {
       setLoading(false);
       toast({ 
         title: "Configuración Guardada", 
-        description: "Los datos institucionales y el punto de acceso han sido actualizados." 
+        description: "Las credenciales y datos institucionales han sido actualizados." 
       });
     }, 800);
   };
@@ -116,7 +121,7 @@ export default function ConfigurationPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1">Correo Oficial (EXISTE)</Label>
+                <Label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1">Correo Oficial Maestro</Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
                   <Input 
@@ -169,9 +174,6 @@ export default function ConfigurationPage() {
                   <Button className="w-full bg-primary hover:bg-primary/90 text-black font-black h-12 rounded-xl shadow-md" onClick={handleSave}>
                     ESTABLECER ENLACE
                   </Button>
-                  <p className="text-[10px] text-muted-foreground font-bold italic text-center px-4">
-                    Este enlace permite el acceso directo al portal de gestión desde cualquier dispositivo.
-                  </p>
                 </CardContent>
              </Card>
 
@@ -213,17 +215,28 @@ export default function ConfigurationPage() {
           <Card className="border-white/5 bg-slate-900/40 rounded-[2rem] border-t-2 border-t-primary/20">
             <CardHeader>
               <CardTitle className="text-lg font-black text-white uppercase">Seguridad de Acceso</CardTitle>
-              <CardDescription className="text-xs italic">Gestione las credenciales maestras.</CardDescription>
+              <CardDescription className="text-xs italic">Gestione la contraseña maestra para el correo oficial.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6 p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1">Nueva Contraseña</Label>
-                  <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 rounded-xl" />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1">Confirmar Contraseña</Label>
-                  <Input type="password" placeholder="••••••••" className="h-12 bg-black/40 border-white/10 rounded-xl" />
+                  <Label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1">Contraseña del Correo Oficial</Label>
+                  <div className="relative">
+                    <Shield className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                    <Input 
+                      type={showPassword ? "text" : "password"} 
+                      value={officialPassword}
+                      onChange={(e) => setOfficialPassword(e.target.value)}
+                      className="h-12 pl-10 pr-10 bg-black/40 border-white/10 rounded-xl font-bold" 
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-3 text-slate-500 hover:text-primary transition-colors"
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                 </div>
               </div>
               <div className="flex justify-end">
