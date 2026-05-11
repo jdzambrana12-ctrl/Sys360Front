@@ -1,29 +1,37 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 145 45% 3%; /* Verde Profundo para el fondo */
+    /* Nueva Paleta Sys360 */
+    --sys-azul-oscuro: 211 81% 22%;    /* #0B3767 */
+    --sys-azul-principal: 204 62% 35%; /* #226593 */
+    --sys-azul-medio: 199 58% 44%;     /* #2F89B0 */
+    --sys-azul-claro: 200 67% 47%;     /* #2895C7 */
+    --sys-celeste-suave: 174 43% 72%;  /* #98D6D0 */
+    --sys-gris-texto: 300 1% 41%;      /* #686568 */
+
+    /* Mapeo a Variables ShadCN */
+    --background: 211 81% 4%; /* Basado en Azul Oscuro para el fondo */
     --foreground: 210 40% 98%;
-    --card: 145 45% 5%;
+    --card: 211 81% 6%;
     --card-foreground: 210 40% 98%;
-    --popover: 145 45% 4%;
+    --popover: 211 81% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 199 89% 48%; /* Azul Celeste */
-    --primary-foreground: 145 45% 3%;
-    --secondary: 215 16% 47%; /* Plomo (Gris) */
+    --primary: 204 62% 35%; /* Azul Principal */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 199 58% 44%; /* Azul Medio */
     --secondary-foreground: 210 40% 98%;
-    --muted: 145 45% 10%;
-    --muted-foreground: 215 16% 75%;
-    --accent: 199 89% 48%; /* Azul Celeste */
-    --accent-foreground: 145 45% 3%;
-    --destructive: 0 84% 60%; /* Rojo */
+    --muted: 211 30% 15%;
+    --muted-foreground: 300 1% 41%; /* Gris Texto */
+    --accent: 174 43% 72%; /* Celeste Suave */
+    --accent-foreground: 211 81% 10%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 145 45% 12%;
-    --input: 145 45% 12%;
-    --ring: 199 89% 48%;
+    --border: 211 50% 15%;
+    --input: 211 50% 15%;
+    --ring: 204 62% 35%;
     --radius: 1rem;
   }
 }
@@ -34,8 +42,9 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-image: radial-gradient(at top left, rgba(34, 197, 94, 0.05), transparent),
-                      radial-gradient(at bottom right, rgba(0, 180, 216, 0.05), transparent);
+    /* Gradiente suave usando la nueva paleta */
+    background-image: radial-gradient(at top left, hsla(204, 62%, 35%, 0.1), transparent),
+                      radial-gradient(at bottom right, hsla(174, 43%, 72%, 0.05), transparent);
   }
 }
 
