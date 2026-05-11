@@ -20,9 +20,9 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [step, setStep] = useState(1); // 1: Login, 2: Token Display, 3: Recovery
   
-  // Valores de referencia (se cargan de la configuración)
+  // Credenciales oficiales de la clínica
   const [officialEmail, setOfficialEmail] = useState("contacto@sys360.com");
-  const [officialPassword, setOfficialPassword] = useState("123456");
+  const [officialPassword, setOfficialPassword] = useState("1274");
   
   const [authId, setAuthId] = useState("");
   const [mounted, setMounted] = useState(false);
@@ -52,18 +52,18 @@ export default function LoginPage() {
       const inputEmail = credentials.email.trim().toLowerCase();
       const inputPass = credentials.password.trim();
 
-      // Validación ultra-defensiva
+      // Validación ultra-defensiva contra credenciales oficiales
       const targetEmail = officialEmail.trim().toLowerCase();
       const targetPass = officialPassword.trim();
 
       if (inputEmail !== targetEmail) {
-        setError("Fallo de Autenticación: Correo institucional no reconocido.");
+        setError("Fallo de Autenticación: El correo electrónico ingresado no coincide con el registro oficial de Sys360.");
         setLoading(false);
         return;
       }
 
       if (inputPass !== targetPass) {
-        setError("Error de Seguridad: La contraseña maestra ingresada es incorrecta.");
+        setError("Error de Seguridad: La contraseña maestra ingresada es incorrecta para este nivel de acceso.");
         setLoading(false);
         return;
       }
@@ -79,7 +79,7 @@ export default function LoginPage() {
       setLoading(false);
       toast({
         title: "Identidad Verificada",
-        description: "Acceso concedido al personal autorizado.",
+        description: "Acceso concedido al personal autorizado de Sys360.",
       });
     }, 1000);
   };
@@ -96,7 +96,7 @@ export default function LoginPage() {
       const targetPass = officialPassword.trim();
 
       if (inputEmail !== targetEmail || inputPass !== targetPass) {
-        setError("Datos de recuperación inválidos. Verifique sus credenciales maestras.");
+        setError("Datos de recuperación inválidos. Verifique sus credenciales institucionales.");
         setLoading(false);
         return;
       }
@@ -107,10 +107,10 @@ export default function LoginPage() {
         setStep(2);
         toast({
           title: "Token Recuperado",
-          description: "Se ha restaurado su identificador de sesión activa.",
+          description: "Se ha restaurado su identificador de sesión activa con éxito.",
         });
       } else {
-        setError("No se encontró una sesión previa. Por favor, inicie sesión nuevamente.");
+        setError("No se encontró una sesión previa activa. Por favor, inicie sesión nuevamente para generar un nuevo token.");
         setStep(1);
       }
       setLoading(false);
@@ -167,13 +167,13 @@ export default function LoginPage() {
               <CardHeader className="pb-4">
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Inicio de Sesión</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Ingrese las credenciales institucionales exclusivas.
+                  Ingrese las credenciales institucionales otorgadas por Sys360.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Electrónico</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Correo Institucional</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <Input 
@@ -236,7 +236,7 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Autorización Activa</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Token generado para su ingreso al ecosistema.
+                  Token generado para su ingreso al ecosistema clínico.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
@@ -247,7 +247,7 @@ export default function LoginPage() {
                 <div className="p-4 bg-primary/5 rounded-xl border border-primary/10 text-left">
                   <Zap size={24} className="text-primary shrink-0" />
                   <p className="text-[10px] text-slate-400 font-bold leading-relaxed">
-                    Este identificador confirma su identidad operativa en Sys360. Presione abajo para entrar.
+                    Este identificador confirma su identidad operativa en Sys360. Presione abajo para entrar al sistema.
                   </p>
                 </div>
               </CardContent>
@@ -272,7 +272,7 @@ export default function LoginPage() {
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Recuperar Token</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Confirme sus credenciales maestras para recuperar su ID.
+                  Confirme sus credenciales maestras para recuperar su ID de sesión.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleRecovery}>

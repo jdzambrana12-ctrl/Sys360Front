@@ -16,7 +16,7 @@ export default function ConfigurationPage() {
   const [appUrl, setAppUrl] = useState("");
   const [customUrl, setCustomUrl] = useState("");
   const [officialEmail, setOfficialEmail] = useState("contacto@sys360.com");
-  const [officialPassword, setOfficialPassword] = useState("123456");
+  const [officialPassword, setOfficialPassword] = useState("1274");
   const [showPassword, setShowPassword] = useState(false);
   const [clinicName, setClinicName] = useState("Sys360 OdontoGestor");
   const [mounted, setMounted] = useState(false);
@@ -44,7 +44,7 @@ export default function ConfigurationPage() {
   const handleSave = () => {
     setLoading(true);
     
-    // Guardar datos limpios
+    // Guardar datos limpios y validados
     const cleanEmail = officialEmail.trim().toLowerCase();
     const cleanPassword = officialPassword.trim();
     
@@ -61,7 +61,7 @@ export default function ConfigurationPage() {
       setLoading(false);
       toast({ 
         title: "Configuración Guardada", 
-        description: "Las credenciales y datos institucionales han sido actualizados con éxito." 
+        description: "Las credenciales maestras y datos institucionales han sido actualizados con éxito." 
       });
     }, 800);
   };
@@ -71,7 +71,7 @@ export default function ConfigurationPage() {
     window.open(url, '_blank');
     toast({
       title: "Abriendo Aplicación",
-      description: "Redirigiendo al punto de acceso oficial..."
+      description: "Redirigiendo al punto de acceso oficial del ecosistema Sys360..."
     });
   };
 
@@ -87,7 +87,7 @@ export default function ConfigurationPage() {
           <h2 className="text-3xl font-black text-white tracking-tighter uppercase">Gestión del Sistema</h2>
           <p className="text-sm text-muted-foreground font-medium flex items-center gap-2">
             <Globe size={16} className="text-primary" />
-            Configuración global y enlace directo a la plataforma.
+            Configuración global y enlace directo a la plataforma Sys360.
           </p>
         </div>
         <Button 
@@ -117,7 +117,7 @@ export default function ConfigurationPage() {
           <Card className="border-white/5 bg-slate-900/40 rounded-[2rem] overflow-hidden border-t-2 border-t-primary/20 shadow-2xl">
             <CardHeader className="p-8 bg-white/2 border-b border-white/5">
               <CardTitle className="text-lg font-black text-white uppercase tracking-tight">Detalles Institucionales</CardTitle>
-              <CardDescription className="text-xs italic">Información para el ecosistema Sys360.</CardDescription>
+              <CardDescription className="text-xs italic">Información para el ecosistema Sys360 Nicaragua.</CardDescription>
             </CardHeader>
             <CardContent className="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -226,7 +226,7 @@ export default function ConfigurationPage() {
           <Card className="border-white/5 bg-slate-900/40 rounded-[2rem] border-t-2 border-t-primary/20">
             <CardHeader>
               <CardTitle className="text-lg font-black text-white uppercase">Seguridad de Acceso</CardTitle>
-              <CardDescription className="text-xs italic">Gestione la contraseña maestra para el correo oficial.</CardDescription>
+              <CardDescription className="text-xs italic">Gestione la contraseña maestra para el correo oficial de la clínica.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6 p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
