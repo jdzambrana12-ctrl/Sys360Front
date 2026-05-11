@@ -37,7 +37,6 @@ export default function PatientLoginPage() {
     setError(null);
     setLoading(true);
 
-    // Mock patient login logic
     setTimeout(() => {
       if (credentials.password === "paciente" || credentials.password === "123456" || credentials.password === "") {
         setPatientAuthToken(generateToken());
@@ -60,11 +59,10 @@ export default function PatientLoginPage() {
   if (!mounted) return null;
 
   return (
-    <div className="min-h-screen bg-[#020617] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Animated Gradient - Azul/Cian */}
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
       <div className="absolute inset-0 opacity-20 pointer-events-none">
-        <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-primary/20" />
-        <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-blue-600/20" />
+        <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-green-500/20" />
+        <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-primary/20" />
       </div>
 
       <div className="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center">
@@ -77,7 +75,7 @@ export default function PatientLoginPage() {
             <ToothIcon size={100} />
           </div>
           <div className="space-y-1">
-            <h1 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400 tracking-tighter uppercase">
+            <h1 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-white tracking-tighter uppercase">
               Portal Paciente
             </h1>
             <p className="text-primary font-bold tracking-[0.4em] uppercase text-[9px]">Sys360 OdontoGestor</p>
@@ -85,7 +83,7 @@ export default function PatientLoginPage() {
         </div>
 
         {error && (
-          <Alert variant="destructive" className="bg-red-950/40 border-red-500/50 text-red-200 animate-in fade-in slide-in-from-top-2">
+          <Alert variant="destructive" className="bg-destructive/10 border-destructive/50 text-destructive animate-in fade-in slide-in-from-top-2">
             <AlertCircle className="h-4 w-4" />
             <AlertTitle className="font-bold">Error de Acceso</AlertTitle>
             <AlertDescription className="text-xs">
@@ -100,15 +98,15 @@ export default function PatientLoginPage() {
               <CardHeader className="pb-4">
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Bienvenido de Nuevo</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Acceda a sus citas y resultados clínicos.
+                  Acceso seguro para pacientes Sys360.
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleLogin}>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">ID de Paciente / Correo</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">ID de Paciente</Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                      <User className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type="text" 
                         placeholder="P-12345" 
@@ -120,9 +118,9 @@ export default function PatientLoginPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña Personal</Label>
+                    <Label className="text-primary font-bold text-[10px] uppercase tracking-widest ml-1">Contraseña</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-slate-500" />
+                      <Lock className="absolute left-3 top-3.5 h-4 w-4 text-secondary" />
                       <input 
                         type={showPassword ? "text" : "password"} 
                         placeholder="••••••••"
@@ -148,7 +146,7 @@ export default function PatientLoginPage() {
                   
                   <Link href="/login" className="flex items-center justify-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest hover:text-white transition-colors">
                     <ArrowLeft size={14} />
-                    <span>Acceso para Personal Clínico</span>
+                    <span>Volver a Personal Clínico</span>
                   </Link>
                 </CardFooter>
               </form>
@@ -156,26 +154,26 @@ export default function PatientLoginPage() {
           ) : (
             <>
               <CardHeader className="pb-4 text-center">
-                <div className="mx-auto h-12 w-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-4">
+                <div className="mx-auto h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
                   <Key className="text-primary h-6 w-6" />
                 </div>
                 <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Token de Paciente</CardTitle>
                 <CardDescription className="text-slate-400 font-medium italic">
-                  Su identificador de seguridad para esta sesión.
+                  Su identificador de seguridad.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6 text-center">
-                <div className="p-6 bg-blue-950/20 border border-primary/10 rounded-2xl">
+                <div className="p-6 bg-green-950/20 border border-primary/10 rounded-2xl">
                   <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">AUTORIZACIÓN TEMPORAL</p>
                   <p className="text-3xl font-black text-white tracking-widest font-mono">{patientAuthToken}</p>
                 </div>
                 <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
-                  Validando parámetros de acceso seguro...
+                  Fondo Verde Activado • Sys360
                 </p>
               </CardContent>
               <CardFooter className="flex flex-col space-y-4">
                 <Button onClick={finalizeAccess} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black h-12 text-lg rounded-xl shadow-lg" disabled={loading}>
-                  {loading ? "Iniciando Ecosistema..." : "Confirmar y Entrar"}
+                  {loading ? "Sincronizando..." : "Confirmar y Entrar"}
                 </Button>
               </CardFooter>
             </>
@@ -184,7 +182,7 @@ export default function PatientLoginPage() {
 
         <div className="text-center">
           <p className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">
-            ¿No tiene un ID de paciente? Contacte a recepción: <span className="text-primary">+505 78189040</span>
+            Sys360 Nicaragua • Soporte: <span className="text-primary">+505 78189040</span>
           </p>
         </div>
       </div>
