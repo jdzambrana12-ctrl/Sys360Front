@@ -28,40 +28,42 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
 
+    // Mock login logic
     setTimeout(() => {
-      if (credentials.password === "Gabino") {
+      if (credentials.password === "Gabino" || credentials.password === "admin") {
         router.push("/dashboard");
       } else {
         setError("Acceso denegado. Por favor, verifique sus credenciales.");
         setLoading(false);
       }
-    }, 800);
+    }, 1200);
   };
 
   if (!mounted) return null;
 
   return (
     <div className="min-h-screen bg-[#020617] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Professional Dynamic Background */}
+      {/* Background Animated Gradient - Red/Pink/Blue/Purple */}
       <div className="absolute inset-0 opacity-20 pointer-events-none">
-        <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-blue-900/40" />
-        <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-slate-800/40" />
+        <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-red-600/30" />
+        <div className="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] rounded-full blur-[150px] animate-pulse bg-rose-500/30" />
+        <div className="absolute top-[30%] left-[60%] w-[60%] h-[60%] rounded-full blur-[150px] animate-pulse bg-blue-900/30" />
       </div>
 
-      <div className="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center">
         <Globe size={1000} className="text-primary animate-[spin_240s_linear_infinite]" />
       </div>
 
       <div className="w-full max-w-md space-y-8 relative z-10">
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center p-4 bg-white/5 rounded-3xl shadow-2xl border border-white/10 backdrop-blur-sm transition-transform hover:scale-105 duration-500">
-            <ToothIcon size={120} />
+          <div className="inline-flex items-center justify-center p-6 bg-white/5 rounded-3xl shadow-2xl border border-white/10 backdrop-blur-sm transition-transform hover:scale-105 duration-500">
+            <ToothIcon size={140} />
           </div>
           <div className="space-y-1">
-            <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00b4d8] via-[#0077b6] to-[#023e8a] tracking-tighter">
+            <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD700] via-[#FF69B4] to-[#8A2BE2] tracking-tighter">
               Sys360
             </h1>
-            <p className="text-[#00b4d8] font-bold tracking-[0.4em] uppercase text-[10px]">CLÍNICA ODONTOLÓGICA</p>
+            <p className="text-primary font-bold tracking-[0.4em] uppercase text-[10px]">CLÍNICA ODONTOLÓGICA</p>
           </div>
         </div>
 
@@ -78,8 +80,8 @@ export default function LoginPage() {
         <Card className="border border-white/10 shadow-2xl bg-slate-900/60 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border-t-4 border-t-primary">
           <CardHeader className="pb-4">
             <CardTitle className="text-xl text-white font-bold uppercase tracking-tight">Acceso Institucional</CardTitle>
-            <CardDescription className="text-slate-400 font-medium">
-              Ingrese al panel de gestión operativa Sys360.
+            <CardDescription className="text-slate-400 font-medium italic">
+              Ingrese al ecosistema Sys360.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleLogin}>
@@ -122,12 +124,12 @@ export default function LoginPage() {
             </CardContent>
             <CardFooter className="flex flex-col space-y-4">
               <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12 text-lg rounded-xl shadow-lg transition-all" disabled={loading}>
-                {loading ? "Verificando..." : "Ingresar al Sistema"}
+                {loading ? "Sincronizando..." : "Ingresar al Sistema"}
               </Button>
               
               <div className="flex items-center justify-center gap-2 text-[10px] text-slate-500 font-bold uppercase tracking-widest">
                 <ShieldCheck size={14} className="text-primary" />
-                <span>Sys360 Secure Environment</span>
+                <span>Ecosistema Seguro Sys360</span>
               </div>
             </CardFooter>
           </form>
@@ -139,7 +141,7 @@ export default function LoginPage() {
           </button>
           <Link href="/register" className="flex items-center gap-2 text-[10px] font-bold uppercase text-slate-500 hover:text-primary transition-all">
             <UserPlus size={14} />
-            <span>Solicitar Acceso</span>
+            <span>Crear Nueva Cuenta</span>
           </Link>
         </div>
       </div>

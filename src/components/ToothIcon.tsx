@@ -1,9 +1,11 @@
 
+"use client"
+
 import React from 'react';
 
 export function ToothIcon({ size = 24, className = "", animate = true }: { size?: number, className?: string, animate?: boolean }) {
   return (
-    <div className={`${className} ${animate ? 'animate-[spin_15s_linear_infinite]' : ''}`} style={{ width: size, height: size }}>
+    <div className={`${className} ${animate ? 'animate-[spin_20s_linear_infinite]' : ''}`} style={{ width: size, height: size }}>
       <svg 
         width="100%" 
         height="100%" 
@@ -12,52 +14,54 @@ export function ToothIcon({ size = 24, className = "", animate = true }: { size?
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="logoToothGradient" x1="50" y1="20" x2="50" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0077b6" />
-            <stop offset="100%" stopColor="#023e8a" />
+          {/* Deep Blue Gradient for the Molar (The Tooth) */}
+          <linearGradient id="molarGradient" x1="50" y1="20" x2="50" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#004e92" />
+            <stop offset="100%" stopColor="#000428" />
           </linearGradient>
-          <linearGradient id="logoSwooshGradient" x1="20" y1="50" x2="80" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#90e0ef" />
-            <stop offset="50%" stopColor="#00b4d8" />
-            <stop offset="100%" stopColor="#0077b6" />
+          
+          {/* Cyan/Teal Gradient for the Orbit (The Tech Swoosh) */}
+          <linearGradient id="orbitGradient" x1="0" y1="50" x2="100" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#00d2ff" />
+            <stop offset="100%" stopColor="#3a7bd5" />
           </linearGradient>
-          <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.3" />
+
+          <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
         </defs>
 
-        {/* Back part of the swoosh (behind the tooth) */}
+        {/* The Molar (Core Logo Part) */}
         <path 
-          d="M85 45C85 30 65 15 45 15C30 15 15 25 15 40" 
-          stroke="url(#logoSwooshGradient)" 
-          strokeWidth="6" 
-          strokeLinecap="round"
-          opacity="0.6"
-        />
-        
-        {/* The Diente / Tooth (Molar) */}
-        <path 
-          d="M35 35C35 30 40 25 50 25C60 25 65 30 65 35V45C65 55 75 60 75 70C75 80 65 85 55 85C50 85 48 80 45 75C42 80 40 85 35 85C25 85 15 80 15 70C15 60 25 55 25 45V35" 
-          fill="url(#logoToothGradient)"
-          filter="url(#logoShadow)"
+          d="M30 35C30 25 40 20 50 20C60 20 70 25 70 35V45C70 55 80 60 80 70C80 82 70 88 55 88C50 88 48 82 45 78C42 82 40 88 35 88C20 88 10 82 10 70C10 60 20 55 20 45V35" 
+          fill="url(#molarGradient)"
+          stroke="#00d2ff"
+          strokeWidth="1"
+          strokeOpacity="0.2"
         />
 
-        {/* Front part of the swoosh (in front of the tooth) */}
+        {/* Tech Orbit (360 Swoosh) */}
         <path 
-          d="M15 55C15 70 35 85 55 85C75 85 95 70 95 50C95 30 75 15 55 15" 
-          stroke="url(#logoSwooshGradient)" 
+          d="M10 50C10 70 30 90 55 90C80 90 100 70 100 45C100 20 80 5 55 5C40 5 25 15 15 30" 
+          stroke="url(#orbitGradient)" 
           strokeWidth="6" 
           strokeLinecap="round"
+          filter="url(#glowFilter)"
         />
 
-        {/* Detail to give depth to the molar */}
+        {/* Depth Line on Molar */}
         <path 
-          d="M40 35C40 33 42 32 45 32H55C58 32 60 33 60 35" 
+          d="M40 30C40 28 42 27 45 27H55C58 27 60 28 60 30" 
           stroke="white" 
           strokeWidth="2" 
           strokeLinecap="round"
-          opacity="0.2"
+          opacity="0.3"
         />
+        
+        {/* Shine dots for technology feel */}
+        <circle cx="85" cy="25" r="2" fill="#00d2ff" />
+        <circle cx="20" cy="80" r="1.5" fill="#3a7bd5" />
       </svg>
     </div>
   );
