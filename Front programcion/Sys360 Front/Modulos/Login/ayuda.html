@@ -1,0 +1,26 @@
+<div class="input-box">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                            type="text"
+                            id="usuario"
+                            placeholder="Ingrese su usuario"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+                            title="Solo se permiten letras"
+                            required>
+
+                        </div>
+
+
+                        userInput.addEventListener('keypress', function(e){
+
+    const caracter = String.fromCharCode(e.which);
+
+    if(!/[a-zA-ZÁÉÍÓÚáéíóúÑñ ]/.test(caracter)){
+
+        e.preventDefault();
+
+    }
+
+});

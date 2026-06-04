@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sys360 Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="blur blur1"></div>
+        <div class="blur blur2"></div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="container">
+
+        <!-- LEFT -->
+        <section class="left-panel">
+
+            <div class="brand">
+
+                <h1>Bienvenidos</h1>
+
+                <p class="subtitle">
+                </p>
+
+                <img src="/index/Diseño sin título.png"
+                alt="Diseño sin titulo.png"
+                class="logo">
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT -->
+        <section class="right-panel">
+
+            <div class="login-card">
+
+                <!-- TOP -->
+                <div class="card-top">
+
+                    <h2>Iniciar Sesión</h2>
+
+                    <span>
+                        Accede a tu sistema Sys360
+                    </span>
+
+                </div>
+
+                <!-- FORM -->
+                <form id="loginForm">
+
+                    <!-- USER -->
+                    <div class="input-group">
+
+                        <label>Usuario</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                            type="text"
+                            id="usuario"
+                            placeholder="Ingrese su usuario"
+                            
+                            title="Solo se permiten letras"
+                            required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="input-group">
+
+                        <label>Contraseña</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                            type="password"
+                            placeholder="Ingrese su contraseña"
+                            required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OPTIONS -->
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input type="checkbox">
+
+                            <span>Recordarme</span>
+
+                        </label>
+
+                        <!-- ENLACE A REGISTRO -->
+                        <a href="/Registro/Registro.html">
+                            Registrate aqui
+                        </a>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button
+                    type="submit"
+                    class="login-btn">
+
+                        <span>Iniciar Sesión</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+</html>

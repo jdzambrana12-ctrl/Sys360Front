@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha del Paciente</title>
+
+<link rel="stylesheet" href="perfil.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            Sys360
+        </div>
+
+        <nav>
+
+            <a href="#">
+                <i class="fa-solid fa-table-columns"></i>
+                Panel 
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-calendar"></i>
+                Calendario
+            </a>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-user"></i>
+                Pacientes
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                Facturación
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-line"></i>
+                Reportes
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventario
+            </a>
+
+        </nav>
+
+        <div class="doctor-card">
+
+            <div class="avatar">
+                Sys
+            </div>
+
+            <div>
+                <h4>Dr. Yanso samuel</h4>
+                <span>Manager project</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <button class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <div>
+                    <h1>Ficha del Paciente</h1>
+                    <p>Expediente Centralizado #39284</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="content-grid">
+
+            <!-- Left -->
+            <div class="left-panel">
+
+                <div class="card patient-card">
+
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=500"
+                    alt="Paciente">
+
+                    <h2>Elena Rodríguez García</h2>
+
+                    <p>ID: 48.293.102-K</p>
+
+                    <div class="badges">
+
+                        <span class="badge green">
+                            A+ POSITIVO
+                        </span>
+
+                        <span class="badge red">
+                            ALÉRGICA PENICILINA
+                        </span>
+
+                    </div>
+
+                    <div class="patient-info">
+
+                        <div>
+                            <span>Edad</span>
+                            <strong>42 años</strong>
+                        </div>
+
+                        <div>
+                            <span>Última Visita</span>
+                            <strong>12 Oct 2023</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>ACCIONES RÁPIDAS</h3>
+
+                    <button class="action whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        WhatsApp
+                    </button>
+
+                    <button class="action call">
+                        <i class="fa-solid fa-phone"></i>
+                        Llamar al Paciente
+                    </button>
+
+                    <button class="action mail">
+                        <i class="fa-solid fa-envelope"></i>
+                        Enviar Correo
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="right-panel">
+
+                <div class="card">
+
+                    <div class="section-title">
+                        Historial Clínico Unificado
+                    </div>
+
+                    <div class="timeline">
+
+                        <div class="item blue">
+
+                            <h4>Consulta de Medicina General</h4>
+
+                            <p>
+                                Paciente presenta cuadro gripal persistente.
+                            </p>
+
+                        </div>
+
+                        <div class="item orange">
+
+                            <h4>Resultados de Laboratorio</h4>
+
+                            <p>
+                                Hemograma completo dentro de parámetros normales.
+                            </p>
+
+                        </div>
+
+                        <div class="item gray">
+
+                            <h4></h4>
+
+                            <p>
+                                Sin hallazgos clínicamente relevantes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="section-title">
+                        Notas Médicas Privadas
+                    </div>
+
+                    <textarea placeholder="Escriba aquí observaciones adicionales..."></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="perfil.js"></script>
+
+</body>
+</html>

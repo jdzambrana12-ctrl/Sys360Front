@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro | Sys360</title>
+
+    <link rel="stylesheet" href="Registro.css">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="blur blur1"></div>
+        <div class="blur blur2"></div>
+    </div>
+
+    <main class="container">
+
+        <section class="register-card">
+
+            <div class="left-side">
+
+                <img src="/index/Diseño sin título.png"
+                alt="Sys360"
+                class="logo">
+
+                <h1>Crear Cuenta</h1>
+
+                <p>
+                    Regístrate para acceder al sistema Sys360
+                </p>
+
+            </div>
+
+            <div class="right-side">
+
+                <form id="registerForm">
+
+                    <!-- USUARIO -->
+                    <div class="input-group">
+
+                        <label>Usuario</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                            type="text"
+                            id="usuario"
+                            placeholder="Ingrese su usuario">
+
+                        </div>
+
+                    </div>
+
+                    <!-- NOMBRE -->
+                    <div class="input-group">
+
+                        <label>Nombre Completo</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-id-card"></i>
+
+                            <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Ingrese su nombre">
+
+                        </div>
+
+                    </div>
+
+                    <!-- CORREO -->
+                    <div class="input-group">
+
+                        <label>Correo</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                            type="email"
+                            id="correo"
+                            placeholder="Ingrese su correo">
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="input-group">
+
+                        <label>Contraseña</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                            type="password"
+                            id="password"
+                            placeholder="Ingrese su contraseña">
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        <span>Registrarme</span>
+                    </button>
+
+                    <div class="back-login">
+
+                        <p>¿Ya tienes cuenta?</p>
+
+                        <a href="/index/index.html"
+                        class="login-link-btn">
+
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+
+                            <span>Iniciar Sesión</span>
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="Registro.js"></script>
+
+</body>
+</html>
